@@ -252,7 +252,14 @@ function placeExplain() {
   ].filter((c) => c.w >= 340 && c.h >= 240);
   // 横長すぎ・縦長すぎを避けるため、面積に縦横比の補正をかけて比べる
   const scoreOf = vw <= 860 ? (c) => c.h + (c.side === 'below' ? 60 : 0) : (c) => Math.min(c.w, c.h * 1.9) * Math.min(c.h, c.w / 1.2);
-  const best = cands.sort((x, y) => scoreOf(y) - scoreOf(x))[0] || { side: 'below', w: fullW, h: Math.max(240, vh - a.bottom - gap - M) };
+  // 各候補の幅で実際の高さを測り、本文がスクロールせずに収まる候補を優先する
+  for (const c of cands) {
+    card.classList.toggle('narrow', c.w < 720);
+    card.style.width = `${c.w}px`;
+    card.style.maxHeight = 'none';
+    c.fits = card.offsetHeight <= c.h;
+  }
+  const best = cands.sort((x, y) => (y.fits - x.fits) || (scoreOf(y) - scoreOf(x)))[0] || { side: 'below', w: fullW, h: Math.max(240, vh - a.bottom - gap - M) };
   card.classList.toggle('narrow', best.w < 720);
   card.style.width = `${best.w}px`;
   card.style.maxHeight = `${best.h}px`;

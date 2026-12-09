@@ -174,7 +174,7 @@ body {
 #detail p { margin: 0 0 .8em; font-size: 1.15rem; line-height: 1.9; }
 #figure { margin: 0; align-self: start; border: 3px solid var(--line-dim); background: #071223; }
 #figure[hidden] { display: none; }
-#photo { display: block; width: 100%; height: auto; max-height: 52vh; object-fit: cover; }
+#photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; max-height:46vh; object-fit: contain; background: #071223; }  /* 読み込み前から高さを確定させる */
 #figure figcaption { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; font-size: .9rem; color: var(--muted); }
 #credit { font-size: .78rem; }
 #credit a { color: inherit; }
