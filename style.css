@@ -1,0 +1,10 @@
+/* 最低限のスタイル。デザインは後で差し替える前提 */
+body { font-family: sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+#question { min-height: 4.8em; font-size: 1.2rem; white-space: pre-wrap; }
+#choices { display: grid; gap: .5rem; }
+#choices button { padding: .75rem; font-size: 1rem; text-align: left; cursor: pointer; }
+#choices button:disabled { cursor: default; }
+#choices button.correct { outline: 3px solid green; }
+#choices button.wrong { outline: 3px solid crimson; }
+#category { color: #666; font-size: .9rem; }
+#next { margin-top: 1rem; padding: .5rem 1.5rem; }
