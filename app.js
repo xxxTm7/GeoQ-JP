@@ -441,7 +441,8 @@ renderScore();
 
 async function init() {
   try {
-    const res = await fetch(QUESTIONS_URL, { cache: 'no-cache' })   // 問題を追加したとき古いキャッシュを使わないよう、毎回サーバーに確認する;
+    // 問題を追加したとき古いキャッシュを使わないよう、毎回サーバーに確認する
+    const res = await fetch(QUESTIONS_URL, { cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     questions = await res.json();
     if (!Array.isArray(questions) || questions.length === 0) throw new Error('問題データが空です');
