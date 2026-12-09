@@ -8275,5 +8275,1084 @@
       "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
       "page": "https://commons.wikimedia.org/wiki/File:Chikubu_island01s3200.jpg"
     }
+  },
+  {
+    "id": 305,
+    "category": "産業",
+    "difficulty": "easy",
+    "question": "米（水稲）の収穫量が日本で一番多い都道府県はどこ？（令和7年産）",
+    "answer": "新潟県",
+    "pref": 15,
+    "choices": [
+      "北海道",
+      "秋田県",
+      "福島県"
+    ],
+    "explanation": "農林水産省「作物統計調査」によると、令和7年産の水稲の収穫量は新潟県が57万200tで全国1位、2位は北海道の49万6300tでした。",
+    "detail": [
+      "全国の収穫量718万1000tのうち、新潟県が約8%を占めます。",
+      "3位以下は秋田県・福島県・宮城県と、東北地方の県が続きます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Rice_Field_Terrace%2C_Kitaimogawa%2C_Sanj%C5%8D%2C_Niigata%2C_Japan%2C_September_2022.jpg/960px-Rice_Field_Terrace%2C_Kitaimogawa%2C_Sanj%C5%8D%2C_Niigata%2C_Japan%2C_September_2022.jpg",
+      "alt": "棚田（新潟県三条市）",
+      "caption": "棚田（新潟県三条市）",
+      "author": "Tail furry",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Rice_Field_Terrace,_Kitaimogawa,_Sanj%C5%8D,_Niigata,_Japan,_September_2022.jpg"
+    }
+  },
+  {
+    "id": 306,
+    "category": "産業",
+    "difficulty": "easy",
+    "question": "小麦の収穫量が日本で一番多い都道府県はどこ？（令和8年産）",
+    "answer": "北海道",
+    "pref": 1,
+    "choices": [
+      "福岡県",
+      "佐賀県",
+      "群馬県"
+    ],
+    "explanation": "農林水産省「作物統計調査」によると、令和8年産の小麦の収穫量は北海道が全国の約7割を占め、1位でした。",
+    "detail": [
+      "2位は福岡県、3位は佐賀県で、九州北部でも麦づくりが盛んです。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Wheat_fields_in_Rokugo%2C_Furano.jpg/960px-Wheat_fields_in_Rokugo%2C_Furano.jpg",
+      "alt": "小麦畑（北海道富良野市）",
+      "caption": "小麦畑（北海道富良野市）",
+      "author": "掬茶",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Wheat_fields_in_Rokugo,_Furano.jpg"
+    }
+  },
+  {
+    "id": 307,
+    "category": "産業",
+    "difficulty": "hard",
+    "question": "ビールや焼酎の原料になる「二条大麦」の収穫量が日本で一番多い都道府県はどこ？（令和8年産）",
+    "answer": "佐賀県",
+    "pref": 41,
+    "choices": [
+      "栃木県",
+      "福岡県",
+      "熊本県"
+    ],
+    "explanation": "農林水産省「作物統計調査」によると、令和8年産の二条大麦の収穫量は佐賀県が全国の約32%を占め、1位でした。",
+    "detail": [
+      "2位は栃木県、3位は福岡県です。",
+      "佐賀平野では、秋に米を収穫した後の水田で冬に麦を育てる二毛作が行われています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Preharvest_two-rowed_barley_field_in_saga.jpg/960px-Preharvest_two-rowed_barley_field_in_saga.jpg",
+      "alt": "収穫前の二条大麦の畑（佐賀県）",
+      "caption": "収穫前の二条大麦の畑（佐賀県）",
+      "author": "Pekachu",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Preharvest_two-rowed_barley_field_in_saga.jpg"
+    }
+  },
+  {
+    "id": 308,
+    "category": "産業",
+    "difficulty": "expert",
+    "question": "麦茶や押麦の原料になる「六条大麦」の収穫量が日本で一番多い都道府県はどこ？（令和8年産）",
+    "answer": "福井県",
+    "pref": 18,
+    "choices": [
+      "富山県",
+      "栃木県",
+      "茨城県"
+    ],
+    "explanation": "農林水産省「作物統計調査」によると、令和8年産の六条大麦の収穫量は福井県が全国の約23%を占め、1位でした。",
+    "detail": [
+      "2位は富山県、3位は栃木県で、北陸の2県が上位に並びます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Hordeum_vulgare_subsp._vulgare_MHNT.BOT.2015.2.28.jpg/960px-Hordeum_vulgare_subsp._vulgare_MHNT.BOT.2015.2.28.jpg",
+      "alt": "大麦の穂と種子",
+      "caption": "大麦の穂と種子",
+      "author": "Roger Culos",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hordeum_vulgare_subsp._vulgare_MHNT.BOT.2015.2.28.jpg"
+    }
+  },
+  {
+    "id": 309,
+    "category": "産業",
+    "difficulty": "expert",
+    "question": "麦みその原料などになる「はだか麦」の収穫量が日本で一番多い都道府県はどこ？（令和8年産）",
+    "answer": "愛媛県",
+    "pref": 38,
+    "choices": [
+      "大分県",
+      "福岡県",
+      "香川県"
+    ],
+    "explanation": "農林水産省「作物統計調査」によると、令和8年産のはだか麦の収穫量は愛媛県が全国の約32%を占め、1位でした。",
+    "detail": [
+      "2位は大分県、3位は福岡県です。",
+      "はだか麦は、実と殻が離れやすい大麦の一種です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Barley_Seeds.jpg/960px-Barley_Seeds.jpg",
+      "alt": "大麦の種子",
+      "caption": "大麦の種子",
+      "author": "Sanjay Acharya",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Barley_Seeds.jpg"
+    }
+  },
+  {
+    "id": 310,
+    "category": "産業",
+    "difficulty": "easy",
+    "question": "ばれいしょ（じゃがいも）の収穫量が日本で一番多い都道府県はどこ？（令和6年産）",
+    "answer": "北海道",
+    "pref": 1,
+    "choices": [
+      "鹿児島県",
+      "長崎県",
+      "青森県"
+    ],
+    "explanation": "農林水産省「野菜生産出荷統計」によると、令和6年産のばれいしょの収穫量は北海道が全国の約81.5%を占め、1位でした。",
+    "detail": [
+      "2位は鹿児島県、3位は長崎県です。九州の産地では、北海道と収穫の時期をずらして出荷しています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Koshimizu_yamubetsu.JPG/960px-Koshimizu_yamubetsu.JPG",
+      "alt": "じゃがいも畑（北海道小清水町）",
+      "caption": "じゃがいも畑（北海道小清水町）",
+      "author": "Opqr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Koshimizu_yamubetsu.JPG"
+    }
+  },
+  {
+    "id": 311,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "たまねぎの収穫量が日本で一番多い都道府県はどこ？（令和6年産）",
+    "answer": "北海道",
+    "pref": 1,
+    "choices": [
+      "佐賀県",
+      "兵庫県",
+      "愛知県"
+    ],
+    "explanation": "農林水産省「野菜生産出荷統計」によると、令和6年産のたまねぎの収穫量は北海道が全国の約66.8%を占め、1位でした。",
+    "detail": [
+      "2位は佐賀県、3位は淡路島がある兵庫県です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/960px-Mixed_onions.jpg",
+      "alt": "たまねぎ",
+      "caption": "たまねぎ",
+      "author": "Colin",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mixed_onions.jpg"
+    }
+  },
+  {
+    "id": 312,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "かんしょ（さつまいも）の収穫量が日本で一番多い都道府県はどこ？（令和7年産）",
+    "answer": "鹿児島県",
+    "pref": 46,
+    "choices": [
+      "茨城県",
+      "千葉県",
+      "宮崎県"
+    ],
+    "explanation": "農林水産省「作物統計調査」によると、令和7年産のかんしょの収穫量は鹿児島県が全国の約31.3%を占め、1位でした。",
+    "detail": [
+      "2位の茨城県（約28.0%）との差はあまり大きくありません。3位は千葉県、4位は宮崎県です。",
+      "鹿児島県に広がる火山灰の台地「シラス台地」は水はけがよく、さつまいもの栽培に向いています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Kagoshima-Ibusuki_Sweet-potatoes-field.jpg/960px-Kagoshima-Ibusuki_Sweet-potatoes-field.jpg",
+      "alt": "さつまいも畑（鹿児島県指宿市）",
+      "caption": "さつまいも畑（鹿児島県指宿市）",
+      "author": "MaedaAkihiko",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kagoshima-Ibusuki_Sweet-potatoes-field.jpg"
+    }
+  },
+  {
+    "id": 313,
+    "category": "産業",
+    "difficulty": "hard",
+    "question": "荒茶（お茶の葉を蒸して乾かしたもの）の生産量が日本で一番多い都道府県はどこ？（令和7年産）",
+    "answer": "鹿児島県",
+    "pref": 46,
+    "choices": [
+      "静岡県",
+      "三重県",
+      "宮崎県"
+    ],
+    "explanation": "農林水産省「作物統計調査」によると、令和7年産の荒茶の生産量は鹿児島県が3万tで全国1位、2位は静岡県の2万4100tでした。",
+    "detail": [
+      "お茶の産地として有名な静岡県を、鹿児島県が上回っています。3位は三重県、4位は宮崎県です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Tea_Plantation_near_Kagoshima_Airport.jpg/960px-Tea_Plantation_near_Kagoshima_Airport.jpg",
+      "alt": "鹿児島空港近くの茶畑",
+      "caption": "鹿児島空港近くの茶畑",
+      "author": "Saigen Jiro",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+      "page": "https://commons.wikimedia.org/wiki/File:Tea_Plantation_near_Kagoshima_Airport.jpg"
+    }
+  },
+  {
+    "id": 314,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "こんにゃくの原料「こんにゃくいも」の収穫量が日本で一番多い都道府県はどこ？（令和7年産）",
+    "answer": "群馬県",
+    "pref": 10,
+    "choices": [
+      "栃木県",
+      "長野県",
+      "埼玉県"
+    ],
+    "explanation": "農林水産省「作物統計調査」によると、令和7年産のこんにゃくいもの収穫量は群馬県が全国の約96.1%を占め、1位でした。",
+    "detail": [
+      "国内のこんにゃくいものほとんどが群馬県で作られています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Morishita%2C_Showa%2C_Tone_District%2C_Gunma_Prefecture_379-1204%2C_Japan_-_panoramio_%281%29.jpg/960px-Morishita%2C_Showa%2C_Tone_District%2C_Gunma_Prefecture_379-1204%2C_Japan_-_panoramio_%281%29.jpg",
+      "alt": "群馬県昭和村の畑",
+      "caption": "群馬県昭和村の畑",
+      "author": "kiwa dokokano",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Morishita,_Showa,_Tone_District,_Gunma_Prefecture_379-1204,_Japan_-_panoramio_(1).jpg"
+    }
+  },
+  {
+    "id": 315,
+    "category": "産業",
+    "difficulty": "easy",
+    "question": "いちごの収穫量が日本で一番多い都道府県はどこ？（令和6年産）",
+    "answer": "栃木県",
+    "pref": 9,
+    "choices": [
+      "福岡県",
+      "熊本県",
+      "愛知県"
+    ],
+    "explanation": "農林水産省「野菜生産出荷統計」によると、令和6年産のいちごの収穫量は栃木県が全国の約16.4%を占め、1位でした。",
+    "detail": [
+      "2位は福岡県、3位は熊本県、4位は愛知県です。",
+      "写真の「とちおとめ」は栃木県で育成された品種です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Strawberry_Tochiotome_-_Apr_7%2C_2026.jpg/960px-Strawberry_Tochiotome_-_Apr_7%2C_2026.jpg",
+      "alt": "いちご「とちおとめ」",
+      "caption": "いちご「とちおとめ」",
+      "author": "Ryohei Noda",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Strawberry_Tochiotome_-_Apr_7,_2026.jpg"
+    }
+  },
+  {
+    "id": 316,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "レタスの収穫量が日本で一番多い都道府県はどこ？（令和6年産）",
+    "answer": "長野県",
+    "pref": 20,
+    "choices": [
+      "茨城県",
+      "群馬県",
+      "長崎県"
+    ],
+    "explanation": "農林水産省「野菜生産出荷統計」によると、令和6年産のレタスの収穫量は長野県が全国の約33.3%を占め、1位でした。",
+    "detail": [
+      "2位は茨城県、3位は群馬県、4位は長崎県です。",
+      "長野県では、夏でも涼しい高原の気候をいかして、ほかの産地が少ない夏にレタスを出荷しています（高冷地農業）。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Lettuce_harvest_in_Nobeyama.JPG/960px-Lettuce_harvest_in_Nobeyama.JPG",
+      "alt": "レタスの収穫（長野県南牧村野辺山）",
+      "caption": "レタスの収穫（長野県南牧村野辺山）",
+      "author": "On-chan",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Lettuce_harvest_in_Nobeyama.JPG"
+    }
+  },
+  {
+    "id": 317,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "ピーマンの収穫量が日本で一番多い都道府県はどこ？（令和6年産）",
+    "answer": "茨城県",
+    "pref": 8,
+    "choices": [
+      "宮崎県",
+      "高知県",
+      "鹿児島県"
+    ],
+    "explanation": "農林水産省「野菜生産出荷統計」によると、令和6年産のピーマンの収穫量は茨城県が全国の約23.4%を占め、1位でした。",
+    "detail": [
+      "2位は宮崎県（約17.0%）、3位は高知県、4位は鹿児島県です。",
+      "温暖な宮崎県や高知県では、ビニールハウスを使って冬から春に出荷する促成栽培が行われています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Capsicum_annuum_fruits_IMGP0049.jpg/960px-Capsicum_annuum_fruits_IMGP0049.jpg",
+      "alt": "ピーマン",
+      "caption": "ピーマン",
+      "author": "Nikodem Nijaki",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Capsicum_annuum_fruits_IMGP0049.jpg"
+    }
+  },
+  {
+    "id": 318,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "れんこんの収穫量が日本で一番多い都道府県はどこ？（令和6年産）",
+    "answer": "茨城県",
+    "pref": 8,
+    "choices": [
+      "佐賀県",
+      "徳島県",
+      "愛知県"
+    ],
+    "explanation": "農林水産省「野菜生産出荷統計」によると、令和6年産のれんこんの収穫量は茨城県が全国の約50.5%を占め、1位でした。",
+    "detail": [
+      "2位は佐賀県、3位は徳島県、4位は愛知県です。",
+      "写真は霞ヶ浦の近くにある土浦市のれんこん畑です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Lotus_field_in_Tsuchiura%2C_Ibaraki_01.jpg/960px-Lotus_field_in_Tsuchiura%2C_Ibaraki_01.jpg",
+      "alt": "れんこん畑（茨城県土浦市）",
+      "caption": "れんこん畑（茨城県土浦市）",
+      "author": "Σ64",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Lotus_field_in_Tsuchiura,_Ibaraki_01.jpg"
+    }
+  },
+  {
+    "id": 319,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "トマトの収穫量が日本で一番多い都道府県はどこ？（令和6年産）",
+    "answer": "熊本県",
+    "pref": 43,
+    "choices": [
+      "北海道",
+      "愛知県",
+      "千葉県"
+    ],
+    "explanation": "農林水産省「野菜生産出荷統計」によると、令和6年産のトマトの収穫量は熊本県が全国の約19.5%を占め、1位でした。",
+    "detail": [
+      "2位は北海道、3位は愛知県です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Tomato_je.jpg/960px-Tomato_je.jpg",
+      "alt": "トマト",
+      "caption": "トマト",
+      "author": "Softeis",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"
+    }
+  },
+  {
+    "id": 320,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "きゅうりの収穫量が日本で一番多い都道府県はどこ？（令和6年産）",
+    "answer": "宮崎県",
+    "pref": 45,
+    "choices": [
+      "群馬県",
+      "埼玉県",
+      "福島県"
+    ],
+    "explanation": "農林水産省「野菜生産出荷統計」によると、令和6年産のきゅうりの収穫量は宮崎県が全国の約11.7%を占め、1位でした。",
+    "detail": [
+      "2位は群馬県（約10.1%）で、1位との差は小さめです。3位は埼玉県、4位は福島県です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Cucumber_in_the_greenhouse_3.jpg/960px-Cucumber_in_the_greenhouse_3.jpg",
+      "alt": "ハウスで育つきゅうり",
+      "caption": "ハウスで育つきゅうり",
+      "author": "Pascal Kings",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Cucumber_in_the_greenhouse_3.jpg"
+    }
+  },
+  {
+    "id": 321,
+    "category": "産業",
+    "difficulty": "hard",
+    "question": "しょうがの収穫量が日本で一番多い都道府県はどこ？（令和6年産）",
+    "answer": "高知県",
+    "pref": 39,
+    "choices": [
+      "千葉県",
+      "熊本県",
+      "宮崎県"
+    ],
+    "explanation": "農林水産省「野菜生産出荷統計」によると、令和6年産のしょうがの収穫量は高知県が全国の約44.0%を占め、1位でした。",
+    "detail": [
+      "2位は千葉県、3位は熊本県です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Zingiber_officinale_fresh_rhizome.JPG/960px-Zingiber_officinale_fresh_rhizome.JPG",
+      "alt": "しょうが",
+      "caption": "しょうが",
+      "author": "Olli Salmela",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Zingiber_officinale_fresh_rhizome.JPG"
+    }
+  },
+  {
+    "id": 322,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "にんにくの収穫量が日本で一番多い都道府県はどこ？（令和6年産）",
+    "answer": "青森県",
+    "pref": 2,
+    "choices": [
+      "北海道",
+      "香川県",
+      "岩手県"
+    ],
+    "explanation": "農林水産省「野菜生産出荷統計」によると、令和6年産のにんにくの収穫量は青森県が全国の約66.5%を占め、1位でした。",
+    "detail": [
+      "2位は北海道、3位は香川県です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Takko_Garlic_Center_1.jpg/960px-Takko_Garlic_Center_1.jpg",
+      "alt": "田子町ガーリックセンター（青森県田子町）",
+      "caption": "田子町ガーリックセンター（青森県田子町）",
+      "author": "Ebiebi2",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Takko_Garlic_Center_1.jpg"
+    }
+  },
+  {
+    "id": 323,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "日本なしの収穫量が日本で一番多い都道府県はどこ？（令和7年産）",
+    "answer": "千葉県",
+    "pref": 12,
+    "choices": [
+      "茨城県",
+      "栃木県",
+      "鳥取県"
+    ],
+    "explanation": "農林水産省「果樹生産出荷統計」によると、令和7年産の日本なしの収穫量は千葉県が全国の約13%を占め、1位でした。",
+    "detail": [
+      "2位は茨城県、3位は栃木県で、関東地方の県が上位に並びます。",
+      "「二十世紀梨」で知られる鳥取県は5位でした。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Pyrus_pyrifolia_fruit_on_tree_1-PS_LR.jpg/960px-Pyrus_pyrifolia_fruit_on_tree_1-PS_LR.jpg",
+      "alt": "日本なしの実",
+      "caption": "日本なしの実",
+      "author": "PumpkinSky",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Pyrus_pyrifolia_fruit_on_tree_1-PS_LR.jpg"
+    }
+  },
+  {
+    "id": 324,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "ラ・フランスなどの西洋なしの収穫量が日本で一番多い都道府県はどこ？（令和7年産）",
+    "answer": "山形県",
+    "pref": 6,
+    "choices": [
+      "青森県",
+      "新潟県",
+      "長野県"
+    ],
+    "explanation": "農林水産省「果樹生産出荷統計」によると、令和7年産の西洋なしの収穫量は山形県が全国の約71%を占め、1位でした。",
+    "detail": [
+      "2位は青森県、3位は新潟県です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/La_France_pear_-_2024_Dec_9.jpeg/960px-La_France_pear_-_2024_Dec_9.jpeg",
+      "alt": "西洋なし「ラ・フランス」",
+      "caption": "西洋なし「ラ・フランス」",
+      "author": "Nesnad",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+      "page": "https://commons.wikimedia.org/wiki/File:La_France_pear_-_2024_Dec_9.jpeg"
+    }
+  },
+  {
+    "id": 325,
+    "category": "産業",
+    "difficulty": "hard",
+    "question": "くりの収穫量が日本で一番多い都道府県はどこ？（令和7年産）",
+    "answer": "茨城県",
+    "pref": 8,
+    "choices": [
+      "熊本県",
+      "愛媛県",
+      "岐阜県"
+    ],
+    "explanation": "農林水産省「果樹生産出荷統計」によると、令和7年産のくりの収穫量は茨城県が全国の約26%を占め、1位でした。",
+    "detail": [
+      "2位は熊本県、3位は愛媛県、4位は岐阜県です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Castanea_crenata3.jpg/960px-Castanea_crenata3.jpg",
+      "alt": "くりの実",
+      "caption": "くりの実",
+      "author": "KENPEI",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Castanea_crenata3.jpg"
+    }
+  },
+  {
+    "id": 326,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "びわの収穫量が日本で一番多い都道府県はどこ？（令和8年産）",
+    "answer": "長崎県",
+    "pref": 42,
+    "choices": [
+      "千葉県",
+      "鹿児島県",
+      "香川県"
+    ],
+    "explanation": "農林水産省「果樹生産出荷統計」によると、令和8年産のびわの収穫量は長崎県が全国の約35%を占め、1位でした。",
+    "detail": [
+      "2位は千葉県、3位は鹿児島県、4位は香川県です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Eriobotrya_japonica_5Dsr_0138-01.jpg/960px-Eriobotrya_japonica_5Dsr_0138-01.jpg",
+      "alt": "びわの実",
+      "caption": "びわの実",
+      "author": "SAplants",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Eriobotrya_japonica_5Dsr_0138-01.jpg"
+    }
+  },
+  {
+    "id": 327,
+    "category": "産業",
+    "difficulty": "hard",
+    "question": "キウイフルーツの収穫量が日本で一番多い都道府県はどこ？（令和7年産）",
+    "answer": "愛媛県",
+    "pref": 38,
+    "choices": [
+      "和歌山県",
+      "福岡県",
+      "神奈川県"
+    ],
+    "explanation": "農林水産省「果樹生産出荷統計」によると、令和7年産のキウイフルーツの収穫量は愛媛県が全国の約23%を占め、1位でした。",
+    "detail": [
+      "2位は和歌山県、3位は福岡県、4位は神奈川県です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Kiwifruit_from_Ehime_Prefecture.jpg/960px-Kiwifruit_from_Ehime_Prefecture.jpg",
+      "alt": "愛媛県産のキウイフルーツ",
+      "caption": "愛媛県産のキウイフルーツ",
+      "author": "Geographer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kiwifruit_from_Ehime_Prefecture.jpg"
+    }
+  },
+  {
+    "id": 328,
+    "category": "産業",
+    "difficulty": "easy",
+    "question": "乳用牛の飼育頭数が日本で一番多い都道府県はどこ？（2026年2月1日現在）",
+    "answer": "北海道",
+    "pref": 1,
+    "choices": [
+      "栃木県",
+      "熊本県",
+      "岩手県"
+    ],
+    "explanation": "農林水産省「畜産統計」（令和8年2月1日現在）によると、乳用牛の飼育頭数は北海道が81万9800頭で、全国128万6000頭の6割以上を占めます。",
+    "detail": [
+      "2位は栃木県、3位は熊本県、4位は岩手県です。",
+      "北海道の根釧台地などでは、大規模な酪農が行われています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Holstein_Friesian_cattle_in_Hokkaido%2C_Japan_1.jpg/960px-Holstein_Friesian_cattle_in_Hokkaido%2C_Japan_1.jpg",
+      "alt": "ホルスタイン（北海道）",
+      "caption": "ホルスタイン（北海道）",
+      "author": "ノボホショコロトソ",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Holstein_Friesian_cattle_in_Hokkaido,_Japan_1.jpg"
+    }
+  },
+  {
+    "id": 329,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "豚の飼育頭数が日本で一番多い都道府県はどこ？（2026年2月1日現在）",
+    "answer": "鹿児島県",
+    "pref": 46,
+    "choices": [
+      "北海道",
+      "宮崎県",
+      "千葉県"
+    ],
+    "explanation": "農林水産省「畜産統計」（令和8年2月1日現在）によると、豚の飼育頭数は鹿児島県が111万5000頭で全国1位でした。",
+    "detail": [
+      "2位は北海道、3位は宮崎県、4位は千葉県です。",
+      "同じ統計で、肉用牛のうち黒毛和種の頭数も鹿児島県が1位です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/%E9%B9%BF%E5%85%90%E5%B3%B6%E9%BB%92%E8%B1%9A%E8%B5%A4%E3%83%AF%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%86%E3%83%BC%E3%82%AD%E5%BC%81%E5%BD%93%EF%BC%88%E5%87%BA%E6%B0%B4%E9%A7%85%EF%BC%8920230112-P1021007.jpg/960px-%E9%B9%BF%E5%85%90%E5%B3%B6%E9%BB%92%E8%B1%9A%E8%B5%A4%E3%83%AF%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%86%E3%83%BC%E3%82%AD%E5%BC%81%E5%BD%93%EF%BC%88%E5%87%BA%E6%B0%B4%E9%A7%85%EF%BC%8920230112-P1021007.jpg",
+      "alt": "鹿児島黒豚を使った駅弁（出水駅）",
+      "caption": "鹿児島黒豚を使った駅弁（出水駅）",
+      "author": "くろふね",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%B9%BF%E5%85%90%E5%B3%B6%E9%BB%92%E8%B1%9A%E8%B5%A4%E3%83%AF%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%86%E3%83%BC%E3%82%AD%E5%BC%81%E5%BD%93%EF%BC%88%E5%87%BA%E6%B0%B4%E9%A7%85%EF%BC%8920230112-P1021007.jpg"
+    }
+  },
+  {
+    "id": 330,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "養殖のまだいの収獲量が日本で一番多い都道府県はどこ？（令和6年）",
+    "answer": "愛媛県",
+    "pref": 38,
+    "choices": [
+      "熊本県",
+      "高知県",
+      "三重県"
+    ],
+    "explanation": "農林水産省「漁業・養殖業生産統計」によると、令和6年のまだい養殖の収獲量は愛媛県が全国の約57.2%を占め、1位でした。",
+    "detail": [
+      "2位は熊本県、3位は高知県、4位は三重県です。",
+      "愛媛県の宇和海沿岸は入り組んだリアス海岸で波が穏やかなため、養殖が盛んです。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Pagrus_major_Red_seabream_ja01.jpg/960px-Pagrus_major_Red_seabream_ja01.jpg",
+      "alt": "まだい",
+      "caption": "まだい",
+      "author": "Miya",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Pagrus_major_Red_seabream_ja01.jpg"
+    }
+  },
+  {
+    "id": 331,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "養殖のわかめの収獲量が日本で一番多い都道府県はどこ？（令和6年）",
+    "answer": "宮城県",
+    "pref": 4,
+    "choices": [
+      "岩手県",
+      "徳島県",
+      "兵庫県"
+    ],
+    "explanation": "農林水産省「漁業・養殖業生産統計」によると、令和6年のわかめ類養殖の収獲量は宮城県が全国の約44.1%を占め、1位でした。",
+    "detail": [
+      "2位は岩手県（約30.5%）で、三陸海岸の2県で全国の7割以上を占めます。3位は徳島県、4位は兵庫県です。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Undaria_pinnatifida_1.jpg",
+      "alt": "わかめ",
+      "caption": "わかめ",
+      "author": "Voctir",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Undaria_pinnatifida_1.jpg"
+    }
+  },
+  {
+    "id": 332,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "養殖のもずくの収獲量が日本で一番多い都道府県はどこ？（令和6年）",
+    "answer": "沖縄県",
+    "pref": 47,
+    "choices": [
+      "鹿児島県",
+      "長崎県",
+      "高知県"
+    ],
+    "explanation": "農林水産省「漁業・養殖業生産統計」によると、令和6年のもずく類養殖の収獲量は沖縄県が全国の約99.7%を占め、1位でした。",
+    "detail": [
+      "国内で養殖されるもずくのほとんどが沖縄県産です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Japanese_Mozuku.jpg/960px-Japanese_Mozuku.jpg",
+      "alt": "もずく",
+      "caption": "もずく",
+      "author": "DryPot",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Japanese_Mozuku.jpg"
+    }
+  },
+  {
+    "id": 333,
+    "category": "産業",
+    "difficulty": "hard",
+    "question": "養殖のくろまぐろの収獲量が日本で一番多い都道府県はどこ？（令和6年）",
+    "answer": "長崎県",
+    "pref": 42,
+    "choices": [
+      "鹿児島県",
+      "高知県",
+      "愛媛県"
+    ],
+    "explanation": "農林水産省「漁業・養殖業生産統計」によると、令和6年のくろまぐろ養殖の収獲量は長崎県が全国の約35.7%を占め、1位でした。",
+    "detail": [
+      "2位は鹿児島県、3位は高知県、4位は愛媛県です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Pacific_bluefin_tuna.jpg/960px-Pacific_bluefin_tuna.jpg",
+      "alt": "くろまぐろ",
+      "caption": "くろまぐろ",
+      "author": "aes256",
+      "license": "CC BY 2.1 jp",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.1/jp/",
+      "page": "https://commons.wikimedia.org/wiki/File:Pacific_bluefin_tuna.jpg"
+    }
+  },
+  {
+    "id": 334,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "養殖のうなぎの収獲量が日本で一番多い都道府県はどこ？（令和6年）",
+    "answer": "鹿児島県",
+    "pref": 46,
+    "choices": [
+      "愛知県",
+      "宮崎県",
+      "静岡県"
+    ],
+    "explanation": "農林水産省「漁業・養殖業生産統計」によると、令和6年のうなぎ養殖の収獲量は鹿児島県が全国の約42.9%を占め、1位でした。",
+    "detail": [
+      "2位は愛知県（約25.5%）、3位は宮崎県、4位は浜名湖がある静岡県です。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/9/98/Anguilla_japonica.jpg",
+      "alt": "ニホンウナギ",
+      "caption": "ニホンウナギ",
+      "author": "opencage",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Anguilla_japonica.jpg"
+    }
+  },
+  {
+    "id": 335,
+    "category": "産業",
+    "difficulty": "hard",
+    "question": "養殖のぎんざけの収獲量が日本で一番多い都道府県はどこ？（令和6年）",
+    "answer": "宮城県",
+    "pref": 4,
+    "choices": [
+      "岩手県",
+      "青森県",
+      "新潟県"
+    ],
+    "explanation": "農林水産省「漁業・養殖業生産統計」によると、令和6年のぎんざけ養殖の収獲量は宮城県が全国の約78.2%を占め、1位でした。",
+    "detail": [
+      "2位は岩手県です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Coho_salmon_USFWS.png/960px-Coho_salmon_USFWS.png",
+      "alt": "ぎんざけ",
+      "caption": "ぎんざけ",
+      "author": "U.S. Fish and Wildlife Service",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Coho_salmon_USFWS.png",
+      "page": "https://commons.wikimedia.org/wiki/File:Coho_salmon_USFWS.png"
+    }
+  },
+  {
+    "id": 336,
+    "category": "地理",
+    "difficulty": "easy",
+    "question": "総務省の家計調査（県庁所在市・政令指定都市別、2023〜2025年平均）で、1世帯あたりのかつおの購入量が日本で一番多い都市はどこ？",
+    "answer": "高知市",
+    "pref": 39,
+    "choices": [
+      "水戸市",
+      "静岡市",
+      "宮崎市"
+    ],
+    "explanation": "総務省「家計調査」（二人以上の世帯、2023〜2025年平均）によると、かつおの年間購入量は高知市が3574gで1位、2位は水戸市の1375gでした。",
+    "detail": [
+      "全国平均の829gと比べると、高知市は4倍以上です。",
+      "高知県では、表面をあぶった「かつおのたたき」が名物です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Katsuo_no_tataki_at_Kochi_City.jpg/960px-Katsuo_no_tataki_at_Kochi_City.jpg",
+      "alt": "かつおのたたき（高知市）",
+      "caption": "かつおのたたき（高知市）",
+      "author": "ノボホショコロトソ",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Katsuo_no_tataki_at_Kochi_City.jpg"
+    }
+  },
+  {
+    "id": 337,
+    "category": "地理",
+    "difficulty": "normal",
+    "question": "総務省の家計調査（県庁所在市・政令指定都市別、2023〜2025年平均）で、1世帯あたりのしじみの購入量が日本で一番多い都市はどこ？",
+    "answer": "松江市",
+    "pref": 32,
+    "choices": [
+      "青森市",
+      "鳥取市",
+      "秋田市"
+    ],
+    "explanation": "総務省「家計調査」（二人以上の世帯、2023〜2025年平均）によると、しじみの年間購入量は松江市が2055gで1位、2位は青森市の798gでした。",
+    "detail": [
+      "松江市に接する汽水湖の宍道湖は、ヤマトシジミの産地として知られます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Shizimi%28corbicula_japonica%29_2014.jpg/960px-Shizimi%28corbicula_japonica%29_2014.jpg",
+      "alt": "ヤマトシジミ",
+      "caption": "ヤマトシジミ",
+      "author": "Kentin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Shizimi(corbicula_japonica)_2014.jpg"
+    }
+  },
+  {
+    "id": 338,
+    "category": "地理",
+    "difficulty": "hard",
+    "question": "総務省の家計調査（県庁所在市・政令指定都市別、2023〜2025年平均）で、1世帯あたりのぶりの購入量が日本で一番多い都市はどこ？",
+    "answer": "富山市",
+    "pref": 16,
+    "choices": [
+      "金沢市",
+      "福井市",
+      "鳥取市"
+    ],
+    "explanation": "総務省「家計調査」（二人以上の世帯、2023〜2025年平均）によると、ぶりの年間購入量は富山市が2835gで1位、2位は金沢市の2315gでした。",
+    "detail": [
+      "日本海側の北陸地方の都市が上位に並びます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/%E3%83%96%E3%83%AA%E5%A4%A7%E6%A0%B9%EF%BC%88%E6%B0%B7%E8%A6%8B%E9%AD%9A%E5%B8%82%E5%A0%B4%E9%A3%9F%E5%A0%82%EF%BC%8920240210-P1038590.jpg/960px-%E3%83%96%E3%83%AA%E5%A4%A7%E6%A0%B9%EF%BC%88%E6%B0%B7%E8%A6%8B%E9%AD%9A%E5%B8%82%E5%A0%B4%E9%A3%9F%E5%A0%82%EF%BC%8920240210-P1038590.jpg",
+      "alt": "ぶり大根（富山県氷見市）",
+      "caption": "ぶり大根（富山県氷見市）",
+      "author": "くろふね",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:%E3%83%96%E3%83%AA%E5%A4%A7%E6%A0%B9%EF%BC%88%E6%B0%B7%E8%A6%8B%E9%AD%9A%E5%B8%82%E5%A0%B4%E9%A3%9F%E5%A0%82%EF%BC%8920240210-P1038590.jpg"
+    }
+  },
+  {
+    "id": 339,
+    "category": "地理",
+    "difficulty": "normal",
+    "question": "総務省の家計調査（県庁所在市・政令指定都市別、2023〜2025年平均）で、1世帯あたりのまぐろの購入量が日本で一番多い都市はどこ？",
+    "answer": "静岡市",
+    "pref": 22,
+    "choices": [
+      "甲府市",
+      "宇都宮市",
+      "前橋市"
+    ],
+    "explanation": "総務省「家計調査」（二人以上の世帯、2023〜2025年平均）によると、まぐろの年間購入量は静岡市が3715gで1位、2位は甲府市でした。",
+    "detail": [
+      "海のない山梨県の甲府市が2位に入っているのも特徴です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Maguro_don.jpg/960px-Maguro_don.jpg",
+      "alt": "まぐろ丼",
+      "caption": "まぐろ丼",
+      "author": "Misei sen",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Maguro_don.jpg"
+    }
+  },
+  {
+    "id": 340,
+    "category": "地理",
+    "difficulty": "easy",
+    "question": "総務省の家計調査（県庁所在市・政令指定都市別、2023〜2025年平均）で、1世帯あたりの「生うどん・そば」の購入量が日本で一番多い都市はどこ？",
+    "answer": "高松市",
+    "pref": 37,
+    "choices": [
+      "堺市",
+      "徳島市",
+      "岡山市"
+    ],
+    "explanation": "総務省「家計調査」（二人以上の世帯、2023〜2025年平均）によると、生うどん・そばの年間購入量は高松市が1万7369gで1位、2位は堺市の1万3611gでした。",
+    "detail": [
+      "香川県は「讃岐うどん」で知られます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Kama-age_sanuki_udon_by_sekido_in_Takamatsu%2C_Kagawa.jpg/960px-Kama-age_sanuki_udon_by_sekido_in_Takamatsu%2C_Kagawa.jpg",
+      "alt": "釜揚げうどん（香川県高松市）",
+      "caption": "釜揚げうどん（香川県高松市）",
+      "author": "sekido",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kama-age_sanuki_udon_by_sekido_in_Takamatsu,_Kagawa.jpg"
+    }
+  },
+  {
+    "id": 341,
+    "category": "地理",
+    "difficulty": "hard",
+    "question": "総務省の家計調査（県庁所在市・政令指定都市別、2023〜2025年平均）で、1世帯あたりの外食の「中華そば」への支出金額が日本で一番多い都市はどこ？",
+    "answer": "山形市",
+    "pref": 6,
+    "choices": [
+      "新潟市",
+      "仙台市",
+      "福島市"
+    ],
+    "explanation": "総務省「家計調査」（二人以上の世帯、2023〜2025年平均）によると、外食の中華そばへの年間支出金額は山形市が2万1695円で1位、2位は新潟市の1万6863円でした。",
+    "detail": [
+      "写真は山形市の中華そばです。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Yamagata_%22Shu-chan%22_Hirashi_ramen_%289041262125%29.jpg",
+      "alt": "中華そば（山形市）",
+      "caption": "中華そば（山形市）",
+      "author": "Junya Ogura",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamagata_%22Shu-chan%22_Hirashi_ramen_(9041262125).jpg"
+    }
+  },
+  {
+    "id": 342,
+    "category": "地理",
+    "difficulty": "hard",
+    "question": "総務省の家計調査（県庁所在市・政令指定都市別、2023〜2025年平均）で、1世帯あたりのかにの購入量が日本で一番多い都市はどこ？",
+    "answer": "鳥取市",
+    "pref": 31,
+    "choices": [
+      "和歌山市",
+      "金沢市",
+      "福井市"
+    ],
+    "explanation": "総務省「家計調査」（二人以上の世帯、2023〜2025年平均）によると、かにの年間購入量は鳥取市が2760gで1位、2位は和歌山市の1311gでした。",
+    "detail": [
+      "1位の鳥取市は2位の2倍以上です。鳥取県の境港はベニズワイガニの水揚げで知られます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Chionoecetes_japonicus_Kanikko-kan.jpg/960px-Chionoecetes_japonicus_Kanikko-kan.jpg",
+      "alt": "ベニズワイガニ（鳥取県立かにっこ館）",
+      "caption": "ベニズワイガニ（鳥取県立かにっこ館）",
+      "author": "Totti",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Chionoecetes_japonicus_Kanikko-kan.jpg"
+    }
+  },
+  {
+    "id": 343,
+    "category": "地理",
+    "difficulty": "hard",
+    "question": "総務省の家計調査（県庁所在市・政令指定都市別、2023〜2025年平均）で、1世帯あたりのみその購入量が日本で一番多い都市はどこ？",
+    "answer": "長野市",
+    "pref": 20,
+    "choices": [
+      "秋田市",
+      "青森市",
+      "盛岡市"
+    ],
+    "explanation": "総務省「家計調査」（二人以上の世帯、2023〜2025年平均）によると、みその年間購入量は長野市が6606gで1位、2位は秋田市の5987gでした。",
+    "detail": [
+      "長野県は「信州みそ」の産地として知られます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Miso_002.jpg/960px-Miso_002.jpg",
+      "alt": "みそ",
+      "caption": "みそ",
+      "author": "star5112",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Miso_002.jpg"
+    }
+  },
+  {
+    "id": 344,
+    "category": "地理",
+    "difficulty": "hard",
+    "question": "総務省の家計調査（県庁所在市・政令指定都市別、2023〜2025年平均）で、1世帯あたりの牛肉の購入量・支出金額がともに日本で一番多い都市はどこ？",
+    "answer": "京都市",
+    "pref": 26,
+    "choices": [
+      "堺市",
+      "和歌山市",
+      "奈良市"
+    ],
+    "explanation": "総務省「家計調査」（二人以上の世帯、2023〜2025年平均）によると、牛肉の年間購入量は京都市が8119g、支出金額は3万6081円で、どちらも1位でした。",
+    "detail": [
+      "購入量・支出金額とも、2位にも近畿地方の都市が入っています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Sukiyaki_%286290845042%29.jpg/960px-Sukiyaki_%286290845042%29.jpg",
+      "alt": "すき焼き",
+      "caption": "すき焼き",
+      "author": "cyclonebill",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sukiyaki_(6290845042).jpg"
+    }
+  },
+  {
+    "id": 345,
+    "category": "地理",
+    "difficulty": "hard",
+    "question": "総務省の家計調査（県庁所在市・政令指定都市別、2023〜2025年平均）で、1世帯あたりの外食の「すし」への支出金額が日本で一番多い都市はどこ？",
+    "answer": "金沢市",
+    "pref": 17,
+    "choices": [
+      "富山市",
+      "福井市",
+      "静岡市"
+    ],
+    "explanation": "総務省「家計調査」（二人以上の世帯、2023〜2025年平均）によると、外食のすしへの年間支出金額は金沢市が2万2406円で1位、2位は富山市の2万1750円でした。",
+    "detail": [
+      "北陸地方の2都市が1位・2位に並んでいます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Sushi_plate_and_green_tea_at_a_conveyor-belt_sushi_restaurant%2C_Kanazawa%2C_June_2017.jpg/960px-Sushi_plate_and_green_tea_at_a_conveyor-belt_sushi_restaurant%2C_Kanazawa%2C_June_2017.jpg",
+      "alt": "回転ずしのすし（金沢市）",
+      "caption": "回転ずしのすし（金沢市）",
+      "author": "NevinThompson",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sushi_plate_and_green_tea_at_a_conveyor-belt_sushi_restaurant,_Kanazawa,_June_2017.jpg"
+    }
   }
 ]
