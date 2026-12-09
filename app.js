@@ -8,8 +8,6 @@ const EXPLAIN_DELAY_MS = 900;           // 解答から解説ウィンドウを�
 
 const el = {
   correct: document.getElementById('correct'),
-  answered: document.getElementById('answered'),
-  lit: document.getElementById('lit'),
   reset: document.getElementById('reset'),
   qno: document.getElementById('qno'),
   category: document.getElementById('category'),
@@ -74,7 +72,6 @@ function shuffle(arr) { // Fisher-Yates
 // ---- 地図（ドット絵の描画は pixel-earth.js） ----
 function renderLit() {
   PixelEarth.setLit(lit);
-  el.lit.textContent = lit.size;
 }
 
 // 照準の横に都道府県名のラベルを出す（文字だけは DOM で描く）
@@ -108,7 +105,6 @@ function clearReticle() {
 
 function renderScore() {
   el.correct.textContent = score.correct;
-  el.answered.textContent = score.answered;
 }
 
 el.reset.addEventListener('click', () => {

@@ -23,19 +23,14 @@
     </header>
 
     <section id="quiz" class="card" aria-label="問題">
-      <p class="log-head"><span id="qno">受信待機</span><span id="category" class="tag"></span></p>
+      <div class="log-head"><span id="qno">受信待機</span><span id="category" class="tag"></span>
+        <span class="score">正解 <strong id="correct">0</strong></span>
+        <button id="reset" type="button" class="cmd ghost">リセット</button>
+      </div>
       <p id="question" aria-live="polite" title="クリックで全文表示"></p>
       <div id="choices" role="group" aria-label="選択肢"></div>
     </section>
 
-    <section id="status" class="card small" aria-label="記録">
-      <dl class="stats" id="score">
-        <div><dt>正解</dt><dd id="correct">0</dd></div>
-        <div><dt>解答</dt><dd id="answered">0</dd></div>
-        <div><dt>点灯</dt><dd><span id="lit">0</span><small>/47</small></dd></div>
-      </dl>
-      <button id="reset" type="button" class="cmd ghost">記録をリセット</button>
-    </section>
   </main>
 
   <!-- 解答後の解説ウィンドウ（画面中央） -->
