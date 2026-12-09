@@ -92,7 +92,8 @@ body {
 .tag:empty { display: none; }
 
 #question { margin: 0 0 18px; min-height: 3.5em; font-size: 1.2rem; line-height: 1.75; white-space: pre-wrap; cursor: pointer; }
-#question.typing::after {
+#question .rest { visibility: hidden; }
+#question.typing .typed::after {
   content: ''; display: inline-block; width: .55em; height: 1em; margin-left: 2px; vertical-align: -0.1em;
   background: var(--gold); animation: blink 1s steps(1) infinite;
 }
@@ -162,6 +163,10 @@ body {
 #result.ok { color: var(--gold); }
 #result.ng { color: var(--coral); }
 #answer-line { margin: 0; font-size: 1.25rem; }
+/* 地名のふりがな */
+ruby { ruby-position: over; }
+rt { font-size: .5em; letter-spacing: .02em; opacity: .85; }
+#choices button ruby { line-height: 1.9; }
 .explain-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 26px; min-height: 0; }
 .explain-body:has(#figure[hidden]) { grid-template-columns: 1fr; }
 /* 幅が狭いときは写真を上、本文を下に */

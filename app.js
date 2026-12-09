@@ -69,6 +69,17 @@ function shuffle(arr) { // Fisher-Yates
   return a;
 }
 
+// 地名にふりがな（<ruby>）を付けたノードを返す。読みが未登録なら文字だけ
+function placeName(name) {
+  const yomi = typeof READINGS !== 'undefined' && READINGS[name];
+  if (!yomi) return document.createTextNode(name);
+  const r = document.createElement('ruby');
+  const rt = document.createElement('rt');
+  rt.textContent = yomi;
+  r.append(name, rt);
+  return r;
+}
+
 // ---- 地図（ドット絵の描画は pixel-earth.js） ----
 function renderLit() {
   PixelEarth.setLit(lit);
@@ -118,11 +129,19 @@ el.reset.addEventListener('click', () => {
 });
 
 // ---- タイプライター表示 ----
+// 全文を最初から配置し、未表示の部分は visibility:hidden で隠す。
+// こうすると問題文の高さ（行数）が最初から確定し、タイプ中に下の選択肢やカードがズレない。
 function typeText(target, text) {
   return new Promise((resolve) => {
     const chars = Array.from(text); // サロゲートペア対策
     let i = 0;
-    target.textContent = '';
+    const typed = document.createElement('span');
+    typed.className = 'typed';
+    const rest = document.createElement('span');
+    rest.className = 'rest';
+    rest.setAttribute('aria-hidden', 'true');
+    rest.textContent = text;
+    target.replaceChildren(typed, rest);
     target.classList.add('typing');
     const finish = () => {
       clearInterval(typingTimer);
@@ -134,7 +153,8 @@ function typeText(target, text) {
     };
     typingDone = finish;
     typingTimer = setInterval(() => {
-      target.textContent += chars[i++];
+      typed.textContent += chars[i++];
+      rest.textContent = chars.slice(i).join('');
       if (i >= chars.length) finish();
     }, TYPE_INTERVAL_MS);
   });
@@ -166,9 +186,7 @@ async function showQuestion() {
   el.choices.innerHTML = '';
   clearReticle();
 
-  await typeText(el.question, q.question);
-  if (current !== q) return;
-
+  // 選択肢を先に出してから問題文をタイプする（後から選択肢が出てレイアウトがズレるのを防ぐ）
   const options = shuffle([q.answer, ...q.choices]);
   options.forEach((opt, i) => {
     const b = document.createElement('button');
@@ -178,15 +196,18 @@ async function showQuestion() {
     k.className = 'key';
     k.textContent = i + 1;
     k.setAttribute('aria-hidden', 'true');
-    b.append(k, document.createTextNode(opt));
+    b.append(k, placeName(opt));
     b.addEventListener('click', () => answer(q, opt));
     el.choices.appendChild(b);
   });
+
+  await typeText(el.question, q.question);
 }
 
 function answer(q, selected) {
   if (answeredCurrent) return;
   answeredCurrent = true;
+  if (typingDone) typingDone(); // タイプ途中で答えたら全文を表示
   const isCorrect = selected === q.answer;
   for (const b of el.choices.querySelectorAll('button')) {
     b.disabled = true;
@@ -207,12 +228,14 @@ function answer(q, selected) {
     showReticle(q.pref, isCorrect);
   }
 
-  el.result.textContent = isCorrect ? '正解！' : `不正解。正解は「${q.answer}」`;
+  if (isCorrect) el.result.textContent = '正解！';
+  else el.result.replaceChildren('不正解。正解は「', placeName(q.answer), '」');
   el.result.className = isCorrect ? 'ok' : 'ng';
   // 詳しい解説がある問題は、短い解説と内容が重なるのでそちらだけ表示する
   el.explanation.textContent = (q.detail && q.detail.length) ? '' : (q.explanation || '');
   const prefName = Number.isInteger(q.pref) && PREF_NAMES[q.pref];
-  el.answerLine.textContent = `答え：${q.answer}${prefName && prefName !== q.answer ? `（${prefName}）` : ''}`;
+  el.answerLine.replaceChildren('答え：', placeName(q.answer));
+  if (prefName && prefName !== q.answer) el.answerLine.append('（', placeName(prefName), '）');
   renderDetail(q);
   // 地図の照準を少し見せてから、解説ウィンドウを開く
   explainTimer = setTimeout(openExplain, EXPLAIN_DELAY_MS);
