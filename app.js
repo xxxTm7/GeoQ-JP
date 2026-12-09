@@ -1,9 +1,6 @@
 'use strict';
 
 const QUESTIONS_URL = 'data/questions.json';
-const STORAGE_KEY = 'geoq-jp-score';    // { correct, answered, points }
-const MAP_KEY = 'geoq-jp-lit';          // 点灯済み都道府県コードの配列
-const COMBO_KEY = 'geoq-jp-combo';      // { streak: 今の連続正解数, best: 最高記録 }（連続正解の導入時に追加した新しいキー）
 const TYPE_INTERVAL_MS = 60;            // 1文字あたりの表示間隔
 const EXPLAIN_DELAY_MS = 900;           // 解答から解説ウィンドウを開くまで
 // 難易度と、正解したときにもらえるポイント。問題データの difficulty に対応（省略時は normal）
@@ -17,46 +14,54 @@ function difficultyOf(q) { return DIFFICULTY[q.difficulty] ? q.difficulty : 'nor
 // 正解の都道府県コード。pref は1つ（数値）か、山や川など複数県にまたがるときは配列
 function prefsOf(q) { return [].concat(q.pref ?? []).filter((c) => Number.isInteger(c) && PREF_NAMES[c]); }
 
+const $ = (id) => document.getElementById(id);
 const el = {
-  correct: document.getElementById('correct'),
-  rate: document.getElementById('rate'),
-  ratio: document.getElementById('ratio'),
-  stats: document.getElementById('stats'),
-  statsToggle: document.getElementById('stats-toggle'),
-  points: document.getElementById('points'),
-  difficulty: document.getElementById('difficulty'),
-  reset: document.getElementById('reset'),
-  qno: document.getElementById('qno'),
-  category: document.getElementById('category'),
-  question: document.getElementById('question'),
-  choices: document.getElementById('choices'),
-  result: document.getElementById('result'),
-  explanation: document.getElementById('explanation'),
-  next: document.getElementById('next'),
-  map: document.getElementById('map'),
-  targetLabels: document.getElementById('target-labels'),
-  explain: document.getElementById('explain'),
-  answerLine: document.getElementById('answer-line'),
-  detail: document.getElementById('detail'),
-  figure: document.getElementById('figure'),
-  photo: document.getElementById('photo'),
-  caption: document.getElementById('caption'),
-  credit: document.getElementById('credit'),
-  clock: document.getElementById('clock'),
-  rank: document.getElementById('rank'),
-  rankName: document.getElementById('rank-name'),
-  rankNext: document.getElementById('rank-next'),
-  rankFill: document.getElementById('rank-fill'),
-  rankNote: document.getElementById('rank-note'),
-  rankup: document.getElementById('rankup'),
-  rankupBadge: document.getElementById('rankup-badge'),
-  rankupName: document.getElementById('rankup-name'),
-  combo: document.getElementById('combo'),
-  comboN: document.getElementById('combo-n'),
-  comboSub: document.getElementById('combo-sub'),
-  comboSparks: document.getElementById('combo-sparks'),
-  comboFlash: document.getElementById('combo-flash'),
-  best: document.getElementById('best'),
+  correct: $('correct'),
+  rate: $('rate'),
+  ratio: $('ratio'),
+  stats: $('stats'),
+  statsToggle: $('stats-toggle'),
+  points: $('points'),
+  difficulty: $('difficulty'),
+  reset: $('reset'),
+  qno: $('qno'),
+  category: $('category'),
+  question: $('question'),
+  choices: $('choices'),
+  result: $('result'),
+  explanation: $('explanation'),
+  next: $('next'),
+  map: $('map'),
+  targetLabels: $('target-labels'),
+  explain: $('explain'),
+  answerLine: $('answer-line'),
+  detail: $('detail'),
+  figure: $('figure'),
+  photo: $('photo'),
+  caption: $('caption'),
+  credit: $('credit'),
+  clock: $('clock'),
+  rank: $('rank'),
+  rankName: $('rank-name'),
+  rankNext: $('rank-next'),
+  rankFill: $('rank-fill'),
+  rankNote: $('rank-note'),
+  rankup: $('rankup'),
+  rankupBadge: $('rankup-badge'),
+  rankupName: $('rankup-name'),
+  combo: $('combo'),
+  comboN: $('combo-n'),
+  comboSub: $('combo-sub'),
+  comboSparks: $('combo-sparks'),
+  comboFlash: $('combo-flash'),
+  best: $('best'),
+  resetConfirm: $('reset-confirm'),
+  resetYes: $('reset-yes'),
+  resetNo: $('reset-no'),
+  explainCard: document.querySelector('#explain .explain-card'),
+  explainText: document.querySelector('#explain .explain-text'),
+  explainBody: document.querySelector('#explain .explain-body'),
+  leader: $('leader'),
 };
 
 let questions = [];
@@ -68,44 +73,10 @@ let answeredCurrent = false;
 let shownCount = 0;
 let explainTimer = null;
 
-// ---- 記録（localStorage） ----
-function loadScore() {
-  try {
-    const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (s && Number.isInteger(s.correct) && Number.isInteger(s.answered)) {
-      // ポイント導入前の記録には points が無いので 0 から数える
-      return { correct: s.correct, answered: s.answered, points: Number.isInteger(s.points) ? s.points : 0 };
-    }
-  } catch (_) { /* 壊れたデータは無視 */ }
-  return { correct: 0, answered: 0, points: 0 };
-}
-function saveScore(s) { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
-
-function loadLit() {
-  try {
-    const a = JSON.parse(localStorage.getItem(MAP_KEY));
-    if (Array.isArray(a)) return new Set(a.filter((c) => Number.isInteger(c) && c >= 1 && c <= 47));
-  } catch (_) { /* 壊れたデータは無視 */ }
-  return new Set();
-}
-function saveLit(set) { localStorage.setItem(MAP_KEY, JSON.stringify([...set].sort((a, b) => a - b))); }
-
-// 連続正解。キーが無い（導入前から遊んでいる人）・壊れているときは 0 から数える
-function loadCombo() {
-  try {
-    const c = JSON.parse(localStorage.getItem(COMBO_KEY));
-    if (c && Number.isInteger(c.streak) && c.streak >= 0) {
-      const best = Number.isInteger(c.best) && c.best >= 0 ? c.best : 0;
-      return { streak: c.streak, best: Math.max(best, c.streak) };
-    }
-  } catch (_) { /* 壊れたデータは無視 */ }
-  return { streak: 0, best: 0 };
-}
-function saveCombo(c) { localStorage.setItem(COMBO_KEY, JSON.stringify(c)); }
-
-let score = loadScore();
-let lit = loadLit();
-let combo = loadCombo();
+// ---- 記録（localStorage の読み書きは storage.js） ----
+let score = Store.loadScore();
+let lit = Store.loadLit();
+let combo = Store.loadCombo();
 
 // ---- ユーティリティ ----
 function shuffle(arr) { // Fisher-Yates
@@ -115,6 +86,13 @@ function shuffle(arr) { // Fisher-Yates
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
+}
+
+// CSS アニメーション（クラス cls）を最初から再生し直す
+function replay(node, cls) {
+  node.classList.remove(cls);
+  void node.offsetWidth;   // いったんレイアウトさせて、アニメーションの状態を捨てる
+  node.classList.add(cls);
 }
 
 // 地名にふりがな（<ruby>）を付けたノードを返す。読みが未登録なら文字だけ
@@ -223,9 +201,7 @@ function showRankUp(r) {
   el.rankupBadge.replaceChildren(Rank.badge(r, 96));
   el.rankupName.textContent = `${r.name} になりました`;
   el.rankup.hidden = false;
-  el.rankup.classList.remove('pop');
-  void el.rankup.offsetWidth;    // アニメーションを最初から再生させる
-  el.rankup.classList.add('pop');
+  replay(el.rankup, 'pop');
   clearTimeout(rankupTimer);
   rankupTimer = setTimeout(() => { el.rankup.hidden = true; }, 2600);
 }
@@ -241,6 +217,8 @@ function comboTier(n) {
   if (n === 3) return 1;
   return 0;
 }
+// 到達済みの段階（解説の「○連続」チップの色）。4連続は3連続の色、6〜9連続は5連続の色
+function comboLevel(n) { return n >= 10 ? 3 : n >= 5 ? 2 : n >= 3 ? 1 : 0; }
 const COMBO_SHOW_MS = [0, 1400, 1800, 2400];
 // 連続正解ボーナス（演出の段階と同じ回数でもらえる）：3連続 +50p、5連続 +100p、10連続以降は毎回 +150p
 const COMBO_BONUS = [0, 50, 100, 150];
@@ -260,10 +238,9 @@ function showCombo(n, tier) {
   el.comboSub.textContent = `${n}問連続正解${tier === 3 ? '！' : ''} ボーナス +${COMBO_BONUS[tier]}p`;
   el.combo.className = `combo tier${tier}`;
   el.combo.hidden = false;
-  void el.combo.offsetWidth;     // アニメーションを最初から再生させる
-  el.combo.classList.add('pop');
+  replay(el.combo, 'pop');
   el.comboFlash.hidden = tier < 3;   // 10連続以上は画面の縁を金色に点滅させる
-  if (tier >= 3) { el.comboFlash.classList.remove('pop'); void el.comboFlash.offsetWidth; el.comboFlash.classList.add('pop'); }
+  if (tier >= 3) replay(el.comboFlash, 'pop');
   clearTimeout(comboTimer);
   comboTimer = setTimeout(hideCombo, COMBO_SHOW_MS[tier]);
 }
@@ -278,26 +255,25 @@ el.statsToggle.addEventListener('click', () => {
   const open = el.stats.hidden;
   el.stats.hidden = !open;
   el.statsToggle.setAttribute('aria-expanded', open);
-  if (!open) { resetConfirm.hidden = true; el.reset.hidden = false; }   // 閉じたら確認も取り消す
+  if (!open) { el.resetConfirm.hidden = true; el.reset.hidden = false; }   // 閉じたら確認も取り消す
 });
 
 // リセットは「成績」を開いた中にあり、押すと確認を出す（「リセットする」を押したときだけ消す）
-const resetConfirm = document.getElementById('reset-confirm');
 const showResetConfirm = (on) => {
-  resetConfirm.hidden = !on;
+  el.resetConfirm.hidden = !on;
   el.reset.hidden = on;
-  if (on) document.getElementById('reset-no').focus(); else el.reset.focus({ preventScroll: true });
+  if (on) el.resetNo.focus(); else el.reset.focus({ preventScroll: true });
 };
 el.reset.addEventListener('click', () => showResetConfirm(true));
-document.getElementById('reset-no').addEventListener('click', () => showResetConfirm(false));
-document.getElementById('reset-yes').addEventListener('click', () => {
+el.resetNo.addEventListener('click', () => showResetConfirm(false));
+el.resetYes.addEventListener('click', () => {
   showResetConfirm(false);
   score = { correct: 0, answered: 0, points: 0 };
   lit = new Set();
   combo = { streak: 0, best: 0 };
-  saveScore(score);
-  saveLit(lit);
-  saveCombo(combo);
+  Store.saveScore(score);
+  Store.saveLit(lit);
+  Store.saveCombo(combo);
   renderScore();
   renderLit();
   clearReticle();
@@ -360,12 +336,12 @@ async function showQuestion() {
   el.result.textContent = '';
   el.result.className = '';
   el.explanation.textContent = '';
-  el.detail.innerHTML = '';
+  el.detail.replaceChildren();
   el.figure.hidden = true;
   el.photo.removeAttribute('src');
   clearTimeout(explainTimer);
   el.explain.hidden = true;
-  el.choices.innerHTML = '';
+  el.choices.replaceChildren();
   clearReticle();
 
   // 選択肢を先に出してから問題文をタイプする（後から選択肢が出てレイアウトがズレるのを防ぐ）
@@ -390,8 +366,8 @@ function answer(q, selected) {
   if (answeredCurrent) return;
   answeredCurrent = true;
   if (typingDone) typingDone(); // タイプ途中で答えたら全文を表示
-  Sound.se(selected === q.answer ? 'correct' : 'wrong');
   const isCorrect = selected === q.answer;
+  Sound.se(isCorrect ? 'correct' : 'wrong');
   for (const b of el.choices.querySelectorAll('button')) {
     b.disabled = true;
     if (b.dataset.value === q.answer) b.classList.add('correct');
@@ -405,8 +381,8 @@ function answer(q, selected) {
   const tier = isCorrect ? comboTier(combo.streak) : 0;
   const bonus = COMBO_BONUS[tier];
   if (isCorrect) { score.correct += 1; score.points += gain + bonus; }
-  saveScore(score);
-  saveCombo(combo);
+  Store.saveScore(score);
+  Store.saveCombo(combo);
   renderScore();
   const rankAfter = Rank.indexOf(score.points);
   const rankedUp = rankAfter > rankBefore;
@@ -423,7 +399,7 @@ function answer(q, selected) {
     const fresh = isCorrect ? prefs.filter((c) => !lit.has(c)) : [];
     if (fresh.length) {
       fresh.forEach((c) => lit.add(c));
-      saveLit(lit);
+      Store.saveLit(lit);
       renderLit();
     }
     showReticle(prefs, isCorrect);
@@ -437,7 +413,7 @@ function answer(q, selected) {
     if (combo.streak >= 2) {
       const c = document.createElement('span');
       // チップの色は、到達した段階（3・5・10）に合わせる
-      c.className = `combo-chip tier${combo.streak >= 10 ? 3 : combo.streak >= 5 ? 2 : combo.streak >= 3 ? 1 : 0}`;
+      c.className = `combo-chip tier${comboLevel(combo.streak)}`;
       c.textContent = bonus ? `${combo.streak}連続ボーナス +${bonus}p` : `${combo.streak}連続`;
       el.result.append(c);
     }
@@ -471,8 +447,8 @@ function renderRankNote(isCorrect, upTo) {
 function openExplain() {
   if (el.explain.hidden) Sound.se('open');
   el.explain.hidden = false;
-  el.explain.querySelector('.explain-text').scrollTop = 0;
-  el.explain.querySelector('.explain-body').scrollTop = 0;
+  el.explainText.scrollTop = 0;
+  el.explainBody.scrollTop = 0;
   placeExplain();
   el.next.focus({ preventScroll: true });
 }
@@ -480,13 +456,12 @@ function openExplain() {
 // 解説パネルを、解答地点が隠れない位置に大きく置き、地点からパネルの見出しへ引き出し線を引く
 function placeExplain() {
   if (el.explain.hidden) return;
-  const card = el.explain.querySelector('.explain-card');
-  const leader = document.getElementById('leader');
+  const card = el.explainCard, leader = el.leader;
   const vw = innerWidth, vh = innerHeight;
   const a = labelState ? PixelEarth.targetAnchor() : null;
   const M = vw <= 860 ? 10 : Math.round(vw * 0.03);
   card.style.left = card.style.top = card.style.width = card.style.maxHeight = '';
-  leader.innerHTML = '';
+  leader.replaceChildren();
   if (!a) {                       // 地点がない問題は中央に置く
     card.style.width = `${Math.min(1080, vw - M * 2)}px`;
     card.style.left = `${(vw - card.offsetWidth) / 2}px`;
@@ -585,9 +560,8 @@ function renderDetail(q) {
 }
 
 el.next.addEventListener('click', () => { Sound.se('next'); showQuestion(); });
-Sound.bind(document.getElementById('bgm-toggle'), document.getElementById('se-toggle'));
-Sound.bindVolume(document.getElementById('vol-toggle'), document.getElementById('vol-panel'),
-  document.getElementById('bgm-vol'), document.getElementById('se-vol'));
+Sound.bind($('bgm-toggle'), $('se-toggle'));
+Sound.bindVolume($('vol-toggle'), $('vol-panel'), $('bgm-vol'), $('se-vol'));
 
 // キーボード操作：1〜4で選択、Enter/Spaceはボタン既定動作
 document.addEventListener('keydown', (e) => {

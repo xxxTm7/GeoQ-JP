@@ -24,8 +24,10 @@ const PixelEarth = (() => {
   let code = null;        // 各ドットの都道府県コード（0=海）
   let other = null;       // 日本以外の陸地（1=陸）
   let coast = null;       // 海のうち陸に接するドット（1=接する, 2=2ドット以内）
+  let edge = null;        // 都道府県の境目のドット（1=境目。上か左が別の県）
+  let base = null;        // 動かない部分の色（地表・周辺国・浅瀬・外洋の濃淡）。毎フレーム計算し直さないよう layout で作る
   let noise = null;       // 地表・波・雲に使うノイズ（タイル可能）
-  const NS = 128;         // ノイズの一辺
+  const NS = 128;         // ノイズの一辺（2の累乗。座標の折り返しをビット演算で行う）
   let lit = new Set();
   let target = null;      // { codes: [JISコード…], ok, boxes: [[x0,y0,x1,y1]…] }（山や川など複数県にまたがる正解は複数）
   let frame = 0, timer = null;
@@ -62,7 +64,8 @@ const PixelEarth = (() => {
   const cloudNoise = makeNoise(NS, 5, 3, 3, 7);
   const waveNoise = makeNoise(NS, 3, 4, 12, 91);
   const landNoise = makeNoise(NS, 4, 8, 8, 3);
-  const nz = (n, x, y) => n[((y % NS + NS) % NS) * NS + ((x % NS + NS) % NS)];
+  // 整数座標 (x, y) のノイズ値。負の座標も NS で折り返す（& (NS-1) は NS が2の累乗のときの剰余と同じ）
+  const nz = (n, x, y) => n[(y & (NS - 1)) * NS + (x & (NS - 1))];
   // 4x4 ベイヤー行列（ディザ用）
   const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
   const dither = (x, y) => BAYER[(y & 3) * 4 + (x & 3)];
@@ -139,6 +142,28 @@ const PixelEarth = (() => {
       }
       coast[i] = near;
     }
+    // 動かない部分の色を先に決めておく（draw は波・泡・雲・点灯など動く部分だけを計算する）
+    edge = new Uint8Array(W * H);
+    base = new Array(W * H).fill(null);
+    for (let y = 0; y < H; y++) {
+      const band = Math.min(3, Math.max(0, Math.floor((y / H) * 4.2 - 0.3)));   // 地表の色：北→南
+      for (let x = 0; x < W; x++) {
+        const i = y * W + x, c = code[i], dv = dither(x, y);
+        if (c) {
+          edge[i] = isBorder(x, y, c) ? 1 : 0;
+          base[i] = edge[i] ? C.border
+            : nz(landNoise, x, y) + (dv - 0.5) * 0.12 > 0.52 ? C.landDark[band] : C.land[band];
+        } else if (other[i]) {
+          base[i] = nz(landNoise, x, y) + (dv - 0.5) * 0.12 > 0.52 ? C.otherDark : C.other;
+        } else if (coast[i] === 2) {
+          base[i] = dv > 0.5 ? C.shallow : C.sea2;
+        } else if (coast[i] === 0) {
+          // 外洋：濃淡をディザで混ぜる
+          const g = (x / W) * 0.6 + (y / H) * 0.4;
+          base[i] = g + (dv - 0.5) * 0.35 > 0.55 ? C.deep : C.sea;
+        }
+      }
+    }
     if (target) target.boxes = target.codes.map(bbox);
     draw();
   }
@@ -159,49 +184,40 @@ const PixelEarth = (() => {
     const cloudDX = Math.floor(t / 2);     // 雲は2フレームで1ドット、西から東へ
     const blink = (t >> 1) & 1;
     for (let y = 0; y < H; y++) {
-      const band = Math.min(3, Math.max(0, Math.floor((y / H) * 4.2 - 0.3)));
       for (let x = 0; x < W; x++) {
         const i = y * W + x;
         const c = code[i];
+        const dv = dither(x, y);
         let col;
         if (c) {
           if (target && !target.ok && target.codes.includes(c) && !lit.has(c)) {
             col = blink ? C.coral : C.coral2;
           } else if (lit.has(c)) {
-            const edge = isBorder(x, y, c);
-            col = edge ? C.goldEdge : ((x * 5 + y * 3 + t) % 17 === 0 ? C.gold2 : C.gold);
-          } else if (isBorder(x, y, c)) {
-            col = C.border;
+            col = edge[i] ? C.goldEdge : ((x * 5 + y * 3 + t) % 17 === 0 ? C.gold2 : C.gold);
           } else {
-            const n = nz(landNoise, x, y);
-            col = n + (dither(x, y) - 0.5) * 0.12 > 0.52 ? C.landDark[band] : C.land[band];
+            col = base[i];   // 境目か地表
           }
-        } else if (other[i]) {
-          const n = nz(landNoise, x, y);
-          col = n + (dither(x, y) - 0.5) * 0.12 > 0.52 ? C.otherDark : C.other;
         } else if (coast[i] === 1) {
           // 波打ち際：泡がゆっくり明滅
           col = ((x * 7 + y * 3 + t) % 11 === 0) ? C.foam : C.shallow2;
-        } else if (coast[i] === 2) {
-          col = dither(x, y) > 0.5 ? C.shallow : C.sea2;
         } else {
-          // 外洋：濃淡をディザで混ぜ、波のきらめきを横に流す
-          const g = (x / W) * 0.6 + (y / H) * 0.4;
-          col = g + (dither(x, y) - 0.5) * 0.35 > 0.55 ? C.deep : C.sea;
-          const w = nz(waveNoise, x - t, y + (t >> 2));
-          if (w > 0.66 && w < 0.69 && (y & 1) === 0) col = C.glint;
-          else if (w > 0.6 && w < 0.66 && dither(x, y) > 0.7) col = C.sea2;
+          col = base[i];   // 周辺国の陸地・浅瀬・外洋（周辺国の陸地は coast が 0）
+          if (coast[i] === 0 && !other[i]) {
+            // 外洋：波のきらめきを横に流す
+            const w = nz(waveNoise, x - t, y + (t >> 2));
+            if (w > 0.66 && w < 0.69 && (y & 1) === 0) col = C.glint;
+            else if (w > 0.6 && w < 0.66 && dv > 0.7) col = C.sea2;
+          }
         }
         let r = col[0], gg = col[1], b = col[2];
         // 雲の影（右下にずらした雲で暗くする）
         const sh = nz(cloudNoise, x - 4 - cloudDX, y - 5);
-        if (sh + (dither(x, y) - 0.5) * 0.08 > 0.68) { r *= 0.62; gg *= 0.66; b *= 0.72; }
+        if (sh + (dv - 0.5) * 0.08 > 0.68) { r *= 0.62; gg *= 0.66; b *= 0.72; }
         // 雲
-        const cl = nz(cloudNoise, x - cloudDX, y);
-        const cv = cl + (dither(x, y) - 0.5) * 0.06;
+        const cv = nz(cloudNoise, x - cloudDX, y) + (dv - 0.5) * 0.06;
         if (cv > 0.76) { r = C.cloud[0]; gg = C.cloud[1]; b = C.cloud[2]; }
         else if (cv > 0.71) { r = C.cloud2[0]; gg = C.cloud2[1]; b = C.cloud2[2]; }
-        else if (cv > 0.68 && dither(x, y) > 0.5) { r = (r + C.cloud2[0]) / 2; gg = (gg + C.cloud2[1]) / 2; b = (b + C.cloud2[2]) / 2; }
+        else if (cv > 0.68 && dv > 0.5) { r = (r + C.cloud2[0]) / 2; gg = (gg + C.cloud2[1]) / 2; b = (b + C.cloud2[2]) / 2; }
         d[i * 4] = r; d[i * 4 + 1] = gg; d[i * 4 + 2] = b; d[i * 4 + 3] = 255;
       }
     }

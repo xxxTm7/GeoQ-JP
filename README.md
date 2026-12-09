@@ -36,9 +36,11 @@ japan-map.js        都道府県境の SVG パス（Natural Earth から生成�
 foreign-map.js      周辺国の陸地の SVG パス（Natural Earth から生成）
 readings.js         地名の読み（ふりがな）の辞書
 sound.js            BGM・効果音（Web Audio API で生成）
+storage.js          ブラウザに保存するデータ（localStorage）の読み書き。旧形式の読み込みもここ
 rank.js             ランクの区切りとドット絵バッジ
-app.js              出題・表示・記録・地図・ゲージのロジック
+app.js              出題・表示・地図・ゲージのロジック
 data/questions.json 問題データ
+tests/behavior.js   挙動の記録テスト（下の「テスト」参照）
 ```
 
 ## 問題の追加方法
@@ -65,7 +67,7 @@ data/questions.json 問題データ
 新しい地名を `answer` や `choices` に使ったら、`readings.js` にその読みを追加する（未登録の地名はふりがな無しで表示される）。
 
 ## ブラウザに保存するデータ（更新しても引き継ぐ）
-成績などは `localStorage` に保存している。サイトを更新しても以前のデータを読めるよう、次のキーと形式は変えない。変える必要があるときは、旧形式から新形式へ移す処理を入れ、旧形式のデータを入れた状態で読み込めることを確認してから公開する。
+成績などは `localStorage` に保存している（読み書きは `storage.js` だけで行う）。サイトを更新しても以前のデータを読めるよう、次のキーと形式は変えない。変える必要があるときは、旧形式から新形式へ移す処理を入れ、旧形式のデータを入れた状態で読み込めることを確認してから公開する。
 
 | キー | 形式 | 備考 |
 |---|---|---|
@@ -83,4 +85,16 @@ data/questions.json 問題データ
 ```
 python3 -m http.server 8000
 # http://localhost:8000/ を開く
+```
+
+## テスト
+`tests/behavior.js` は、サイトを決まった手順（正解・不正解・連続正解・ランクアップ・リセット・音の設定・再読み込み・画面の向きの変更など）で操作し、画面の HTML・地図の画素・解説ウィンドウの位置・`localStorage` の中身を JSON に書き出す。乱数の種と時計を固定しているので、同じコードなら毎回同じ結果になる。旧形式の保存データ（ポイント・音量・連続正解の無い記録）と壊れた保存データを入れた状態からも始める。
+
+リファクタリングなど「見た目・動作を変えない」変更では、変更前と変更後の出力が一致することを確かめる。保存データの形式を変えたときは、旧形式のデータから正しく読み込めているかを出力の `ls`（`localStorage`）で確かめる。
+```
+# Node.js と Playwright（Chromium）が必要
+git worktree add /tmp/before main          # 変更前のコード
+node tests/behavior.js /tmp/before before.json
+node tests/behavior.js . after.json
+cmp before.json after.json && echo 同じ
 ```

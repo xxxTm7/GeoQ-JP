@@ -2,20 +2,17 @@
 // レトロ風（チップチューン）のBGM（オリジナル3曲を2〜4分ごとにランダムで切り替え）と効果音。Web Audio API で波形から直接作っているので、外部の音源ファイルは使っていない。
 // 初期状態はBGM・SEともON。ただしブラウザの自動再生制限のため、実際に鳴り始めるのは最初のクリック・タップ・キー入力のあと。
 const Sound = (() => {
-  const KEY = 'geoq-jp-sound';   // { bgm: bool, se: bool, bgmVol: 0-10, seVol: 0-10 }
   const VOL_MAX = 10, VOL_DEFAULT = 5;
   const BUS_MAX = { bgm: 0.2, se: 0.35 };   // 音量10のときのゲイン
   const clampVol = (v) => Number.isFinite(v) ? Math.max(0, Math.min(VOL_MAX, Math.round(v))) : VOL_DEFAULT;
-  let state = { bgm: true, se: true, bgmVol: VOL_DEFAULT, seVol: VOL_DEFAULT };   // 保存された設定が無いときの初期値
-  try {
-    const s = JSON.parse(localStorage.getItem(KEY));
-    if (s) state = { bgm: !!s.bgm, se: !!s.se, bgmVol: clampVol(s.bgmVol), seVol: clampVol(s.seVol) };
-  } catch (_) { /* 壊れた設定は無視 */ }
+  // 設定の保存は storage.js（geoq-jp-sound）。保存された設定が無いときの初期値はBGM・SEともON・音量5
+  let state = Store.loadSound(clampVol) || { bgm: true, se: true, bgmVol: VOL_DEFAULT, seVol: VOL_DEFAULT };
   // 耳の感じ方に近づけるため、目盛りに対して2乗でゲインを上げる
   const gainOf = (kind) => BUS_MAX[kind] * Math.pow(state[kind + 'Vol'] / VOL_MAX, 2);
-  const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+  const save = () => Store.saveSound(state);
 
   let ac = null, master, bgmBus, seBus, noiseBuf, waves = {};
+  let needRestart = false;   // AudioContext を作り直したら BGM を新しい時計で鳴らし直す
   function ensure() {
     // ブラウザに閉じられていたら作り直す（BGMの予定時刻も新しい時計に合わせ直す）
     if (ac && ac.state === 'closed') { ac = null; if (seqTimer) { stopBgm(); needRestart = true; } }
@@ -34,7 +31,6 @@ const Sound = (() => {
     if (needRestart) { needRestart = false; startBgm(); }
     return true;
   }
-  let needRestart = false;
   // 止まっている（suspended / iOS の interrupted）AudioContext を動かす。
   // 操作の無いところで呼ぶとブラウザに断られることがあるので、操作のたびにも呼ぶ（下の bind 参照）
   function wake() {
