@@ -26,16 +26,6 @@
       <p class="log-head"><span id="qno">受信待機</span><span id="category" class="tag"></span></p>
       <p id="question" aria-live="polite" title="クリックで全文表示"></p>
       <div id="choices" role="group" aria-label="選択肢"></div>
-      <div id="feedback">
-        <p id="result" aria-live="polite"></p>
-        <p id="explanation"></p>
-        <div id="detail"></div>
-        <figure id="figure" hidden>
-          <img id="photo" alt="" loading="lazy" decoding="async">
-          <figcaption><span id="caption"></span><small id="credit"></small></figcaption>
-        </figure>
-      </div>
-      <button id="next" type="button" class="cmd" hidden>次の問題へ</button>
     </section>
 
     <section id="status" class="card small" aria-label="記録">
@@ -47,6 +37,30 @@
       <button id="reset" type="button" class="cmd ghost">記録をリセット</button>
     </section>
   </main>
+
+  <!-- 解答後の解説ウィンドウ（画面中央） -->
+  <div id="explain" hidden>
+    <section class="card explain-card" role="dialog" aria-modal="true" aria-labelledby="result">
+      <header class="explain-head">
+        <p id="result" aria-live="polite"></p>
+        <p id="answer-line"></p>
+      </header>
+      <div class="explain-body">
+        <figure id="figure" hidden>
+          <img id="photo" alt="" decoding="async">
+          <figcaption><span id="caption"></span><small id="credit"></small></figcaption>
+        </figure>
+        <div class="explain-text">
+          <p id="explanation"></p>
+          <div id="detail"></div>
+        </div>
+      </div>
+      <footer class="explain-foot">
+        <button id="next" type="button" class="cmd">次の問題へ</button>
+        <span class="hint" aria-hidden="true">Enter で次へ</span>
+      </footer>
+    </section>
+  </div>
   <script src="prefectures.js"></script>
   <script src="japan-map.js"></script>
   <script src="pixel-earth.js"></script>

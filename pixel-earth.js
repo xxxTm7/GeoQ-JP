@@ -75,7 +75,7 @@ const PixelEarth = (() => {
     // 地図を置く領域（CSS の配置に合わせる）
     const mobile = vw <= 860;
     const rx = mobile ? 0 : W * 0.38, ry = mobile ? 50 / PX : 0;
-    const rw = W - rx, rh = mobile ? H * 0.62 - ry : H;
+    const rw = W - rx, rh = mobile ? H * 0.58 - ry : H;
     const pad = 6;
     const [vx, vy, vwB, vhB] = MAP_VIEWBOX.split(' ').map(Number);
     const s = Math.min((rw - pad * 2) / vwB, (rh - pad * 2) / vhB);

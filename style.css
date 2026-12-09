@@ -17,7 +17,8 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
-  min-height: 100vh;
+  height: 100vh; height: 100dvh;
+  overflow: hidden;      /* 基本はスクロールしない。画面に収める */
   background: var(--night);
   color: var(--ink);
   font-family: var(--dot);
@@ -58,10 +59,13 @@ body {
 #app {
   position: relative; z-index: 1;
   width: min(560px, 37vw);
+  height: 100%;
   margin-left: max(18px, 3vw);
-  padding: 18px 0 40px;
+  padding: 18px 0;
   display: flex; flex-direction: column; gap: 14px;
 }
+#quiz { flex: 0 1 auto; min-height: 0; }
+#status { margin-top: auto; }
 
 .bar { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
 .brand {
@@ -86,7 +90,7 @@ body {
 .tag { font-size: .78rem; color: var(--night); background: var(--line); padding: 0 10px; }
 .tag:empty { display: none; }
 
-#question { margin: 0 0 18px; min-height: 5.4em; font-size: 1.2rem; line-height: 1.75; white-space: pre-wrap; cursor: pointer; }
+#question { margin: 0 0 18px; min-height: 3.5em; font-size: 1.2rem; line-height: 1.75; white-space: pre-wrap; cursor: pointer; }
 #question.typing::after {
   content: ''; display: inline-block; width: .55em; height: 1em; margin-left: 2px; vertical-align: -0.1em;
   background: var(--gold); animation: blink 1s steps(1) infinite;
@@ -114,23 +118,8 @@ body {
 #choices button.wrong { color: var(--ink); border-color: var(--coral); background: #3b1d1d; }
 #choices button.wrong .key { background: var(--coral); }
 
-#feedback { margin-top: 16px; }
-#result { margin: 0; font-size: 1.15rem; }
-#result.ok { color: var(--gold); }
-#result.ng { color: var(--coral); }
-#explanation { margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
-#detail { margin-top: 8px; }
-#detail p { margin: 0 0 .7em; font-size: .97rem; line-height: 1.85; }
-#figure { margin: 14px 0 4px; border: 3px solid var(--line-dim); background: #071223; }
-#figure[hidden] { display: none; }
-#photo { display: block; width: 100%; height: auto; max-height: 320px; object-fit: cover; }
-#figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 6px 10px; font-size: .82rem; color: var(--muted); }
-#credit { font-size: .72rem; }
-#credit a { color: inherit; }
-#credit a:hover { color: var(--ink); }
-
 .cmd {
-  margin-top: 16px;
+  margin: 0;
   font: inherit; font-size: 1rem;
   color: #2a1a00; background: var(--gold);
   border: 0; padding: 8px 26px;
@@ -149,19 +138,68 @@ body {
 
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
-/* ---- 狭い画面：地図は上62%、カードはその下から始まりスクロールで重なる ---- */
-@media (max-width: 860px) {
-  #app { width: auto; margin: 0 10px; padding-top: 12px; }
-  .bar { margin-bottom: 46vh; }
-  .card { padding: 16px 14px; }
-  #question { font-size: 1.08rem; min-height: 4.2em; }
-  .stats { gap: 16px; }
-  .stats dd { font-size: 1.15rem; }
+/* ---- 解説ウィンドウ（画面中央・大きく） ---- */
+#explain {
+  position: fixed; inset: 0; z-index: 5;
+  display: grid; place-items: center;
+  background: rgba(6, 14, 28, .55);
+  padding: 3vh 3vw;
 }
-@media (max-width: 480px) {
-  #choices { grid-template-columns: 1fr; }
+#explain[hidden] { display: none; }
+.explain-card {
+  width: min(1080px, 100%);
+  max-height: 94vh; max-height: 94dvh;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 26px 30px 22px;
+  border-color: var(--gold);
+}
+.explain-head { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; border-bottom: 3px dashed var(--line-dim); padding-bottom: 12px; }
+#result { margin: 0; font-size: 2rem; line-height: 1.3; }
+#result.ok { color: var(--gold); }
+#result.ng { color: var(--coral); }
+#answer-line { margin: 0; font-size: 1.25rem; }
+.explain-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 26px; min-height: 0; }
+.explain-body:has(#figure[hidden]) { grid-template-columns: 1fr; }
+.explain-text { min-height: 0; overflow-y: auto; padding-right: 6px; }  /* 収まらない時だけ中でスクロール */
+#explanation { margin: 0 0 .6em; font-size: 1.15rem; line-height: 1.9; }
+#explanation:empty { display: none; }
+#detail p { margin: 0 0 .8em; font-size: 1.15rem; line-height: 1.9; }
+#figure { margin: 0; align-self: start; border: 3px solid var(--line-dim); background: #071223; }
+#figure[hidden] { display: none; }
+#photo { display: block; width: 100%; height: auto; max-height: 52vh; object-fit: cover; }
+#figure figcaption { display: flex; flex-direction: column; gap: 2px; padding: 8px 12px; font-size: .9rem; color: var(--muted); }
+#credit { font-size: .78rem; }
+#credit a { color: inherit; }
+#credit a:hover { color: var(--ink); }
+.explain-foot { display: flex; align-items: center; gap: 16px; }
+.explain-foot .hint { font-size: .8rem; color: var(--muted); }
+
+/* ---- 狭い画面：上に地図、下に問題。どちらも画面内に収める ---- */
+@media (max-width: 860px) {
+  #app { width: auto; margin: 0 10px; padding: 10px 0; gap: 8px; }
+  .bar { flex: 1; align-items: flex-start; }   /* 余白（地図が見える部分）を引き受ける */
+  .brand { font-size: 1.5rem; }
+  .card { padding: 12px 12px; }
+  .card.small { padding: 6px 12px; }
+  #status { margin-top: 0; }
+  .log-head { margin-bottom: 4px; }
+  #question { font-size: 1.02rem; min-height: 3.4em; margin-bottom: 10px; line-height: 1.6; }
+  #choices { gap: 6px; }
+  #choices button { min-height: 44px; font-size: .95rem; padding: 4px 8px; }
+  .stats { gap: 16px; }
+  .stats dt { display: inline; margin-right: 4px; }
+  .stats dd { display: inline; font-size: 1.05rem; }
+  #explain { padding: 10px; }
+  .explain-card { padding: 16px 14px 14px; gap: 10px; max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+  .explain-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 10px; }
+  #photo { max-height: 26vh; }
+  #result { font-size: 1.5rem; }
+  #answer-line { font-size: 1rem; }
+  #explanation, #detail p { font-size: 1rem; line-height: 1.8; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
 }
+@media (hover: none) { .explain-foot .hint { display: none; } }

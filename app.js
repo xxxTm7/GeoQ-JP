@@ -4,6 +4,7 @@ const QUESTIONS_URL = 'data/questions.json';
 const STORAGE_KEY = 'geoq-jp-score';    // { correct, answered }（従来どおり）
 const MAP_KEY = 'geoq-jp-lit';          // 点灯済み都道府県コードの配列
 const TYPE_INTERVAL_MS = 60;            // 1文字あたりの表示間隔
+const EXPLAIN_DELAY_MS = 900;           // 解答から解説ウィンドウを開くまで
 
 const el = {
   correct: document.getElementById('correct'),
@@ -19,6 +20,8 @@ const el = {
   next: document.getElementById('next'),
   map: document.getElementById('map'),
   targetLabel: document.getElementById('target-label'),
+  explain: document.getElementById('explain'),
+  answerLine: document.getElementById('answer-line'),
   detail: document.getElementById('detail'),
   figure: document.getElementById('figure'),
   photo: document.getElementById('photo'),
@@ -34,6 +37,7 @@ let typingDone = null; // タイプ中断用のコールバック
 let current = null;    // 表示中の問題
 let answeredCurrent = false;
 let shownCount = 0;
+let explainTimer = null;
 
 // ---- 記録（localStorage） ----
 function loadScore() {
@@ -161,7 +165,8 @@ async function showQuestion() {
   el.detail.innerHTML = '';
   el.figure.hidden = true;
   el.photo.removeAttribute('src');
-  el.next.hidden = true;
+  clearTimeout(explainTimer);
+  el.explain.hidden = true;
   el.choices.innerHTML = '';
   clearReticle();
 
@@ -210,8 +215,16 @@ function answer(q, selected) {
   el.result.className = isCorrect ? 'ok' : 'ng';
   // 詳しい解説がある問題は、短い解説と内容が重なるのでそちらだけ表示する
   el.explanation.textContent = (q.detail && q.detail.length) ? '' : (q.explanation || '');
+  const prefName = Number.isInteger(q.pref) && PREF_NAMES[q.pref];
+  el.answerLine.textContent = `答え：${q.answer}${prefName && prefName !== q.answer ? `（${prefName}）` : ''}`;
   renderDetail(q);
-  el.next.hidden = false;
+  // 地図の照準を少し見せてから、解説ウィンドウを開く
+  explainTimer = setTimeout(openExplain, EXPLAIN_DELAY_MS);
+}
+
+function openExplain() {
+  el.explain.hidden = false;
+  el.explain.querySelector('.explain-text').scrollTop = 0;
   el.next.focus({ preventScroll: true });
 }
 
@@ -246,6 +259,7 @@ el.next.addEventListener('click', showQuestion);
 // キーボード操作：1〜4で選択、Enter/Spaceはボタン既定動作
 document.addEventListener('keydown', (e) => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'Enter' && answeredCurrent && el.explain.hidden) { clearTimeout(explainTimer); openExplain(); e.preventDefault(); return; }
   const n = Number(e.key);
   if (n >= 1 && n <= 4) {
     const b = el.choices.querySelectorAll('button')[n - 1];
