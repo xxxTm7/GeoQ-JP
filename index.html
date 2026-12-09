@@ -6,19 +6,31 @@
   <title>GeoQ-JP 地名クイズ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&family=M+PLUS+1+Code:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="scan" aria-hidden="true"></div>
+  <!-- 背景：上空から見た日本 -->
+  <div id="earth">
+    <div class="ocean" aria-hidden="true"></div>
+    <div class="waves" aria-hidden="true"></div>
+    <div class="waves waves-2" aria-hidden="true"></div>
+    <div class="map-wrap">
+      <svg id="map" role="img" aria-label="正解した都道府県が点灯する日本地図"></svg>
+    </div>
+    <div class="cloud-shadow" aria-hidden="true"></div>
+    <div class="clouds" aria-hidden="true"></div>
+    <div class="clouds clouds-high" aria-hidden="true"></div>
+    <div class="atmosphere" aria-hidden="true"></div>
+  </div>
+
   <main id="app">
     <header class="bar">
-      <h1 class="brand">GeoQ-JP<span class="brand-sub">都市データ解析端末</span></h1>
-      <p class="clock" aria-hidden="true"><span id="clock">--:--:--</span> JST</p>
+      <h1 class="brand">GeoQ-JP</h1>
+      <p class="orbit" aria-hidden="true">日本列島 上空 <span id="clock">--:--:--</span> JST</p>
     </header>
 
-    <section id="quiz" class="panel" aria-label="問題">
-      <span class="corner tl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+    <section id="quiz" class="card" aria-label="問題">
       <p class="log-head"><span id="qno">受信待機</span><span id="category" class="tag"></span></p>
       <p id="question" aria-live="polite" title="クリックで全文表示"></p>
       <div id="choices" role="group" aria-label="選択肢"></div>
@@ -34,17 +46,16 @@
       <button id="next" type="button" class="cmd" hidden>次の問題へ</button>
     </section>
 
-    <section id="radar" class="panel" aria-label="解答状況の地図">
-      <span class="corner tl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
-      <svg id="map" role="img" aria-label="正解した都道府県が点灯する日本地図"></svg>
+    <section id="status" class="card small" aria-label="記録">
       <dl class="stats" id="score">
         <div><dt>正解</dt><dd id="correct">0</dd></div>
         <div><dt>解答</dt><dd id="answered">0</dd></div>
-        <div><dt>点灯</dt><dd><span id="lit">0</span>/47</dd></div>
+        <div><dt>点灯</dt><dd><span id="lit">0</span><small>/47</small></dd></div>
       </dl>
       <button id="reset" type="button" class="cmd ghost">記録をリセット</button>
     </section>
   </main>
+  <script src="effects.js"></script>
   <script src="prefectures.js"></script>
   <script src="japan-map.js"></script>
   <script src="app.js"></script>

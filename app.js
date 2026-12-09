@@ -76,37 +76,66 @@ function svg(tag, attrs = {}, parent) {
 // ---- 地図 ----
 const prefNodes = new Map(); // code -> <path>
 let reticleLayer = null;
+let litLayer = null;
 
 function buildMap() {
   el.map.setAttribute('viewBox', MAP_VIEWBOX);
+  el.map.setAttribute('preserveAspectRatio', 'xMidYMid meet');
   const defs = svg('defs', {}, el.map);
+
+  // 点灯した県の光
   const f = svg('filter', { id: 'glow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
-  svg('feGaussianBlur', { stdDeviation: '4', result: 'b' }, f);
+  svg('feGaussianBlur', { stdDeviation: '5', result: 'b' }, f);
   const m = svg('feMerge', {}, f);
   svg('feMergeNode', { in: 'b' }, m);
   svg('feMergeNode', { in: 'SourceGraphic' }, m);
 
-  // 経緯線風の方眼（装飾）
+  // 沿岸の浅瀬：陸地をぼかして明るい青で敷く
+  const sh = svg('filter', { id: 'shallow', x: '-10%', y: '-10%', width: '120%', height: '120%' }, defs);
+  svg('feMorphology', { operator: 'dilate', radius: '3', result: 'd' }, sh);
+  svg('feGaussianBlur', { in: 'd', stdDeviation: '7' }, sh);
+
+  // 地表の起伏感：静的なノイズで陸地にムラを付ける（アニメーションしない）
+  const t = svg('filter', { id: 'terrain', x: '0', y: '0', width: '100%', height: '100%' }, defs);
+  svg('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.035', numOctaves: '4', seed: '3', result: 'n' }, t);
+  svg('feColorMatrix', { in: 'n', type: 'matrix', values: '0 0 0 0 0.08  0 0 0 0 0.14  0 0 0 0 0.04  0 0 0 -1.1 0.78', result: 'shade' }, t);
+  svg('feComposite', { in: 'shade', in2: 'SourceGraphic', operator: 'in', result: 'shadeIn' }, t);
+  const tm = svg('feMerge', {}, t);
+  svg('feMergeNode', { in: 'SourceGraphic' }, tm);
+  svg('feMergeNode', { in: 'shadeIn' }, tm);
+
+  // 北は寒色寄り、南は緑の濃いグラデーション
   const [vx, vy, vw, vh] = MAP_VIEWBOX.split(' ').map(Number);
-  const grid = svg('g', { 'aria-hidden': 'true' }, el.map);
-  for (let x = vx; x <= vx + vw; x += 60) svg('line', { class: 'grid-line', x1: x, y1: vy, x2: x, y2: vy + vh }, grid);
-  for (let y = vy; y <= vy + vh; y += 60) svg('line', { class: 'grid-line', x1: vx, y1: y, x2: vx + vw, y2: y }, grid);
+  const g = svg('linearGradient', { id: 'landGrad', gradientUnits: 'userSpaceOnUse', x1: 0, y1: vy, x2: 0, y2: vy + vh }, defs);
+  svg('stop', { offset: '0', 'stop-color': '#9aa888' }, g);
+  svg('stop', { offset: '.35', 'stop-color': '#6f8d55' }, g);
+  svg('stop', { offset: '1', 'stop-color': '#3f7a3e' }, g);
 
   // 奄美・沖縄のインセット枠
   const I = MAP_INSET;
-  svg('rect', { class: 'inset-frame', x: I.x, y: I.y, width: I.w, height: I.h }, el.map);
+  svg('rect', { class: 'inset-frame', x: I.x, y: I.y, width: I.w, height: I.h, rx: 6 }, el.map);
+  svg('text', { class: 'inset-label', x: I.x + 10, y: I.y + 22 }, el.map).textContent = '奄美・沖縄（位置を移動して表示）';
 
-  const land = svg('g', { class: 'land' }, el.map);
-  for (const code of Object.keys(PREF_PATHS).map(Number)) {
+  const all = Object.keys(PREF_PATHS).map(Number);
+  const shallows = svg('g', { class: 'shallows', filter: 'url(#shallow)', 'aria-hidden': 'true' }, el.map);
+  for (const code of all) svg('path', { d: PREF_PATHS[code] }, shallows);
+
+  const land = svg('g', { class: 'land', filter: 'url(#terrain)' }, el.map);
+  for (const code of all) {
     const path = svg('path', { class: 'pref', d: PREF_PATHS[code], 'data-code': code }, land);
     svg('title', {}, path).textContent = PREF_NAMES[code];
     prefNodes.set(code, path);
   }
+  // 点灯した県は地形フィルタの外に重ねて描く（光をはっきり見せるため）
+  litLayer = svg('g', { class: 'lit-layer', 'aria-hidden': 'true' }, el.map);
   reticleLayer = svg('g', { 'aria-hidden': 'true' }, el.map);
 }
 
 function renderLit() {
-  for (const [code, node] of prefNodes) node.classList.toggle('lit', lit.has(code));
+  litLayer.innerHTML = '';
+  for (const code of [...lit].sort((x, y) => x - y)) {
+    if (PREF_PATHS[code]) svg('path', { class: 'lit', d: PREF_PATHS[code] }, litLayer);
+  }
   el.lit.textContent = lit.size;
 }
 
@@ -241,7 +270,7 @@ function answer(q, selected) {
     showReticle(q.pref, isCorrect);
   }
 
-  el.result.textContent = isCorrect ? '正解。解析完了' : `不正解。正解は「${q.answer}」`;
+  el.result.textContent = isCorrect ? '正解！' : `不正解。正解は「${q.answer}」`;
   el.result.className = isCorrect ? 'ok' : 'ng';
   // 詳しい解説がある問題は、短い解説と内容が重なるのでそちらだけ表示する
   el.explanation.textContent = (q.detail && q.detail.length) ? '' : (q.explanation || '');
