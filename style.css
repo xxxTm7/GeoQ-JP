@@ -35,7 +35,7 @@ body {
   image-rendering: crisp-edges;
 }
 /* キャンバスは画面サイズを3で割って切り上げているので、はみ出した分は切る */
-#target-label {
+.target-label {
   position: absolute; margin: 0;
   display: flex; flex-direction: column; line-height: 1.3;
   padding: 4px 8px;
@@ -43,11 +43,11 @@ body {
   border: 3px solid var(--gold);
   pointer-events: none;
 }
-#target-label span { font-size: .75rem; letter-spacing: .15em; color: var(--gold); }
-#target-label strong { font-weight: normal; font-size: 1.05rem; }
-#target-label.ng { border-color: var(--coral); }
-#target-label.ng span { color: var(--coral); }
-#target-label[hidden] { display: none; }
+.target-label span { font-size: .75rem; letter-spacing: .15em; color: var(--gold); }
+.target-label strong { font-weight: normal; font-size: 1.05rem; max-width: 9.5em; }  /* 複数県をまとめたときは折り返す */
+.target-label.ng { border-color: var(--coral); }
+.target-label.ng span { color: var(--coral); }
+.target-label[hidden] { display: none; }
 
 /* ---- ドット絵のウィンドウ ----
    角を1段欠いた枠を clip-path と二重の枠線で作る */
@@ -67,6 +67,35 @@ body {
 #quiz { flex: 0 1 auto; min-height: 0; }
 
 .bar { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+/* 音の ON/OFF */
+.sound { margin: 0; display: flex; gap: 6px; }
+.snd { font: inherit; font-size: .75rem; color: var(--muted); background: rgba(6, 14, 28, .7); border: 2px solid var(--line-dim); padding: 1px 8px; cursor: pointer; }
+.snd[aria-pressed="true"] { color: var(--night); background: var(--gold); border-color: var(--gold); }
+.snd:hover { border-color: var(--line); }
+/* 音量パネル：ドット絵風の10段メーター（input[type=range] を角ばった見た目にしている） */
+.sound { position: relative; }
+.snd[aria-expanded="true"] { color: var(--ink); border-color: var(--line); }
+.vol-panel {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 5;
+  display: grid; gap: 8px; padding: 10px 12px;
+  background: var(--panel); border: 2px solid var(--line); box-shadow: 4px 4px 0 rgba(0, 0, 0, .45);
+}
+.vol-panel[hidden] { display: none; }
+.vol-row { display: grid; grid-template-columns: 3.2em 150px 1.6em; align-items: center; gap: 8px; font-size: .75rem; color: var(--muted); }
+.vol-row output { color: var(--gold); text-align: right; }
+.vol {
+  --v: .8;
+  -webkit-appearance: none; appearance: none; margin: 0; width: 150px; height: 14px; cursor: pointer;
+  /* 10個のマス。値までのマスを金色で塗る */
+  background:
+    repeating-linear-gradient(90deg, transparent 0 13px, var(--panel) 13px 15px),
+    linear-gradient(90deg, var(--gold) 0 calc(var(--v) * 100%), var(--line-dim) calc(var(--v) * 100%) 100%);
+  border: 0; outline-offset: 3px;
+}
+.vol::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 6px; height: 18px; background: var(--ink); border: 0; border-radius: 0; box-shadow: 2px 2px 0 #000; }
+.vol::-moz-range-thumb { width: 6px; height: 18px; background: var(--ink); border: 0; border-radius: 0; box-shadow: 2px 2px 0 #000; }
+.vol::-moz-range-track { background: transparent; border: 0; }
+.vol:focus-visible { outline: 2px solid var(--line); }
 .brand {
   margin: 0; font-weight: normal; font-size: 1.9rem; letter-spacing: .04em;
   color: var(--gold);
@@ -85,10 +114,20 @@ body {
 }
 .card.small { padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; }
 
-.log-head { margin: 0 0 10px; display: flex; gap: 10px; align-items: center; font-size: .85rem; color: var(--muted); }
+.log-head { margin: 0 0 10px; display: flex; gap: 10px; align-items: center; font-size: .85rem; color: var(--muted);  flex-wrap: wrap; row-gap: 4px; }
+.log-head > * { white-space: nowrap; }  /* 狭い画面では項目ごと折り返し、項目の中では改行しない */
 .log-head .score { margin-left: auto; color: var(--ink); }
 .log-head .score strong { font-weight: normal; font-size: 1.25rem; color: var(--gold); margin-left: 2px; }
 .tag { font-size: .78rem; color: var(--night); background: var(--line); padding: 0 10px; }
+/* 難易度：色で区別（Easy=緑, Normal=水色, Hard=金, Expert=赤） */
+.diff { font-size: .78rem; padding: 0 8px; border: 2px solid currentColor; line-height: 1.4; }
+.diff:empty { display: none; }
+.diff.easy { color: #8fe0a0; }
+.diff.normal { color: var(--line); }
+.diff.hard { color: var(--gold); }
+.diff.expert { color: var(--coral); }
+.log-head .score .pt { margin-left: 12px; }
+#result .gain { margin-left: .5em; font-size: .6em; color: var(--gold); }
 .tag:empty { display: none; }
 
 #question { margin: 0 0 18px; min-height: 3.5em; font-size: 1.2rem; line-height: 1.75; white-space: pre-wrap; cursor: pointer; }
@@ -193,8 +232,9 @@ rt { font-size: .5em; letter-spacing: .02em; opacity: .85; }
 
 /* ---- 狭い画面：上に地図、下に問題。どちらも画面内に収める ---- */
 @media (max-width: 860px) {
+  .vol-panel { left: 0; right: auto; }  /* スマホでは音ボタンが左端に来るので左揃え */
   #app { width: auto; margin: 0 10px; padding: 10px 0; gap: 8px; }
-  .bar { flex: 1; align-items: flex-start; }   /* 余白（地図が見える部分）を引き受ける */
+  .bar { flex: 1; align-items: flex-start; align-content: flex-start; row-gap: 6px; }   /* 余白（地図が見える部分）を引き受ける */
   .brand { font-size: 1.5rem; }
   .card { padding: 12px 12px; }
   .log-head { margin-bottom: 4px; }

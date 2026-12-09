@@ -2,6 +2,7 @@
   {
     "id": 1,
     "category": "地理",
+    "difficulty": "hard",
     "question": "日本の市町村のうち、面積が最も大きいのはどこ？",
     "answer": "高山市",
     "pref": 21,
@@ -29,6 +30,7 @@
   {
     "id": 2,
     "category": "地理",
+    "difficulty": "easy",
     "question": "47都道府県のうち、面積が最も小さいのはどこ？",
     "answer": "香川県",
     "pref": 37,
@@ -56,6 +58,7 @@
   {
     "id": 3,
     "category": "歴史",
+    "difficulty": "normal",
     "question": "1543年、ポルトガル人によって鉄砲が伝えられたとされる種子島は、現在のどの都道府県に属する？",
     "answer": "鹿児島県",
     "pref": 46,
@@ -83,6 +86,7 @@
   {
     "id": 4,
     "category": "地理",
+    "difficulty": "expert",
     "question": "本州最南端の岬「潮岬」がある自治体はどこ？",
     "answer": "串本町",
     "pref": 30,
@@ -110,13 +114,14 @@
   {
     "id": 5,
     "category": "文化",
-    "question": "縁結びの神として知られる出雲大社がある市はどこ？",
-    "answer": "出雲市",
+    "difficulty": "easy",
+    "question": "縁結びの神として知られる出雲大社がある県はどこ？",
+    "answer": "島根県",
     "pref": 32,
     "choices": [
-      "松江市",
-      "米子市",
-      "鳥取市"
+      "鳥取県",
+      "山口県",
+      "岡山県"
     ],
     "explanation": "出雲大社は島根県出雲市大社町にあります。",
     "detail": [
@@ -137,6 +142,7 @@
   {
     "id": 6,
     "category": "地理",
+    "difficulty": "normal",
     "question": "日本の「市」のうち、人口が最も多いのはどこ？（東京23区は市ではないので除く）",
     "answer": "横浜市",
     "pref": 14,
@@ -164,6 +170,7 @@
   {
     "id": 7,
     "category": "地理",
+    "difficulty": "normal",
     "question": "次のうち、海に面していない県はどれ？",
     "answer": "栃木県",
     "pref": 9,
@@ -191,6 +198,7 @@
   {
     "id": 8,
     "category": "文化",
+    "difficulty": "expert",
     "question": "日本三景の一つ「天橋立」がある市はどこ？",
     "answer": "宮津市",
     "pref": 26,
@@ -218,6 +226,7 @@
   {
     "id": 9,
     "category": "地理",
+    "difficulty": "easy",
     "question": "日本最大の湖「琵琶湖」がある県はどこ？",
     "answer": "滋賀県",
     "pref": 25,
@@ -244,6 +253,7 @@
   {
     "id": 10,
     "category": "地理",
+    "difficulty": "normal",
     "question": "「日本最北端の地」の碑が立つ宗谷岬がある市はどこ？",
     "answer": "稚内市",
     "pref": 1,
@@ -271,6 +281,7 @@
   {
     "id": 11,
     "category": "文化",
+    "difficulty": "normal",
     "question": "「白鷺城」とも呼ばれる世界遺産の城がある市はどこ？",
     "answer": "姫路市",
     "pref": 28,
@@ -297,6 +308,7 @@
   {
     "id": 12,
     "category": "地理",
+    "difficulty": "normal",
     "question": "日本一長い川「信濃川」が日本海に注ぐ河口がある市はどこ？",
     "answer": "新潟市",
     "pref": 15,
@@ -324,6 +336,7 @@
   {
     "id": 13,
     "category": "産業",
+    "difficulty": "normal",
     "question": "さくらんぼ（おうとう）の収穫量が日本一の県はどこ？",
     "answer": "山形県",
     "pref": 6,
@@ -350,6 +363,7 @@
   {
     "id": 14,
     "category": "地理",
+    "difficulty": "easy",
     "question": "日本最西端の島「与那国島」がある都道府県はどこ？",
     "answer": "沖縄県",
     "pref": 47,
@@ -377,6 +391,7 @@
   {
     "id": 15,
     "category": "地理",
+    "difficulty": "expert",
     "question": "日本の最東端・南鳥島と最南端・沖ノ鳥島は、どちらも同じ自治体に属している。その自治体はどこ？",
     "answer": "小笠原村",
     "pref": 13,
@@ -403,6 +418,7 @@
   {
     "id": 16,
     "category": "地理",
+    "difficulty": "normal",
     "question": "「鳴門の渦潮」で知られる鳴門市がある県はどこ？",
     "answer": "徳島県",
     "pref": 36,
@@ -429,13 +445,14 @@
   {
     "id": 17,
     "category": "歴史",
-    "question": "1600年、徳川家康の東軍と石田三成の西軍が戦った「関ヶ原の戦い」の古戦場がある町はどこ？",
-    "answer": "関ケ原町",
+    "difficulty": "normal",
+    "question": "1600年、徳川家康の東軍と石田三成の西軍が戦った「関ヶ原の戦い」の古戦場がある県はどこ？",
+    "answer": "岐阜県",
     "pref": 21,
     "choices": [
-      "垂井町",
-      "彦根市",
-      "大垣市"
+      "滋賀県",
+      "愛知県",
+      "三重県"
     ],
     "explanation": "関ヶ原の古戦場は岐阜県不破郡関ケ原町にあります。",
     "detail": [
@@ -455,13 +472,14 @@
   {
     "id": 18,
     "category": "文化",
-    "question": "天照大御神を祀る「伊勢神宮」の内宮がある市はどこ？",
-    "answer": "伊勢市",
+    "difficulty": "easy",
+    "question": "天照大御神を祀る「伊勢神宮」がある県はどこ？",
+    "answer": "三重県",
     "pref": 24,
     "choices": [
-      "鳥羽市",
-      "津市",
-      "松阪市"
+      "奈良県",
+      "和歌山県",
+      "愛知県"
     ],
     "explanation": "伊勢神宮は三重県伊勢市にあります。",
     "detail": [
@@ -482,6 +500,7 @@
   {
     "id": 19,
     "category": "文化",
+    "difficulty": "hard",
     "question": "海上に立つ大鳥居で知られる「厳島神社」がある市はどこ？",
     "answer": "廿日市市",
     "pref": 34,
@@ -508,6 +527,7 @@
   {
     "id": 20,
     "category": "地理",
+    "difficulty": "normal",
     "question": "最大水深が日本一の湖「田沢湖」がある県はどこ？",
     "answer": "秋田県",
     "pref": 5,
@@ -534,6 +554,7 @@
   {
     "id": 21,
     "category": "歴史",
+    "difficulty": "hard",
     "question": "奥州藤原氏が築いた中尊寺金色堂がある町はどこ？",
     "answer": "平泉町",
     "pref": 3,
@@ -560,6 +581,7 @@
   {
     "id": 22,
     "category": "文化",
+    "difficulty": "easy",
     "question": "巨大な灯籠の山車が街を練り歩く「ねぶた祭」で知られる市はどこ？",
     "answer": "青森市",
     "pref": 2,
@@ -586,6 +608,7 @@
   {
     "id": 23,
     "category": "文化",
+    "difficulty": "easy",
     "question": "豪華な七夕飾りで知られる「七夕まつり」が毎年8月に開かれ、「杜の都」とも呼ばれる市はどこ？",
     "answer": "仙台市",
     "pref": 4,
@@ -612,6 +635,7 @@
   {
     "id": 24,
     "category": "文化",
+    "difficulty": "normal",
     "question": "提灯を鈴なりに下げた竿を手のひらや額で支える「竿燈まつり」が行われる市はどこ？",
     "answer": "秋田市",
     "pref": 5,
@@ -638,6 +662,7 @@
   {
     "id": 25,
     "category": "歴史",
+    "difficulty": "normal",
     "question": "戊辰戦争で籠城戦の舞台となった鶴ヶ城がある市はどこ？",
     "answer": "会津若松市",
     "pref": 7,
@@ -664,6 +689,7 @@
   {
     "id": 26,
     "category": "地理",
+    "difficulty": "normal",
     "question": "日本三名園の一つで、梅の名所として知られる「偕楽園」がある市はどこ？",
     "answer": "水戸市",
     "pref": 8,
@@ -690,6 +716,7 @@
   {
     "id": 27,
     "category": "地理",
+    "difficulty": "normal",
     "question": "温泉街の中心に「湯畑」がある草津温泉は、どの都道府県にある？",
     "answer": "群馬県",
     "pref": 10,
@@ -716,6 +743,7 @@
   {
     "id": 28,
     "category": "歴史",
+    "difficulty": "hard",
     "question": "1872年に操業を始めた官営模範工場で、2014年に世界遺産に登録された製糸場がある市はどこ？",
     "answer": "富岡市",
     "pref": 10,
@@ -742,6 +770,7 @@
   {
     "id": 29,
     "category": "文化",
+    "difficulty": "normal",
     "question": "「小江戸」と呼ばれ、蔵造りの町並みと「時の鐘」で知られる市はどこ？",
     "answer": "川越市",
     "pref": 11,
@@ -768,6 +797,7 @@
   {
     "id": 30,
     "category": "地理",
+    "difficulty": "easy",
     "question": "1978年に開港した「成田国際空港」がある都道府県はどこ？",
     "answer": "千葉県",
     "pref": 12,
@@ -794,6 +824,7 @@
   {
     "id": 31,
     "category": "地理",
+    "difficulty": "easy",
     "question": "高さ634mの電波塔「東京スカイツリー」がある区はどこ？",
     "answer": "墨田区",
     "pref": 13,
@@ -820,6 +851,7 @@
   {
     "id": 32,
     "category": "歴史",
+    "difficulty": "easy",
     "question": "源頼朝が幕府を開き、高徳院の大仏で知られる市はどこ？",
     "answer": "鎌倉市",
     "pref": 14,
@@ -846,6 +878,7 @@
   {
     "id": 33,
     "category": "歴史",
+    "difficulty": "normal",
     "question": "2024年に「佐渡島の金山」が世界遺産に登録された佐渡島は、どの都道府県にある？",
     "answer": "新潟県",
     "pref": 15,
@@ -872,6 +905,7 @@
   {
     "id": 34,
     "category": "地理",
+    "difficulty": "normal",
     "question": "高さ186mで日本一の高さを誇るアーチ式ダム「黒部ダム」がある県はどこ？",
     "answer": "富山県",
     "pref": 16,
@@ -898,6 +932,7 @@
   {
     "id": 35,
     "category": "地理",
+    "difficulty": "normal",
     "question": "日本三名園の一つで、「徽軫灯籠（ことじとうろう）」で知られる兼六園がある市はどこ？",
     "answer": "金沢市",
     "pref": 17,
@@ -924,6 +959,7 @@
   {
     "id": 36,
     "category": "地理",
+    "difficulty": "normal",
     "question": "山中湖・河口湖・西湖・精進湖・本栖湖の「富士五湖」がすべてある県はどこ？",
     "answer": "山梨県",
     "pref": 19,
@@ -950,6 +986,7 @@
   {
     "id": 37,
     "category": "文化",
+    "difficulty": "normal",
     "question": "特定の宗派に属さない寺として知られ、「一生に一度は参れ」とも言われる善光寺がある市はどこ？",
     "answer": "長野市",
     "pref": 20,
@@ -976,6 +1013,7 @@
   {
     "id": 38,
     "category": "歴史",
+    "difficulty": "normal",
     "question": "現存する天守のうち国宝に指定された5城の一つで、黒い外観から「烏城」とも呼ばれる城がある市はどこ？",
     "answer": "松本市",
     "pref": 20,
@@ -1002,6 +1040,7 @@
   {
     "id": 39,
     "category": "地理",
+    "difficulty": "hard",
     "question": "天女の羽衣伝説が伝わり、富士山の世界遺産の構成資産でもある「三保松原」がある市はどこ？",
     "answer": "静岡市",
     "pref": 22,
@@ -1028,13 +1067,14 @@
   {
     "id": 40,
     "category": "歴史",
-    "question": "天守の金の鯱（しゃちほこ）で知られる名古屋城を築かせた人物は徳川家康。この城がある市はどこ？",
-    "answer": "名古屋市",
+    "difficulty": "easy",
+    "question": "天守の金の鯱（しゃちほこ）で知られる名古屋城を築かせた人物は徳川家康。この城がある県はどこ？",
+    "answer": "愛知県",
     "pref": 23,
     "choices": [
-      "岡崎市",
-      "豊橋市",
-      "犬山市"
+      "岐阜県",
+      "静岡県",
+      "三重県"
     ],
     "explanation": "名古屋城は愛知県名古屋市にあります。",
     "detail": [
@@ -1054,6 +1094,7 @@
   {
     "id": 41,
     "category": "産業",
+    "difficulty": "normal",
     "question": "自動車会社の本社がある「挙母（ころも）市」は、1959年に企業名にちなんで市名を変えた。現在の市名は？",
     "answer": "豊田市",
     "pref": 23,
@@ -1080,13 +1121,14 @@
   {
     "id": 42,
     "category": "文化",
-    "question": "伊賀流忍者の里として知られ、俳人・松尾芭蕉の出身地でもある市はどこ？",
-    "answer": "伊賀市",
+    "difficulty": "normal",
+    "question": "伊賀流忍者の里として知られ、俳人・松尾芭蕉の出身地でもある伊賀市は、どの県にある？",
+    "answer": "三重県",
     "pref": 24,
     "choices": [
-      "甲賀市",
-      "名張市",
-      "亀山市"
+      "滋賀県",
+      "奈良県",
+      "京都府"
     ],
     "explanation": "伊賀市は三重県にあります。",
     "detail": [
@@ -1106,6 +1148,7 @@
   {
     "id": 43,
     "category": "歴史",
+    "difficulty": "normal",
     "question": "国宝の天守を持ち、井伊家の城として知られる彦根城がある県はどこ？",
     "answer": "滋賀県",
     "pref": 25,
@@ -1132,6 +1175,7 @@
   {
     "id": 44,
     "category": "文化",
+    "difficulty": "normal",
     "question": "10円硬貨に描かれている平等院鳳凰堂がある市はどこ？",
     "answer": "宇治市",
     "pref": 26,
@@ -1158,6 +1202,7 @@
   {
     "id": 45,
     "category": "歴史",
+    "difficulty": "hard",
     "question": "日本最大の前方後円墳「大仙陵古墳（仁徳天皇陵古墳）」がある市はどこ？",
     "answer": "堺市",
     "pref": 27,
@@ -1184,6 +1229,7 @@
   {
     "id": 46,
     "category": "文化",
+    "difficulty": "normal",
     "question": "高校野球の聖地「阪神甲子園球場」がある市はどこ？",
     "answer": "西宮市",
     "pref": 28,
@@ -1210,6 +1256,7 @@
   {
     "id": 47,
     "category": "歴史",
+    "difficulty": "hard",
     "question": "現存する世界最古の木造建築群とされる法隆寺がある町はどこ？",
     "answer": "斑鳩町",
     "pref": 29,
@@ -1236,6 +1283,7 @@
   {
     "id": 48,
     "category": "文化",
+    "difficulty": "normal",
     "question": "弘法大師・空海が開いた真言密教の聖地「高野山」がある県はどこ？",
     "answer": "和歌山県",
     "pref": 30,
@@ -1262,7 +1310,8 @@
   {
     "id": 49,
     "category": "地理",
-    "question": "日本海に面した大きな砂丘で、国の天然記念物にも指定されている鳥取砂丘がある市はどこ？",
+    "difficulty": "normal",
+    "question": "山陰海岸国立公園に含まれ、国の天然記念物にも指定されている、日本有数の規模の海岸砂丘がある市はどこ？",
     "answer": "鳥取市",
     "pref": 31,
     "choices": [
@@ -1288,6 +1337,7 @@
   {
     "id": 50,
     "category": "歴史",
+    "difficulty": "normal",
     "question": "戦国時代から江戸時代にかけて世界有数の銀を産出し、2007年に世界遺産に登録された石見銀山がある県はどこ？",
     "answer": "島根県",
     "pref": 32,
@@ -1314,7 +1364,8 @@
   {
     "id": 51,
     "category": "地理",
-    "question": "日本三名園の一つで、岡山城を借景にした大名庭園「後楽園」がある市はどこ？",
+    "difficulty": "normal",
+    "question": "日本三名園の一つで、江戸時代に藩主・池田綱政が造らせた大名庭園「後楽園」がある市はどこ？",
     "answer": "岡山市",
     "pref": 33,
     "choices": [
@@ -1340,6 +1391,7 @@
   {
     "id": 52,
     "category": "歴史",
+    "difficulty": "easy",
     "question": "1996年に世界遺産に登録された「原爆ドーム」がある市はどこ？",
     "answer": "広島市",
     "pref": 34,
@@ -1366,6 +1418,7 @@
   {
     "id": 53,
     "category": "歴史",
+    "difficulty": "normal",
     "question": "1185年に源平最後の戦い「壇ノ浦の戦い」が行われた関門海峡に面する市はどこ？",
     "answer": "下関市",
     "pref": 35,
@@ -1392,6 +1445,7 @@
   {
     "id": 54,
     "category": "地理",
+    "difficulty": "normal",
     "question": "日本最大級の鍾乳洞「秋芳洞」と、日本最大級のカルスト台地「秋吉台」がある県はどこ？",
     "answer": "山口県",
     "pref": 35,
@@ -1418,6 +1472,7 @@
   {
     "id": 55,
     "category": "文化",
+    "difficulty": "hard",
     "question": "シラクチカズラなどのつるで編んだ吊り橋「祖谷のかずら橋」がある県はどこ？",
     "answer": "徳島県",
     "pref": 36,
@@ -1444,6 +1499,7 @@
   {
     "id": 56,
     "category": "文化",
+    "difficulty": "normal",
     "question": "長い石段で知られ、「こんぴらさん」と親しまれる金刀比羅宮がある県はどこ？",
     "answer": "香川県",
     "pref": 37,
@@ -1470,6 +1526,7 @@
   {
     "id": 57,
     "category": "文化",
+    "difficulty": "normal",
     "question": "夏目漱石の小説『坊っちゃん』にも登場する道後温泉がある市はどこ？",
     "answer": "松山市",
     "pref": 38,
@@ -1496,6 +1553,7 @@
   {
     "id": 58,
     "category": "地理",
+    "difficulty": "normal",
     "question": "「日本最後の清流」と呼ばれる四万十川が流れる県はどこ？",
     "answer": "高知県",
     "pref": 39,
@@ -1522,13 +1580,14 @@
   {
     "id": 59,
     "category": "文化",
-    "question": "学問の神様・菅原道真を祀る太宰府天満宮がある市はどこ？",
-    "answer": "太宰府市",
+    "difficulty": "easy",
+    "question": "学問の神様・菅原道真を祀る太宰府天満宮がある県はどこ？",
+    "answer": "福岡県",
     "pref": 40,
     "choices": [
-      "福岡市",
-      "久留米市",
-      "筑紫野市"
+      "佐賀県",
+      "大分県",
+      "熊本県"
     ],
     "explanation": "太宰府天満宮は福岡県太宰府市にあります。",
     "detail": [
@@ -1548,6 +1607,7 @@
   {
     "id": 60,
     "category": "歴史",
+    "difficulty": "hard",
     "question": "周りを濠で囲んだ弥生時代の大規模な環濠集落跡「吉野ヶ里遺跡」がある県はどこ？",
     "answer": "佐賀県",
     "pref": 41,
@@ -1574,6 +1634,7 @@
   {
     "id": 61,
     "category": "産業",
+    "difficulty": "hard",
     "question": "日本で初めて磁器が焼かれた地とされ、「有田焼」で知られる町がある県はどこ？",
     "answer": "佐賀県",
     "pref": 41,
@@ -1600,6 +1661,7 @@
   {
     "id": 62,
     "category": "歴史",
+    "difficulty": "normal",
     "question": "海底炭鉱の島で、その姿から「軍艦島」と呼ばれる端島がある市はどこ？",
     "answer": "長崎市",
     "pref": 42,
@@ -1626,7 +1688,8 @@
   {
     "id": 63,
     "category": "歴史",
-    "question": "加藤清正が築いた熊本城がある市はどこ？2016年の地震で大きな被害を受け、復旧が進められている。",
+    "difficulty": "normal",
+    "question": "加藤清正が築いた城がある市はどこ？2016年の地震で天守や石垣が大きな被害を受け、復旧が進められている。",
     "answer": "熊本市",
     "pref": 43,
     "choices": [
@@ -1652,6 +1715,7 @@
   {
     "id": 64,
     "category": "地理",
+    "difficulty": "normal",
     "question": "「地獄めぐり」で知られ、温泉の源泉数・湧出量ともに日本一の県にある市はどこ？",
     "answer": "別府市",
     "pref": 44,
@@ -1678,6 +1742,7 @@
   {
     "id": 65,
     "category": "地理",
+    "difficulty": "normal",
     "question": "断崖の間を流れる峡谷と「真名井の滝」で知られる高千穂峡がある県はどこ？",
     "answer": "宮崎県",
     "pref": 45,
@@ -1704,6 +1769,7 @@
   {
     "id": 66,
     "category": "地理",
+    "difficulty": "normal",
     "question": "今も活発に噴火を続け、1914年の大噴火で大隅半島と陸続きになった桜島がある市はどこ？",
     "answer": "鹿児島市",
     "pref": 46,
@@ -1730,6 +1796,7 @@
   {
     "id": 67,
     "category": "地理",
+    "difficulty": "normal",
     "question": "樹齢数千年ともいわれる「縄文杉」があり、1993年に世界自然遺産に登録された島がある県はどこ？",
     "answer": "鹿児島県",
     "pref": 46,
@@ -1756,6 +1823,7 @@
   {
     "id": 68,
     "category": "歴史",
+    "difficulty": "easy",
     "question": "琉球王国の王城だった首里城がある市はどこ？",
     "answer": "那覇市",
     "pref": 47,
@@ -1782,6 +1850,7 @@
   {
     "id": 69,
     "category": "文化",
+    "difficulty": "expert",
     "question": "ジンベエザメが泳ぐ大水槽「黒潮の海」で知られる沖縄美ら海水族館がある町はどこ？",
     "answer": "本部町",
     "pref": 47,
@@ -1808,6 +1877,7 @@
   {
     "id": 70,
     "category": "歴史",
+    "difficulty": "normal",
     "question": "星形の西洋式城郭で、箱館戦争の舞台となった五稜郭がある市はどこ？",
     "answer": "函館市",
     "pref": 1,
@@ -1829,6 +1899,2412 @@
       "license": "CC BY 2.0",
       "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
       "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Goryokaku(26262233707).jpg"
+    }
+  },
+  {
+    "id": 71,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "徳川家康を祀り、極彩色の「陽明門」で知られる東照宮がある市はどこ？",
+    "answer": "日光市",
+    "pref": 9,
+    "choices": [
+      "宇都宮市",
+      "足利市",
+      "那須塩原市"
+    ],
+    "explanation": "日光東照宮は栃木県日光市にあります。",
+    "detail": [
+      "日光東照宮は、江戸幕府を開いた徳川家康を神として祀る神社です。現在の豪華な社殿の多くは、3代将軍・徳川家光の時代に建て替えられました。",
+      "陽明門は国宝で、一日中見ていても飽きないことから「日暮門」とも呼ばれます。1999年には「日光の社寺」として世界遺産に登録されました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Nikko_Toshogu_Yomeimon_Gate_2024.jpg/960px-Nikko_Toshogu_Yomeimon_Gate_2024.jpg",
+      "alt": "日光東照宮の陽明門（栃木県日光市）",
+      "caption": "日光東照宮の陽明門（栃木県日光市）",
+      "author": "Jpatokal",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Nikko_Toshogu_Yomeimon_Gate_2024.jpg"
+    }
+  },
+  {
+    "id": 72,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "急な茅葺き屋根の「合掌造り」の集落で知られ、1995年に富山県の五箇山とともに世界遺産に登録された荻町集落がある、岐阜県の自治体はどこ？",
+    "answer": "白川村",
+    "pref": 21,
+    "choices": [
+      "高山市",
+      "飛騨市",
+      "郡上市"
+    ],
+    "explanation": "白川郷は岐阜県大野郡白川村にあります。",
+    "detail": [
+      "白川郷の荻町集落は、富山県南砺市の五箇山とともに「白川郷・五箇山の合掌造り集落」として1995年に世界遺産に登録されました。",
+      "合掌造りは、手のひらを合わせたような急勾配の茅葺き屋根が特徴で、豪雪に耐え、屋根裏を養蚕などに使うための工夫とされています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Shirakawa-go_-_Shirakawa161.jpg/960px-Shirakawa-go_-_Shirakawa161.jpg",
+      "alt": "白川郷の合掌造り集落（岐阜県白川村）",
+      "caption": "白川郷の合掌造り集落（岐阜県白川村）",
+      "author": "lumoplank",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+      "page": "https://commons.wikimedia.org/wiki/File:Shirakawa-go_-_Shirakawa161.jpg"
+    }
+  },
+  {
+    "id": 73,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "うなぎの養殖で知られる汽水湖「浜名湖」がある県はどこ？",
+    "answer": "静岡県",
+    "pref": 22,
+    "choices": [
+      "愛知県",
+      "神奈川県",
+      "三重県"
+    ],
+    "explanation": "浜名湖は静岡県の西部にあります。",
+    "detail": [
+      "浜名湖は浜松市と湖西市にまたがる湖で、南端の「今切口」で遠州灘（太平洋）とつながっているため、海水と淡水が混じる汽水湖です。",
+      "明治時代からうなぎの養殖が行われてきたことで知られ、「浜名湖のうなぎ」は地域の名物になっています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Lake_Hamana_Shizuoka%2C_Japan.jpg/960px-Lake_Hamana_Shizuoka%2C_Japan.jpg",
+      "alt": "浜名湖（静岡県浜松市から撮影）",
+      "caption": "浜名湖（静岡県浜松市から撮影）",
+      "author": "Tx-re",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Lake_Hamana_Shizuoka,_Japan.jpg"
+    }
+  },
+  {
+    "id": 74,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "冬に雪で作った室「かまくら」の中に水神様を祀る小正月の行事で知られる、秋田県の市はどこ？",
+    "answer": "横手市",
+    "pref": 5,
+    "choices": [
+      "大館市",
+      "能代市",
+      "湯沢市"
+    ],
+    "explanation": "「横手の雪まつり」のかまくらは秋田県横手市の伝統行事です。",
+    "detail": [
+      "横手のかまくらは毎年2月中旬に行われる小正月の行事で、雪の室の奥に水神様を祀り、中で子どもたちが甘酒やもちをふるまいます。",
+      "市内には大小たくさんのかまくらが作られ、夜にはろうそくの明かりがともる幻想的な風景になります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Yokote_Kamakura_Festival_2015-1.jpg/960px-Yokote_Kamakura_Festival_2015-1.jpg",
+      "alt": "横手の雪まつりのかまくら（秋田県横手市）",
+      "caption": "横手の雪まつりのかまくら（秋田県横手市）",
+      "author": "掬茶",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Yokote_Kamakura_Festival_2015-1.jpg"
+    }
+  },
+  {
+    "id": 75,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "『銀河鉄道の夜』や『注文の多い料理店』を書いた作家・宮沢賢治が生まれ育った、岩手県の市はどこ？",
+    "answer": "花巻市",
+    "pref": 3,
+    "choices": [
+      "盛岡市",
+      "一関市",
+      "遠野市"
+    ],
+    "explanation": "宮沢賢治は1896年に岩手県花巻で生まれました。",
+    "detail": [
+      "宮沢賢治は詩人・童話作家で、生前に出版された本は詩集『春と修羅』と童話集『注文の多い料理店』の2冊だけでした。",
+      "花巻農学校の教師を務め、農業指導にも力を注ぎました。花巻市には宮沢賢治記念館や宮沢賢治童話村があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Miyazawa_Kenji01s3200.jpg/960px-Miyazawa_Kenji01s3200.jpg",
+      "alt": "宮沢賢治の生家（岩手県花巻市）",
+      "caption": "宮沢賢治の生家（岩手県花巻市）",
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Miyazawa_Kenji01s3200.jpg"
+    }
+  },
+  {
+    "id": 76,
+    "category": "歴史",
+    "difficulty": "hard",
+    "question": "松尾芭蕉が「閑さや岩にしみ入る蝉の声」の句を詠んだ「山寺」こと立石寺がある市はどこ？",
+    "answer": "山形市",
+    "pref": 6,
+    "choices": [
+      "天童市",
+      "米沢市",
+      "鶴岡市"
+    ],
+    "explanation": "山寺（立石寺）は山形県山形市にあります。",
+    "detail": [
+      "立石寺は860年に慈覚大師円仁が開いたと伝わる天台宗の寺で、岩山の斜面に堂が点在することから「山寺」と呼ばれています。",
+      "1689年、『おくのほそ道』の旅の途中で芭蕉がここを訪れ、有名な句を詠みました。山上の奥之院までは千段を超える石段が続きます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/211029_Risshaku-ji_Yamagata_Yamagata_pref_Japan65s3.jpg/960px-211029_Risshaku-ji_Yamagata_Yamagata_pref_Japan65s3.jpg",
+      "alt": "山寺（立石寺）（山形県山形市）",
+      "caption": "山寺（立石寺）（山形県山形市）",
+      "author": "663highland",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:211029_Risshaku-ji_Yamagata_Yamagata_pref_Japan65s3.jpg"
+    }
+  },
+  {
+    "id": 77,
+    "category": "歴史",
+    "difficulty": "expert",
+    "question": "茅葺き屋根の民家が街道沿いに並ぶ、江戸時代の宿場町「大内宿」がある福島県の町はどこ？",
+    "answer": "下郷町",
+    "pref": 7,
+    "choices": [
+      "会津若松市",
+      "喜多方市",
+      "南会津町"
+    ],
+    "explanation": "大内宿は福島県南会津郡下郷町にあります。",
+    "detail": [
+      "大内宿は、会津若松と日光方面を結んだ会津西街道（下野街道）の宿場町です。",
+      "茅葺き屋根の家並みが残り、1981年に国の重要伝統的建造物群保存地区に選定されました。長ねぎを箸の代わりにして食べる「ねぎそば」が名物です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Ouchi-juku%2C_Fukushima_01.jpg/960px-Ouchi-juku%2C_Fukushima_01.jpg",
+      "alt": "大内宿の家並み（福島県下郷町）",
+      "caption": "大内宿の家並み（福島県下郷町）",
+      "author": "Σ64",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ouchi-juku,_Fukushima_01.jpg"
+    }
+  },
+  {
+    "id": 78,
+    "category": "地理",
+    "difficulty": "expert",
+    "question": "華厳の滝・那智の滝とともに「日本三名瀑」に数えられる袋田の滝がある茨城県の町はどこ？",
+    "answer": "大子町",
+    "pref": 8,
+    "choices": [
+      "日立市",
+      "常陸太田市",
+      "北茨城市"
+    ],
+    "explanation": "袋田の滝は茨城県久慈郡大子町にあります。",
+    "detail": [
+      "袋田の滝は高さ約120m、幅約73mの滝で、岩肌を4段に流れ落ちることから「四度の滝」とも呼ばれます。",
+      "冬の寒さが厳しい年には、滝が凍りつく「氷瀑」が見られることがあります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Fukuroda_Falls_-_%E8%A2%8B%E7%94%B0%E3%81%AE%E6%BB%9D%28%E3%81%B5%E3%81%8F%E3%82%8D%E3%81%A0%E3%81%AE%E3%81%9F%E3%81%8D%29.jpg/960px-Fukuroda_Falls_-_%E8%A2%8B%E7%94%B0%E3%81%AE%E6%BB%9D%28%E3%81%B5%E3%81%8F%E3%82%8D%E3%81%A0%E3%81%AE%E3%81%9F%E3%81%8D%29.jpg",
+      "alt": "袋田の滝（茨城県大子町）",
+      "caption": "袋田の滝（茨城県大子町）",
+      "author": "TANAKA Juuyoh (田中十洋)",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Fukuroda_Falls_-_%E8%A2%8B%E7%94%B0%E3%81%AE%E6%BB%9D(%E3%81%B5%E3%81%8F%E3%82%8D%E3%81%A0%E3%81%AE%E3%81%9F%E3%81%8D).jpg"
+    }
+  },
+  {
+    "id": 79,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "JAXA（宇宙航空研究開発機構）の宇宙センターがあり、国の研究機関や大学が集まる研究学園都市として知られる茨城県の市はどこ？",
+    "answer": "つくば市",
+    "pref": 8,
+    "choices": [
+      "土浦市",
+      "水戸市",
+      "日立市"
+    ],
+    "explanation": "筑波宇宙センターは茨城県つくば市にあります。",
+    "detail": [
+      "つくば市は、国の研究機関を計画的に集めた「筑波研究学園都市」を中心とする市で、多くの研究所や大学が集まっています。",
+      "筑波宇宙センターでは、人工衛星の開発や国際宇宙ステーション（ISS）の「きぼう」日本実験棟の運用などが行われています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Tsukuba_Space_Center-01.jpg/960px-Tsukuba_Space_Center-01.jpg",
+      "alt": "筑波宇宙センターに展示されたH-IIロケット（茨城県つくば市）",
+      "caption": "筑波宇宙センターに展示されたH-IIロケット（茨城県つくば市）",
+      "author": "Tnk3a",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Tsukuba_Space_Center-01.jpg"
+    }
+  },
+  {
+    "id": 80,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "毎年12月に豪華な笠鉾・屋台が曳き回される「秩父夜祭」が行われる県はどこ？",
+    "answer": "埼玉県",
+    "pref": 11,
+    "choices": [
+      "群馬県",
+      "栃木県",
+      "山梨県"
+    ],
+    "explanation": "秩父夜祭は埼玉県秩父市の秩父神社の例祭です。",
+    "detail": [
+      "秩父夜祭は毎年12月2日・3日に行われ、提灯や彫刻で飾られた笠鉾と屋台が市内を曳き回されます。冬の夜空に上がる花火も見どころです。",
+      "「秩父祭の屋台行事と神楽」は国の重要無形民俗文化財で、2016年には「山・鉾・屋台行事」の一つとしてユネスコ無形文化遺産に登録されました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Chichibu_Night_Festival._Passing_the_floats_of_Nakamachi_and_Kamimachi._Chichibu_city%2CJapan.jpg/960px-Chichibu_Night_Festival._Passing_the_floats_of_Nakamachi_and_Kamimachi._Chichibu_city%2CJapan.jpg",
+      "alt": "秩父夜祭の笠鉾（埼玉県秩父市）",
+      "caption": "秩父夜祭の笠鉾（埼玉県秩父市）",
+      "author": "Katorisi",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Chichibu_Night_Festival._Passing_the_floats_of_Nakamachi_and_Kamimachi._Chichibu_city,Japan.jpg"
+    }
+  },
+  {
+    "id": 81,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "2007年に開館し、実物の車両を数多く展示する「鉄道博物館」がある市はどこ？",
+    "answer": "さいたま市",
+    "pref": 11,
+    "choices": [
+      "川越市",
+      "所沢市",
+      "川口市"
+    ],
+    "explanation": "鉄道博物館は埼玉県さいたま市大宮区にあります。",
+    "detail": [
+      "鉄道博物館はJR東日本の創立20周年記念事業として2007年に開館しました。歴代の蒸気機関車や新幹線などの実物車両が展示されています。",
+      "大宮は古くから鉄道の要所で、新幹線や在来線の多くの路線が集まるターミナル駅があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Tetsud%C5%8D_Hakubutsukan_2023-08-23_%2808%29.jpg/960px-Tetsud%C5%8D_Hakubutsukan_2023-08-23_%2808%29.jpg",
+      "alt": "鉄道博物館（埼玉県さいたま市）",
+      "caption": "鉄道博物館（埼玉県さいたま市）",
+      "author": "Mauricio V. Genta",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Tetsud%C5%8D_Hakubutsukan_2023-08-23_(08).jpg"
+    }
+  },
+  {
+    "id": 82,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "不動明王を本尊とし、歌舞伎の市川團十郎家が代々深く信仰したことで知られる真言宗の大本山・新勝寺がある市はどこ？",
+    "answer": "成田市",
+    "pref": 12,
+    "choices": [
+      "佐倉市",
+      "香取市",
+      "千葉市"
+    ],
+    "explanation": "成田山新勝寺は千葉県成田市にあります。",
+    "detail": [
+      "成田山新勝寺は940年に開山したと伝わる真言宗智山派の大本山で、不動明王を本尊としています。",
+      "江戸時代には歌舞伎役者の市川團十郎家が深く信仰したことでも知られ、表参道には門前町が続いています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Naritasan_Shinshoji_Temple.jpg/960px-Naritasan_Shinshoji_Temple.jpg",
+      "alt": "成田山新勝寺（千葉県成田市）",
+      "caption": "成田山新勝寺（千葉県成田市）",
+      "author": "Manish Prabhune",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Naritasan_Shinshoji_Temple.jpg"
+    }
+  },
+  {
+    "id": 83,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "大きな赤い提灯の「雷門」で知られる、東京都内最古の寺とされる浅草寺がある区はどこ？",
+    "answer": "台東区",
+    "pref": 13,
+    "choices": [
+      "墨田区",
+      "千代田区",
+      "中央区"
+    ],
+    "explanation": "浅草寺は東京都台東区浅草にあります。",
+    "detail": [
+      "浅草寺は628年に創建されたと伝わる、東京都内で最も古い寺とされています。",
+      "雷門から本堂へ続く参道は「仲見世通り」と呼ばれ、多くの店が並んでいます。毎年5月には浅草神社の「三社祭」が行われます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Kaminarimon_Gate_of_Sensoji_Temple.JPG/960px-Kaminarimon_Gate_of_Sensoji_Temple.JPG",
+      "alt": "浅草寺の雷門（東京都台東区）",
+      "caption": "浅草寺の雷門（東京都台東区）",
+      "author": "そらみみ (Soramimi)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kaminarimon_Gate_of_Sensoji_Temple.JPG"
+    }
+  },
+  {
+    "id": 84,
+    "category": "地理",
+    "difficulty": "normal",
+    "question": "火山ガスが噴き出す「大涌谷」や、そこで作られる「黒たまご」で知られる神奈川県の町はどこ？",
+    "answer": "箱根町",
+    "pref": 14,
+    "choices": [
+      "小田原市",
+      "湯河原町",
+      "真鶴町"
+    ],
+    "explanation": "大涌谷は神奈川県足柄下郡箱根町にあります。",
+    "detail": [
+      "大涌谷は箱根火山の噴火でできた爆裂火口の跡で、今も白い噴煙と硫黄のにおいが立ちこめています。",
+      "温泉池でゆでた卵は、殻が硫化鉄で黒くなるため「黒たまご」と呼ばれます。箱根は芦ノ湖や多くの温泉地がある観光地としても知られます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/161223_Owakudani_Hakone_Japan02s3.jpg/960px-161223_Owakudani_Hakone_Japan02s3.jpg",
+      "alt": "大涌谷（神奈川県箱根町）",
+      "caption": "大涌谷（神奈川県箱根町）",
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:161223_Owakudani_Hakone_Japan02s3.jpg"
+    }
+  },
+  {
+    "id": 85,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "丈夫で美しい漆器「輪島塗」の産地がある県はどこ？",
+    "answer": "石川県",
+    "pref": 17,
+    "choices": [
+      "富山県",
+      "福井県",
+      "新潟県"
+    ],
+    "explanation": "輪島塗は石川県輪島市で作られる漆器です。",
+    "detail": [
+      "輪島塗は、地元で採れる珪藻土を焼いて粉にした「地の粉」を下地に使い、何度も漆を塗り重ねることで丈夫に仕上げるのが特徴です。",
+      "1977年に輪島塗の技術が国の重要無形文化財に指定されました。輪島市は朝市でも知られています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Japanese_rice_in_Wajima-nuri_lacquerware.jpg/960px-Japanese_rice_in_Wajima-nuri_lacquerware.jpg",
+      "alt": "輪島塗の飯椀",
+      "caption": "輪島塗の飯椀",
+      "author": "yuuki ゆうき(金野裕希)",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Japanese_rice_in_Wajima-nuri_lacquerware.jpg"
+    }
+  },
+  {
+    "id": 86,
+    "category": "地理",
+    "difficulty": "expert",
+    "question": "多くの恐竜化石が発掘され、福井県立恐竜博物館がある市はどこ？",
+    "answer": "勝山市",
+    "pref": 18,
+    "choices": [
+      "福井市",
+      "大野市",
+      "鯖江市"
+    ],
+    "explanation": "福井県立恐竜博物館は福井県勝山市にあります。",
+    "detail": [
+      "勝山市では1980年代から恐竜化石の発掘調査が続き、フクイラプトルやフクイサウルスなど、新種として名前が付けられた恐竜も見つかっています。",
+      "福井県立恐竜博物館は2000年に開館し、多数の恐竜の全身骨格を展示する、日本を代表する恐竜博物館の一つです。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Fukui_Prefectural_Dinosaur_Museum_20231217.jpg/960px-Fukui_Prefectural_Dinosaur_Museum_20231217.jpg",
+      "alt": "福井県立恐竜博物館（福井県勝山市）",
+      "caption": "福井県立恐竜博物館（福井県勝山市）",
+      "author": "Totti",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Fukui_Prefectural_Dinosaur_Museum_20231217.jpg"
+    }
+  },
+  {
+    "id": 87,
+    "category": "産業",
+    "difficulty": "hard",
+    "question": "国内で作られる眼鏡フレームの大部分を生産する「めがねのまち」として知られる福井県の市はどこ？",
+    "answer": "鯖江市",
+    "pref": 18,
+    "choices": [
+      "敦賀市",
+      "小浜市",
+      "坂井市"
+    ],
+    "explanation": "眼鏡フレームの一大産地は福井県鯖江市です。",
+    "detail": [
+      "鯖江の眼鏡づくりは、1905年に農閑期の副業として始まったとされています。",
+      "現在では国内で生産される眼鏡フレームの大部分を鯖江市周辺で作っており、チタン製フレームの加工技術でも知られています。市内には「めがねミュージアム」があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Megane_museum_sabae.jpg/960px-Megane_museum_sabae.jpg",
+      "alt": "めがねミュージアム（福井県鯖江市）",
+      "caption": "めがねミュージアム（福井県鯖江市）",
+      "author": "Opqr",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Megane_museum_sabae.jpg"
+    }
+  },
+  {
+    "id": 88,
+    "category": "歴史",
+    "difficulty": "easy",
+    "question": "武田信玄の館「躑躅ヶ崎館」の跡に武田神社が建つ、山梨県の県庁所在地はどこ？",
+    "answer": "甲府市",
+    "pref": 19,
+    "choices": [
+      "富士吉田市",
+      "甲州市",
+      "笛吹市"
+    ],
+    "explanation": "武田神社は山梨県甲府市にあります。",
+    "detail": [
+      "躑躅ヶ崎館は、武田信玄の父・信虎が1519年に築いた武田氏の本拠地で、信玄・勝頼の3代にわたって使われました。",
+      "武田神社は1919年に館の跡に創建され、武田信玄を祭神としています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/KofuTakedaJinja2.jpg/960px-KofuTakedaJinja2.jpg",
+      "alt": "武田神社（山梨県甲府市）",
+      "caption": "武田神社（山梨県甲府市）",
+      "author": "Fg2",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:KofuTakedaJinja2.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:KofuTakedaJinja2.jpg"
+    }
+  },
+  {
+    "id": 89,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "明治時代に外国人宣教師が避暑地として広めたことから、別荘地として発展した長野県の町はどこ？",
+    "answer": "軽井沢町",
+    "pref": 20,
+    "choices": [
+      "松本市",
+      "上田市",
+      "諏訪市"
+    ],
+    "explanation": "避暑地として知られるのは長野県北佐久郡軽井沢町です。",
+    "detail": [
+      "軽井沢は江戸時代には中山道の宿場町でしたが、1886年にカナダ出身の宣教師アレキサンダー・クロフト・ショーが訪れ、その涼しさを紹介したことで避暑地として知られるようになりました。",
+      "ショーが建てた礼拝堂は、現在も「ショー記念礼拝堂」として残っています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Shaw_memorial_chapel04s2040.jpg/960px-Shaw_memorial_chapel04s2040.jpg",
+      "alt": "ショー記念礼拝堂（長野県軽井沢町）",
+      "caption": "ショー記念礼拝堂（長野県軽井沢町）",
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Shaw_memorial_chapel04s2040.jpg"
+    }
+  },
+  {
+    "id": 90,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "1300年以上の歴史があるとされ、宮内庁の「鵜匠」が鵜を操ってアユをとる長良川の鵜飼で知られる市はどこ？",
+    "answer": "岐阜市",
+    "pref": 21,
+    "choices": [
+      "大垣市",
+      "各務原市",
+      "多治見市"
+    ],
+    "explanation": "長良川鵜飼は岐阜県岐阜市で行われています。",
+    "detail": [
+      "鵜飼は、飼いならした鵜にアユなどの川魚をとらせる伝統的な漁法です。長良川の鵜匠は宮内庁式部職の職員でもあります。",
+      "毎年5月11日から10月15日まで行われ、かがり火をたいた鵜舟の様子を観覧船から見ることができます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Cormorant_fishing_on_the_Nagara_River_-_Jul_7%2C_2025.jpg/960px-Cormorant_fishing_on_the_Nagara_River_-_Jul_7%2C_2025.jpg",
+      "alt": "長良川の鵜飼（岐阜県岐阜市）",
+      "caption": "長良川の鵜飼（岐阜県岐阜市）",
+      "author": "Ludger Heide",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Cormorant_fishing_on_the_Nagara_River_-_Jul_7,_2025.jpg"
+    }
+  },
+  {
+    "id": 91,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "ピアノなどの大手楽器メーカーが生まれ、「楽器のまち」として知られる静岡県の市はどこ？",
+    "answer": "浜松市",
+    "pref": 22,
+    "choices": [
+      "静岡市",
+      "磐田市",
+      "沼津市"
+    ],
+    "explanation": "「楽器のまち」として知られるのは静岡県浜松市です。",
+    "detail": [
+      "浜松市は、ヤマハや河合楽器製作所などの楽器メーカーが創業した地で、ピアノをはじめとする楽器の生産が盛んです。",
+      "1995年には公立では日本初の楽器博物館として「浜松市楽器博物館」が開館し、世界各地の楽器を展示しています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Hamamatsu_Museum_of_Musical_Instruments_Exhibition_Room_1.jpg/960px-Hamamatsu_Museum_of_Musical_Instruments_Exhibition_Room_1.jpg",
+      "alt": "浜松市楽器博物館の展示室（静岡県浜松市）",
+      "caption": "浜松市楽器博物館の展示室（静岡県浜松市）",
+      "author": "ScribblingGeek",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hamamatsu_Museum_of_Musical_Instruments_Exhibition_Room_1.jpg"
+    }
+  },
+  {
+    "id": 92,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "焼き物全般を指す「せともの」という言葉の由来になった産地がある県はどこ？",
+    "answer": "愛知県",
+    "pref": 23,
+    "choices": [
+      "岐阜県",
+      "三重県",
+      "静岡県"
+    ],
+    "explanation": "「せともの」は愛知県瀬戸市の焼き物の名から広まった言葉です。",
+    "detail": [
+      "瀬戸焼は鎌倉時代ごろから本格的に作られるようになったとされ、日本六古窯の一つに数えられます。",
+      "瀬戸の焼き物が全国に広まったことから、東日本を中心に陶磁器全般を「せともの」と呼ぶようになりました。写真の「窯垣の小径」は、窯道具を積んだ壁が続く散策路です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Kamagaki_no_Komichi_ac_%283%29.jpg/960px-Kamagaki_no_Komichi_ac_%283%29.jpg",
+      "alt": "窯垣の小径（愛知県瀬戸市）",
+      "caption": "窯垣の小径（愛知県瀬戸市）",
+      "author": "Asturio Cantabrio",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kamagaki_no_Komichi_ac_(3).jpg"
+    }
+  },
+  {
+    "id": 93,
+    "category": "産業",
+    "difficulty": "hard",
+    "question": "1893年に御木本幸吉が真珠の養殖に成功した島「ミキモト真珠島」がある三重県の市はどこ？",
+    "answer": "鳥羽市",
+    "pref": 24,
+    "choices": [
+      "伊勢市",
+      "志摩市",
+      "津市"
+    ],
+    "explanation": "ミキモト真珠島は三重県鳥羽市にあります。",
+    "detail": [
+      "御木本幸吉は1893年、鳥羽の相島（現在のミキモト真珠島）で、世界で初めて半円真珠の養殖に成功しました。",
+      "その後、真円真珠の養殖にも成功し、日本の養殖真珠は世界に広まりました。島には真珠博物館や御木本幸吉記念館があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Mikimoto_Pearl_Island_Wide.jpg/960px-Mikimoto_Pearl_Island_Wide.jpg",
+      "alt": "鳥羽城跡から望むミキモト真珠島（三重県鳥羽市）",
+      "caption": "鳥羽城跡から望むミキモト真珠島（三重県鳥羽市）",
+      "author": "Ganokure",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mikimoto_Pearl_Island_Wide.jpg"
+    }
+  },
+  {
+    "id": 94,
+    "category": "歴史",
+    "difficulty": "hard",
+    "question": "最澄が開いた天台宗の総本山・比叡山延暦寺がある市はどこ？",
+    "answer": "大津市",
+    "pref": 25,
+    "choices": [
+      "彦根市",
+      "甲賀市",
+      "近江八幡市"
+    ],
+    "explanation": "比叡山延暦寺は滋賀県大津市にあります。",
+    "detail": [
+      "延暦寺は788年に最澄が開いた一乗止観院に始まり、法然・親鸞・道元・日蓮など、のちに各宗派を開く僧が学んだことから「日本仏教の母山」と呼ばれます。",
+      "1994年に「古都京都の文化財」の一つとして世界遺産に登録されました。中心となる根本中堂は国宝です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Enryakuji_Konponchudo04n4272.jpg/960px-Enryakuji_Konponchudo04n4272.jpg",
+      "alt": "延暦寺の根本中堂（滋賀県大津市）",
+      "caption": "延暦寺の根本中堂（滋賀県大津市）",
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Enryakuji_Konponchudo04n4272.jpg"
+    }
+  },
+  {
+    "id": 95,
+    "category": "歴史",
+    "difficulty": "easy",
+    "question": "室町幕府3代将軍・足利義満が建てた山荘をもとにした、金閣で知られる鹿苑寺がある市はどこ？",
+    "answer": "京都市",
+    "pref": 26,
+    "choices": [
+      "宇治市",
+      "奈良市",
+      "大津市"
+    ],
+    "explanation": "金閣寺（鹿苑寺）は京都府京都市北区にあります。",
+    "detail": [
+      "金閣寺の正式名は鹿苑寺で、足利義満の山荘「北山殿」を、義満の死後に寺としたものです。",
+      "金閣は1950年に放火で焼失し、1955年に再建されました。1994年に「古都京都の文化財」の一つとして世界遺産に登録されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Golden_Pavilion_Kinkaku-ji_2024.jpg/960px-Golden_Pavilion_Kinkaku-ji_2024.jpg",
+      "alt": "金閣（京都府京都市）",
+      "caption": "金閣（京都府京都市）",
+      "author": "Nacaru",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Golden_Pavilion_Kinkaku-ji_2024.jpg"
+    }
+  },
+  {
+    "id": 96,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "豊臣秀吉が石山本願寺の跡地に築き始めた城があり、1931年にその天守閣が再建された市はどこ？",
+    "answer": "大阪市",
+    "pref": 27,
+    "choices": [
+      "堺市",
+      "東大阪市",
+      "岸和田市"
+    ],
+    "explanation": "大阪城は大阪府大阪市中央区にあります。",
+    "detail": [
+      "豊臣秀吉は1583年、石山本願寺の跡地に大坂城の築城を始めました。豊臣家の城は1615年の大坂夏の陣で落城し、その後、徳川幕府が新たに城を築き直しました。",
+      "現在の天守閣は1931年に市民の寄付によって鉄筋コンクリートで再建されたもので、内部は博物館になっています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Osaka_Castle_2022-04-23.jpg/960px-Osaka_Castle_2022-04-23.jpg",
+      "alt": "大阪城天守閣（大阪府大阪市）",
+      "caption": "大阪城天守閣（大阪府大阪市）",
+      "author": "Dick Thomas Johnson",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_2022-04-23.jpg"
+    }
+  },
+  {
+    "id": 97,
+    "category": "地理",
+    "difficulty": "hard",
+    "question": "日本の標準時の基準となる東経135度の子午線上に天文科学館が建ち、「子午線のまち」とも呼ばれる兵庫県の市はどこ？",
+    "answer": "明石市",
+    "pref": 28,
+    "choices": [
+      "姫路市",
+      "加古川市",
+      "尼崎市"
+    ],
+    "explanation": "明石市立天文科学館は東経135度の日本標準時子午線上にあります。",
+    "detail": [
+      "日本の標準時は東経135度の子午線を基準にしていて、この線は兵庫県明石市などを通っています。",
+      "1960年に開館した明石市立天文科学館は、ちょうど子午線の真上に建てられ、塔の大時計が日本の標準時を示しています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Akashi_Municipal_Planetarium_-_May_18%2C_2022.jpg/960px-Akashi_Municipal_Planetarium_-_May_18%2C_2022.jpg",
+      "alt": "明石市立天文科学館（兵庫県明石市）",
+      "caption": "明石市立天文科学館（兵庫県明石市）",
+      "author": "halfrain",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Akashi_Municipal_Planetarium_-_May_18,_2022.jpg"
+    }
+  },
+  {
+    "id": 98,
+    "category": "歴史",
+    "difficulty": "easy",
+    "question": "752年に大仏の開眼供養が行われた東大寺がある市はどこ？",
+    "answer": "奈良市",
+    "pref": 29,
+    "choices": [
+      "橿原市",
+      "天理市",
+      "斑鳩町"
+    ],
+    "explanation": "東大寺は奈良県奈良市にあります。",
+    "detail": [
+      "東大寺は聖武天皇の命で建てられた寺で、本尊の盧舎那仏（奈良の大仏）は752年に開眼供養が行われました。",
+      "大仏殿は何度か焼失し、現在の建物は江戸時代に再建されたものです。1998年に「古都奈良の文化財」の一つとして世界遺産に登録されました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Daibutsu-den_in_Todaiji_Nara01bs3200.jpg/960px-Daibutsu-den_in_Todaiji_Nara01bs3200.jpg",
+      "alt": "東大寺大仏殿（奈良県奈良市）",
+      "caption": "東大寺大仏殿（奈良県奈良市）",
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Daibutsu-den_in_Todaiji_Nara01bs3200.jpg"
+    }
+  },
+  {
+    "id": 99,
+    "category": "地理",
+    "difficulty": "normal",
+    "question": "「一目千本」と呼ばれるほど桜が山を覆い、世界遺産「紀伊山地の霊場と参詣道」の一部でもある吉野山がある県はどこ？",
+    "answer": "奈良県",
+    "pref": 29,
+    "choices": [
+      "和歌山県",
+      "三重県",
+      "京都府"
+    ],
+    "explanation": "吉野山は奈良県吉野郡吉野町にあります。",
+    "detail": [
+      "吉野山には約3万本ともいわれる桜があり、ふもとから順に「下千本」「中千本」「上千本」「奥千本」と、山を登るように咲いていきます。",
+      "金峯山寺を中心とする修験道の聖地でもあり、2004年に「紀伊山地の霊場と参詣道」の一部として世界遺産に登録されました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Yoshino-yama-cherry-blossom-2018-Luka-Peternel.jpg/960px-Yoshino-yama-cherry-blossom-2018-Luka-Peternel.jpg",
+      "alt": "春の吉野山（奈良県吉野町）",
+      "caption": "春の吉野山（奈良県吉野町）",
+      "author": "Luka Peternel",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Yoshino-yama-cherry-blossom-2018-Luka-Peternel.jpg"
+    }
+  },
+  {
+    "id": 100,
+    "category": "地理",
+    "difficulty": "normal",
+    "question": "一段の滝として日本一の落差133mを誇る「那智の滝」がある県はどこ？",
+    "answer": "和歌山県",
+    "pref": 30,
+    "choices": [
+      "奈良県",
+      "三重県",
+      "徳島県"
+    ],
+    "explanation": "那智の滝は和歌山県東牟婁郡那智勝浦町にあります。",
+    "detail": [
+      "那智の滝は落差133mで、一段の滝としては日本一の落差です。華厳の滝・袋田の滝とともに日本三名瀑に数えられます。",
+      "滝そのものが熊野那智大社の別宮・飛瀧神社のご神体とされ、「紀伊山地の霊場と参詣道」の一部として世界遺産に登録されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Nachi_Falls_201908-1.jpg/960px-Nachi_Falls_201908-1.jpg",
+      "alt": "那智の滝（和歌山県那智勝浦町）",
+      "caption": "那智の滝（和歌山県那智勝浦町）",
+      "author": "Suikotei",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Nachi_Falls_201908-1.jpg"
+    }
+  },
+  {
+    "id": 101,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "『ゲゲゲの鬼太郎』の作者・水木しげるが幼少期を過ごした町で、妖怪のブロンズ像が並ぶ「水木しげるロード」がある市はどこ？",
+    "answer": "境港市",
+    "pref": 31,
+    "choices": [
+      "米子市",
+      "倉吉市",
+      "鳥取市"
+    ],
+    "explanation": "水木しげるロードは鳥取県境港市にあります。",
+    "detail": [
+      "水木しげるは境港市で育った漫画家で、『ゲゲゲの鬼太郎』などの妖怪漫画で知られます。",
+      "JR境港駅から続く水木しげるロードには、鬼太郎や目玉おやじなどの妖怪のブロンズ像が100体以上並んでいます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Mizuki_Shigeru_Road_-01.jpg/960px-Mizuki_Shigeru_Road_-01.jpg",
+      "alt": "水木しげるロード（鳥取県境港市）",
+      "caption": "水木しげるロード（鳥取県境港市）",
+      "author": "Aimaimyi",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mizuki_Shigeru_Road_-01.jpg"
+    }
+  },
+  {
+    "id": 102,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "堀尾吉晴が築き、2015年に天守が国宝に指定された城がある、宍道湖と中海に挟まれた市はどこ？",
+    "answer": "松江市",
+    "pref": 32,
+    "choices": [
+      "出雲市",
+      "浜田市",
+      "米子市"
+    ],
+    "explanation": "松江城は島根県松江市にあります。",
+    "detail": [
+      "松江城は堀尾吉晴が築き、1611年に完成した城で、天守は江戸時代以前から残る「現存天守」の一つです。",
+      "2015年に国宝に指定され、姫路城・松本城・犬山城・彦根城とともに天守が国宝の5城の一つになりました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Matsue_castle01bs4592.jpg/960px-Matsue_castle01bs4592.jpg",
+      "alt": "松江城（島根県松江市）",
+      "caption": "松江城（島根県松江市）",
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Matsue_castle01bs4592.jpg"
+    }
+  },
+  {
+    "id": 103,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "白壁の蔵屋敷が並ぶ「美観地区」と、1930年開館の大原美術館で知られる市はどこ？",
+    "answer": "倉敷市",
+    "pref": 33,
+    "choices": [
+      "岡山市",
+      "津山市",
+      "総社市"
+    ],
+    "explanation": "倉敷美観地区と大原美術館は岡山県倉敷市にあります。",
+    "detail": [
+      "倉敷は江戸時代に幕府の直轄地（天領）として栄え、倉敷川沿いには白壁の蔵屋敷や町家が残っています。",
+      "大原美術館は実業家の大原孫三郎が1930年に開いた、西洋美術を中心とする日本最初の私立美術館です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Kurashiki_Bikan_historical_quarter_20190324-3.jpg/960px-Kurashiki_Bikan_historical_quarter_20190324-3.jpg",
+      "alt": "倉敷美観地区（岡山県倉敷市）",
+      "caption": "倉敷美観地区（岡山県倉敷市）",
+      "author": "Suicasmo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kurashiki_Bikan_historical_quarter_20190324-3.jpg"
+    }
+  },
+  {
+    "id": 104,
+    "category": "地理",
+    "difficulty": "normal",
+    "question": "坂の町として知られ、愛媛県今治市とを結ぶ「しまなみ海道」の本州側の起点となっている広島県の市はどこ？",
+    "answer": "尾道市",
+    "pref": 34,
+    "choices": [
+      "福山市",
+      "呉市",
+      "三原市"
+    ],
+    "explanation": "しまなみ海道は広島県尾道市と愛媛県今治市を結んでいます。",
+    "detail": [
+      "しまなみ海道（西瀬戸自動車道）は、瀬戸内海の島々を橋で結ぶ道路で、1999年に開通しました。自転車で渡れることでも知られています。",
+      "尾道は千光寺のある山の斜面に寺や家々が並ぶ坂の町で、多くの映画や文学の舞台になりました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Onomichi_Bridge_and_Onomichi_Channel_from_Senkoji_Temple.jpg/960px-Onomichi_Bridge_and_Onomichi_Channel_from_Senkoji_Temple.jpg",
+      "alt": "千光寺から望む尾道水道と尾道大橋（広島県尾道市）",
+      "caption": "千光寺から望む尾道水道と尾道大橋（広島県尾道市）",
+      "author": "そらみみ",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Onomichi_Bridge_and_Onomichi_Channel_from_Senkoji_Temple.jpg"
+    }
+  },
+  {
+    "id": 105,
+    "category": "歴史",
+    "difficulty": "hard",
+    "question": "錦川に架かる、5つのアーチが連なる木造の橋「錦帯橋」がある山口県の市はどこ？",
+    "answer": "岩国市",
+    "pref": 35,
+    "choices": [
+      "周南市",
+      "下関市",
+      "宇部市"
+    ],
+    "explanation": "錦帯橋は山口県岩国市にあります。",
+    "detail": [
+      "錦帯橋は1673年に岩国藩主・吉川広嘉が架けた木造の橋で、5つのアーチが連なる独特の形をしています。",
+      "1950年の台風で流失しましたが、1953年に再建されました。2004年まで行われた「平成の架け替え」でも、伝統の技法で造り直されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Kintaikyo_Bridge_on_Nishikigawa_River_3.jpg/960px-Kintaikyo_Bridge_on_Nishikigawa_River_3.jpg",
+      "alt": "錦川に架かる錦帯橋（山口県岩国市）",
+      "caption": "錦川に架かる錦帯橋（山口県岩国市）",
+      "author": "そらみみ",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kintaikyo_Bridge_on_Nishikigawa_River_3.jpg"
+    }
+  },
+  {
+    "id": 106,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "吉田松陰が開いた私塾「松下村塾」があり、伊藤博文や高杉晋作が学んだ山口県の市はどこ？",
+    "answer": "萩市",
+    "pref": 35,
+    "choices": [
+      "山口市",
+      "下関市",
+      "防府市"
+    ],
+    "explanation": "松下村塾は山口県萩市の松陰神社の境内にあります。",
+    "detail": [
+      "松下村塾では吉田松陰が身分を問わず若者を教え、高杉晋作や伊藤博文など、明治維新で活躍した人物が多く学びました。",
+      "萩は長州藩の城下町で、松下村塾は2015年に「明治日本の産業革命遺産」の構成資産として世界遺産に登録されました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Shoin_shrine_-_shoka-sonjuku_-_april_30_2017.jpg/960px-Shoin_shrine_-_shoka-sonjuku_-_april_30_2017.jpg",
+      "alt": "松陰神社（山口県萩市）。境内に松下村塾が残る",
+      "caption": "松陰神社（山口県萩市）。境内に松下村塾が残る",
+      "author": "Nesnad",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Shoin_shrine_-_shoka-sonjuku_-_april_30_2017.jpg"
+    }
+  },
+  {
+    "id": 107,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "吸水性の高さで知られる「今治タオル」の産地がある県はどこ？",
+    "answer": "愛媛県",
+    "pref": 38,
+    "choices": [
+      "香川県",
+      "徳島県",
+      "高知県"
+    ],
+    "explanation": "今治タオルは愛媛県今治市周辺で作られています。",
+    "detail": [
+      "今治は明治時代からタオルづくりが盛んで、国内のタオル生産量で最大の産地です。",
+      "「今治タオル」のブランドには、タオル片を水に浮かべて5秒以内に沈み始めるかを調べる吸水性の基準などがあります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/%E4%BB%8A%E6%B2%BB%E6%AF%9B%E5%B7%BE%E7%BE%8E%E8%A1%93%E9%A4%A8_Imabari_Towel_Museum_-_panoramio.jpg/960px-%E4%BB%8A%E6%B2%BB%E6%AF%9B%E5%B7%BE%E7%BE%8E%E8%A1%93%E9%A4%A8_Imabari_Towel_Museum_-_panoramio.jpg",
+      "alt": "タオル美術館（愛媛県今治市）",
+      "caption": "タオル美術館（愛媛県今治市）",
+      "author": "lienyuan lee",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:%E4%BB%8A%E6%B2%BB%E6%AF%9B%E5%B7%BE%E7%BE%8E%E8%A1%93%E9%A4%A8_Imabari_Towel_Museum_-_panoramio.jpg"
+    }
+  },
+  {
+    "id": 108,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "月の名所として知られる桂浜に、太平洋を見つめる坂本龍馬像が立つ市はどこ？",
+    "answer": "高知市",
+    "pref": 39,
+    "choices": [
+      "南国市",
+      "土佐市",
+      "四万十市"
+    ],
+    "explanation": "桂浜は高知県高知市にあります。",
+    "detail": [
+      "坂本龍馬は土佐藩（現在の高知県）出身の幕末の志士で、薩長同盟の仲立ちをしたことなどで知られます。",
+      "桂浜の龍馬像は、地元の青年たちの募金によって1928年に建てられました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Statue_of_Sakamoto_Ryoma_in_Katsurahama_01.jpg/960px-Statue_of_Sakamoto_Ryoma_in_Katsurahama_01.jpg",
+      "alt": "桂浜の坂本龍馬像（高知県高知市）",
+      "caption": "桂浜の坂本龍馬像（高知県高知市）",
+      "author": "ノボホショコロトソ",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Statue_of_Sakamoto_Ryoma_in_Katsurahama_01.jpg"
+    }
+  },
+  {
+    "id": 109,
+    "category": "文化",
+    "difficulty": "easy",
+    "question": "毎年7月、重さ約1トンの「舁き山」を担いで町を駆け抜ける「博多祇園山笠」が行われる市はどこ？",
+    "answer": "福岡市",
+    "pref": 40,
+    "choices": [
+      "北九州市",
+      "久留米市",
+      "太宰府市"
+    ],
+    "explanation": "博多祇園山笠は福岡県福岡市博多区の櫛田神社の祭りです。",
+    "detail": [
+      "博多祇園山笠は毎年7月1日から15日まで行われ、最終日の早朝には舁き山が博多の町を駆け抜ける「追い山」が行われます。",
+      "国の重要無形民俗文化財で、2016年には「山・鉾・屋台行事」の一つとしてユネスコ無形文化遺産に登録されました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Hakata_gion_yamakasa_Kakiyama_2010.jpg/960px-Hakata_gion_yamakasa_Kakiyama_2010.jpg",
+      "alt": "博多祇園山笠の舁き山（福岡県福岡市）",
+      "caption": "博多祇園山笠の舁き山（福岡県福岡市）",
+      "author": "ぱちょぴ（pacyopi）",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakata_gion_yamakasa_Kakiyama_2010.jpg"
+    }
+  },
+  {
+    "id": 110,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "1901年に官営八幡製鐵所が操業を始め、日本の近代製鉄の中心地となった市はどこ？",
+    "answer": "北九州市",
+    "pref": 40,
+    "choices": [
+      "福岡市",
+      "大牟田市",
+      "飯塚市"
+    ],
+    "explanation": "八幡製鐵所は現在の福岡県北九州市八幡東区で操業を始めました。",
+    "detail": [
+      "八幡製鐵所は日清戦争後に国が建設した製鉄所で、1901年に操業を始めました。",
+      "旧本事務所などの施設は、2015年に「明治日本の産業革命遺産」の構成資産として世界遺産に登録されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/First_Head_Office_building_of_the_Imperial_Steel_Works_in_January_2019.jpg/960px-First_Head_Office_building_of_the_Imperial_Steel_Works_in_January_2019.jpg",
+      "alt": "官営八幡製鐵所の旧本事務所（福岡県北九州市）",
+      "caption": "官営八幡製鐵所の旧本事務所（福岡県北九州市）",
+      "author": "Nick-D",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:First_Head_Office_building_of_the_Imperial_Steel_Works_in_January_2019.jpg"
+    }
+  },
+  {
+    "id": 111,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "オランダの街並みを再現したテーマパーク「ハウステンボス」がある長崎県の市はどこ？",
+    "answer": "佐世保市",
+    "pref": 42,
+    "choices": [
+      "長崎市",
+      "諫早市",
+      "大村市"
+    ],
+    "explanation": "ハウステンボスは長崎県佐世保市にあります。",
+    "detail": [
+      "ハウステンボスは1992年に開業したテーマパークで、オランダの街並みや運河、風車を再現しています。",
+      "名前はオランダ語で「森の家」を意味し、オランダ王室の宮殿の名前に由来します。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Huis_Ten_Bosch_-_01.jpg/960px-Huis_Ten_Bosch_-_01.jpg",
+      "alt": "ハウステンボス（長崎県佐世保市）",
+      "caption": "ハウステンボス（長崎県佐世保市）",
+      "author": "JKT-c",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Huis_Ten_Bosch_-_01.jpg"
+    }
+  },
+  {
+    "id": 112,
+    "category": "地理",
+    "difficulty": "normal",
+    "question": "由布岳のふもとに広がる温泉地「由布院」と、朝霧で知られる金鱗湖がある県はどこ？",
+    "answer": "大分県",
+    "pref": 44,
+    "choices": [
+      "熊本県",
+      "宮崎県",
+      "福岡県"
+    ],
+    "explanation": "由布院温泉は大分県由布市にあります。",
+    "detail": [
+      "由布院は由布岳のふもとの盆地に広がる温泉地で、2005年に湯布院町・挾間町・庄内町が合併して由布市になりました。",
+      "金鱗湖は湖底から温泉と清水が湧いているため、冬の朝には湖面から霧が立ちのぼる光景が見られます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Lake_Kinrin_in_Yufuin%2C_Oita_-_October_2026_%2801%29.jpg/960px-Lake_Kinrin_in_Yufuin%2C_Oita_-_October_2026_%2801%29.jpg",
+      "alt": "金鱗湖（大分県由布市）",
+      "caption": "金鱗湖（大分県由布市）",
+      "author": "Ivan P",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+      "page": "https://commons.wikimedia.org/wiki/File:Lake_Kinrin_in_Yufuin,_Oita_-_October_2026_(01).jpg"
+    }
+  },
+  {
+    "id": 113,
+    "category": "地理",
+    "difficulty": "hard",
+    "question": "波で削られた岩が洗濯板のように並ぶ「鬼の洗濯板」に囲まれた青島がある市はどこ？",
+    "answer": "宮崎市",
+    "pref": 45,
+    "choices": [
+      "日南市",
+      "都城市",
+      "延岡市"
+    ],
+    "explanation": "青島は宮崎県宮崎市にあります。",
+    "detail": [
+      "「鬼の洗濯板」は、砂岩と泥岩が交互に重なった地層が隆起し、波に削られてできた岩の地形で、国の天然記念物に指定されています。",
+      "青島は周囲約1.5kmの小さな島で、島の中央に青島神社があり、亜熱帯性の植物が茂っています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Ogre%27s_Washboards_and_Torii%2C_Aoshima%2C_Miyazaki_-_Nov_5%2C_2017.jpg/960px-Ogre%27s_Washboards_and_Torii%2C_Aoshima%2C_Miyazaki_-_Nov_5%2C_2017.jpg",
+      "alt": "鬼の洗濯板と青島（宮崎県宮崎市）",
+      "caption": "鬼の洗濯板と青島（宮崎県宮崎市）",
+      "author": "Cher V",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ogre's_Washboards_and_Torii,_Aoshima,_Miyazaki_-_Nov_5,_2017.jpg"
+    }
+  },
+  {
+    "id": 114,
+    "category": "地理",
+    "difficulty": "normal",
+    "question": "温泉の熱で温まった砂に体を埋める「砂むし温泉」で知られる鹿児島県の市はどこ？",
+    "answer": "指宿市",
+    "pref": 46,
+    "choices": [
+      "霧島市",
+      "鹿屋市",
+      "枕崎市"
+    ],
+    "explanation": "砂むし温泉は鹿児島県指宿市の名物です。",
+    "detail": [
+      "指宿の海岸では地下から温泉が湧き出ていて、温められた砂に浴衣を着たまま体を埋める「砂むし」が古くから行われてきました。",
+      "指宿市は薩摩半島の南端にあり、近くには「薩摩富士」と呼ばれる開聞岳や、九州最大の湖・池田湖があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Ibusuki-sand-bath_Saraku.jpg/960px-Ibusuki-sand-bath_Saraku.jpg",
+      "alt": "砂むし会館「砂楽」（鹿児島県指宿市）",
+      "caption": "砂むし会館「砂楽」（鹿児島県指宿市）",
+      "author": "MaedaAkihiko",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ibusuki-sand-bath_Saraku.jpg"
+    }
+  },
+  {
+    "id": 115,
+    "category": "地理",
+    "difficulty": "expert",
+    "question": "国の特別天然記念物イリオモテヤマネコが暮らす西表島が属する町はどこ？",
+    "answer": "竹富町",
+    "pref": 47,
+    "choices": [
+      "石垣市",
+      "与那国町",
+      "宮古島市"
+    ],
+    "explanation": "西表島は沖縄県八重山郡竹富町に属しています。",
+    "detail": [
+      "竹富町は西表島・竹富島・小浜島・波照間島など、八重山諸島の多くの島からなる町です。",
+      "西表島は島の大部分がマングローブや亜熱帯の森に覆われ、2021年に「奄美大島、徳之島、沖縄島北部及び西表島」として世界自然遺産に登録されました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Hoshizuna-no-hama_Iriomote_Island02bs3s4500.jpg/960px-Hoshizuna-no-hama_Iriomote_Island02bs3s4500.jpg",
+      "alt": "西表島の星砂の浜（沖縄県竹富町）",
+      "caption": "西表島の星砂の浜（沖縄県竹富町）",
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Hoshizuna-no-hama_Iriomote_Island02bs3s4500.jpg"
+    }
+  },
+  {
+    "id": 116,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "動物本来の動きを見せる「行動展示」で人気となった旭山動物園がある北海道の市はどこ？",
+    "answer": "旭川市",
+    "pref": 1,
+    "choices": [
+      "札幌市",
+      "帯広市",
+      "釧路市"
+    ],
+    "explanation": "旭山動物園は北海道旭川市にあります。",
+    "detail": [
+      "旭山動物園は1967年に開園した市営の動物園です。",
+      "泳ぐペンギンやホッキョクグマを水中トンネルなどから見られる「行動展示」を取り入れ、2000年代に入園者数が大きく伸びて全国的に知られるようになりました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Asahiyama_zoo_entrance.jpg/960px-Asahiyama_zoo_entrance.jpg",
+      "alt": "旭山動物園の正門（北海道旭川市）",
+      "caption": "旭山動物園の正門（北海道旭川市）",
+      "author": "欅 (Keyaki)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Asahiyama_zoo_entrance.jpg"
+    }
+  },
+  {
+    "id": 117,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "1923年に完成し、石造りの倉庫群が並ぶ運河が観光名所になっている北海道の市はどこ？",
+    "answer": "小樽市",
+    "pref": 1,
+    "choices": [
+      "函館市",
+      "室蘭市",
+      "釧路市"
+    ],
+    "explanation": "小樽運河は北海道小樽市にあります。",
+    "detail": [
+      "小樽運河は、沖に停泊した船から荷物をはしけで運ぶために造られ、1923年に完成しました。",
+      "港の整備が進んで運河は使われなくなりましたが、保存運動を経て一部が残され、運河沿いの倉庫群とともに小樽を代表する景観になっています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Otaru_Canal_20140817.jpg/960px-Otaru_Canal_20140817.jpg",
+      "alt": "小樽運河（北海道小樽市）",
+      "caption": "小樽運河（北海道小樽市）",
+      "author": "Suicasmo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Otaru_Canal_20140817.jpg"
+    }
+  },
+  {
+    "id": 118,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "東北地方で唯一、江戸時代以前に建てられた天守が残り、桜の名所としても知られる城がある市はどこ？",
+    "answer": "弘前市",
+    "pref": 2,
+    "choices": [
+      "青森市",
+      "八戸市",
+      "盛岡市"
+    ],
+    "explanation": "弘前城は青森県弘前市にあります。",
+    "detail": [
+      "弘前城は弘前藩主・津軽家の居城で、現在の天守は1810年に建てられました。全国に12ある現存天守のうち、東北地方にあるのは弘前城だけです。",
+      "城跡の弘前公園には約2,600本の桜があり、春の「弘前さくらまつり」には多くの人が訪れます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Cherry_blossoms_along_the_moat_of_Hirosaki_Castle_at_night_20260420a.jpg/960px-Cherry_blossoms_along_the_moat_of_Hirosaki_Castle_at_night_20260420a.jpg",
+      "alt": "弘前城の堀と夜桜（青森県弘前市）",
+      "caption": "弘前城の堀と夜桜（青森県弘前市）",
+      "author": "掬茶",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Cherry_blossoms_along_the_moat_of_Hirosaki_Castle_at_night_20260420a.jpg"
+    }
+  },
+  {
+    "id": 119,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "伊達政宗が再建した瑞巌寺があり、日本三景の一つ「松島」がある県はどこ？",
+    "answer": "宮城県",
+    "pref": 4,
+    "choices": [
+      "岩手県",
+      "福島県",
+      "山形県"
+    ],
+    "explanation": "瑞巌寺は宮城県宮城郡松島町にあります。",
+    "detail": [
+      "瑞巌寺は平安時代に開かれたと伝わる寺で、1609年に伊達政宗によって再建されました。本堂と庫裡・廊下は国宝に指定されています。",
+      "松島湾には260余りの島々が浮かび、天橋立・宮島とともに日本三景の一つに数えられています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Matsushima%2C_Zuiganji_%282005%29_09.jpg/960px-Matsushima%2C_Zuiganji_%282005%29_09.jpg",
+      "alt": "瑞巌寺の庫裡と廊下（宮城県松島町）",
+      "caption": "瑞巌寺の庫裡と廊下（宮城県松島町）",
+      "author": "LBM1948",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Matsushima,_Zuiganji_(2005)_09.jpg"
+    }
+  },
+  {
+    "id": 120,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "「踊る阿呆に見る阿呆」のかけ声で知られる、毎年8月の「阿波おどり」の本場とされる市はどこ？",
+    "answer": "徳島市",
+    "pref": 36,
+    "choices": [
+      "鳴門市",
+      "阿南市",
+      "高松市"
+    ],
+    "explanation": "阿波おどりは徳島県徳島市で毎年8月のお盆に行われます。",
+    "detail": [
+      "阿波おどりは400年以上の歴史があるといわれる盆踊りで、「連」と呼ばれるグループが三味線や太鼓、笛などの「よしこの」の調べに合わせて踊ります。",
+      "徳島市の阿波おどりは毎年8月12日から15日まで行われ、全国から多くの観客が訪れます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Awa_Odori_Tokushima_City_so-odori.jpg/960px-Awa_Odori_Tokushima_City_so-odori.jpg",
+      "alt": "阿波おどりの総踊り（徳島県徳島市）",
+      "caption": "阿波おどりの総踊り（徳島県徳島市）",
+      "author": "KQuhen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Awa_Odori_Tokushima_City_so-odori.jpg"
+    }
+  },
+  {
+    "id": 121,
+    "category": "自然",
+    "difficulty": "easy",
+    "question": "標高3776mの日本最高峰で、2013年に「信仰の対象と芸術の源泉」として世界文化遺産に登録された山はどれ？",
+    "answer": "富士山",
+    "pref": [
+      19,
+      22
+    ],
+    "choices": [
+      "北岳",
+      "奥穂高岳",
+      "槍ヶ岳"
+    ],
+    "explanation": "富士山は山梨県と静岡県にまたがる、標高3776mの日本最高峰です。",
+    "detail": [
+      "富士山は玄武岩質の成層火山で、現在も活火山とされています。山体は山梨県（富士吉田市・鳴沢村）と静岡県（富士宮市・富士市・裾野市・御殿場市・小山町）にまたがります。",
+      "古くから霊峰として信仰を集め、葛飾北斎の「富嶽三十六景」など多くの芸術作品の題材になりました。2013年に世界文化遺産に登録されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Mt.Fuji_from_Mierula.jpg/960px-Mt.Fuji_from_Mierula.jpg",
+      "alt": "静岡県富士市から見た富士山",
+      "caption": "静岡県富士市から見た富士山",
+      "author": "Gifu-sizu",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Mt.Fuji_from_Mierula.jpg"
+    }
+  },
+  {
+    "id": 122,
+    "category": "自然",
+    "difficulty": "hard",
+    "question": "富士山に次ぐ日本第2位の高峰（標高3193m）で、「南アルプスの盟主」とも呼ばれる山はどれ？",
+    "answer": "北岳",
+    "pref": 19,
+    "choices": [
+      "間ノ岳",
+      "奥穂高岳",
+      "赤石岳"
+    ],
+    "explanation": "北岳は山梨県南アルプス市にある標高3193mの山です。",
+    "detail": [
+      "北岳は赤石山脈（南アルプス）の北部にあり、山体はすべて山梨県内に含まれます。火山ではない山としては日本でいちばん高い山です。",
+      "近くの間ノ岳・農鳥岳とともに「白峰三山」と呼ばれます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Mount_Kita_from_Mount_Nakashirane_2001-10-03.JPG/960px-Mount_Kita_from_Mount_Nakashirane_2001-10-03.JPG",
+      "alt": "中白根山から見た北岳",
+      "caption": "中白根山から見た北岳",
+      "author": "alpsdake",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Mount_Kita_from_Mount_Nakashirane_2001-10-03.JPG"
+    }
+  },
+  {
+    "id": 123,
+    "category": "自然",
+    "difficulty": "easy",
+    "question": "熊本県にあり、南北約25km・東西約18kmの巨大なカルデラと、高岳・中岳など「五岳」で知られる火山はどれ？",
+    "answer": "阿蘇山",
+    "pref": 43,
+    "choices": [
+      "雲仙岳",
+      "霧島山",
+      "桜島"
+    ],
+    "explanation": "阿蘇山は熊本県阿蘇地方にある、巨大なカルデラをもつ活火山です。",
+    "detail": [
+      "阿蘇山のカルデラは南北約25km、東西約18kmに及び、日本では北海道の屈斜路湖のカルデラに次ぐ大きさです。カルデラの中には町や村があり、多くの人が暮らしています。",
+      "高岳・中岳・根子岳・烏帽子岳・杵島岳は「阿蘇五岳」と呼ばれ、最高点は高岳の1592mです。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg/960px-20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg",
+      "alt": "阿蘇山の空撮",
+      "caption": "阿蘇山の空撮",
+      "author": "Sonata",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:20140516%E9%98%BF%E8%98%87%E5%B1%B1%E5%BA%83%E5%9F%9F.jpg"
+    }
+  },
+  {
+    "id": 124,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "1990年から噴火活動を始め、1991年6月の大規模な火砕流で大きな被害が出た、長崎県・島原半島の火山はどれ？",
+    "answer": "雲仙岳",
+    "pref": 42,
+    "choices": [
+      "阿蘇山",
+      "霧島山",
+      "桜島"
+    ],
+    "explanation": "雲仙岳は長崎県の島原半島中央部にある火山群の総称です。",
+    "detail": [
+      "1990年11月に198年ぶりに噴火を始め、1991年6月の大規模な火砕流では43人が亡くなりました。",
+      "噴火で普賢岳の山頂にできた溶岩ドームは1996年に「平成新山」と名付けられ、長崎県の最高峰になっています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/140322_Mt_Heisei-shinzan_Nagasaki_pref_Japan01s.jpg/960px-140322_Mt_Heisei-shinzan_Nagasaki_pref_Japan01s.jpg",
+      "alt": "平成新山（長崎県）",
+      "caption": "平成新山（長崎県）",
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:140322_Mt_Heisei-shinzan_Nagasaki_pref_Japan01s.jpg"
+    }
+  },
+  {
+    "id": 125,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "宮崎県と鹿児島県の県境付近に広がる火山群で、最高峰の韓国岳や、天孫降臨の伝説が残る高千穂峰を含む山はどれ？",
+    "answer": "霧島山",
+    "pref": [
+      45,
+      46
+    ],
+    "choices": [
+      "阿蘇山",
+      "桜島",
+      "開聞岳"
+    ],
+    "explanation": "霧島山は宮崎県と鹿児島県の県境付近に広がる火山群です。",
+    "detail": [
+      "最高峰の韓国岳（1700m）と高千穂峰（1574m）を中心に山々が連なり、新燃岳などでは今も活発な火山活動が続いています。",
+      "高千穂峰の山頂には、天孫降臨の際に突き立てたという伝説の「天の逆鉾」があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Kirishima_volcano_20111125.jpg/960px-Kirishima_volcano_20111125.jpg",
+      "alt": "南南東から見た霧島山",
+      "caption": "南南東から見た霧島山",
+      "author": "Jun Seita",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kirishima_volcano_20111125.jpg"
+    }
+  },
+  {
+    "id": 126,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "「蝦夷富士」とも呼ばれる、北海道後志地方にある標高1898mの成層火山はどれ？",
+    "answer": "羊蹄山",
+    "pref": 1,
+    "choices": [
+      "大雪山",
+      "十勝岳",
+      "有珠山"
+    ],
+    "explanation": "羊蹄山は北海道後志地方南部にある成層火山で、「蝦夷富士」と呼ばれます。",
+    "detail": [
+      "富士山に似た円すい形の山容から「蝦夷富士」の名で親しまれています。",
+      "深田久弥の『日本百名山』には「後方羊蹄山（しりべしやま）」の名で載っています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Yotei-zan-from-hirafu.jpg/960px-Yotei-zan-from-hirafu.jpg",
+      "alt": "ひらふから見た羊蹄山",
+      "caption": "ひらふから見た羊蹄山",
+      "author": "Oga",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Yotei-zan-from-hirafu.jpg"
+    }
+  },
+  {
+    "id": 127,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "「伯耆富士」とも呼ばれる、標高1729mの中国地方の最高峰はどれ？",
+    "answer": "大山",
+    "pref": 31,
+    "choices": [
+      "蒜山",
+      "氷ノ山",
+      "三瓶山"
+    ],
+    "explanation": "大山（だいせん）は鳥取県にある標高1729mの山で、中国地方の最高峰です。",
+    "detail": [
+      "見る方向によって富士山のような形に見えることから、旧国名の伯耆国にちなんで「伯耆富士」と呼ばれます。",
+      "鳥取県のシンボルの一つとされ、日本百名山にも選ばれています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Daisen_%28mountain%29_in_2012.JPG/960px-Daisen_%28mountain%29_in_2012.JPG",
+      "alt": "西北西から見た大山",
+      "caption": "西北西から見た大山",
+      "author": "Mti",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Daisen_(mountain)_in_2012.JPG"
+    }
+  },
+  {
+    "id": 128,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "標高1982mで西日本の最高峰とされ、古くから霊山として信仰されてきた四国の山はどれ？",
+    "answer": "石鎚山",
+    "pref": 38,
+    "choices": [
+      "剣山",
+      "大山",
+      "瓶ヶ森"
+    ],
+    "explanation": "石鎚山は愛媛県西条市と久万高原町の境にある、西日本最高峰の山です。",
+    "detail": [
+      "四国山地の西部にある石鎚山脈の主峰で、標高は1982mです。",
+      "古くから山岳信仰の霊山として崇められ、「伊予の高嶺」とも呼ばれてきました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Isidutisan20220226_1.jpg/960px-Isidutisan20220226_1.jpg",
+      "alt": "石鎚山",
+      "caption": "石鎚山",
+      "author": "Dokudami",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Isidutisan20220226_1.jpg"
+    }
+  },
+  {
+    "id": 129,
+    "category": "自然",
+    "difficulty": "hard",
+    "question": "屋久島の中央部にあり、標高1936mで九州地方の最高峰でもある山はどれ？",
+    "answer": "宮之浦岳",
+    "pref": 46,
+    "choices": [
+      "韓国岳",
+      "開聞岳",
+      "中岳"
+    ],
+    "explanation": "宮之浦岳は鹿児島県の屋久島にある標高1936mの山で、九州地方の最高峰です。",
+    "detail": [
+      "屋久島の最高峰であると同時に、九州地方と南西諸島の最高峰でもあります（九州本土の最高峰は大分県の九重連山・中岳の1791m）。",
+      "山域はユネスコの世界自然遺産「屋久島」に含まれています。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/80/Mount_Miyanoura_20071113_%28B%29_-_Flickr.jpg",
+      "alt": "永田岳から見た宮之浦岳",
+      "caption": "永田岳から見た宮之浦岳",
+      "author": "mako10",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mount_Miyanoura_20071113_(B)_-_Flickr.jpg"
+    }
+  },
+  {
+    "id": 130,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "富士山・立山とともに「日本三霊山」に数えられる、標高2702mの活火山はどれ？",
+    "answer": "白山",
+    "pref": [
+      17,
+      21
+    ],
+    "choices": [
+      "御嶽山",
+      "乗鞍岳",
+      "伊吹山"
+    ],
+    "explanation": "白山は石川県と岐阜県にまたがる標高2702mの活火山です。",
+    "detail": [
+      "山頂部は石川県白山市と岐阜県白川村にまたがり、白山国立公園の中心になっています。",
+      "富士山・立山とともに日本三霊山（日本三名山）の一つとされ、古くから白山信仰の山として知られています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Mount_Haku_from_Onanjimine_2011-07-17.jpg/960px-Mount_Haku_from_Onanjimine_2011-07-17.jpg",
+      "alt": "大汝峰から見た白山",
+      "caption": "大汝峰から見た白山",
+      "author": "Alpsdake",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mount_Haku_from_Onanjimine_2011-07-17.jpg"
+    }
+  },
+  {
+    "id": 131,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "1783年の「天明の大噴火」で知られ、長野県軽井沢町と群馬県嬬恋村の境にある活火山はどれ？",
+    "answer": "浅間山",
+    "pref": [
+      20,
+      10
+    ],
+    "choices": [
+      "草津白根山",
+      "妙高山",
+      "八ヶ岳"
+    ],
+    "explanation": "浅間山は長野県と群馬県の境にある、標高2568mの活火山です。",
+    "detail": [
+      "長野県軽井沢町・御代田町と群馬県嬬恋村の境にある成層火山で、現在も活発な活火山として知られています。",
+      "1783年（天明3年）の大噴火で流れ出た溶岩は「鬼押出し」と呼ばれる景観をつくっています。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/3d/AsamaYamaS.jpg",
+      "alt": "浅間山",
+      "caption": "浅間山",
+      "author": "BehBeh",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:AsamaYamaS.jpg"
+    }
+  },
+  {
+    "id": 132,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "青森県の夏泊半島から福島県・栃木県の県境付近まで、東北地方の中央を南北に約500km連なる山脈はどれ？",
+    "answer": "奥羽山脈",
+    "pref": [
+      2,
+      3,
+      5,
+      4,
+      6,
+      7
+    ],
+    "choices": [
+      "出羽山地",
+      "北上高地",
+      "越後山脈"
+    ],
+    "explanation": "奥羽山脈は東北地方の中央部を南北に貫く、全長約500kmの山脈です。",
+    "detail": [
+      "東北地方の「背骨」にあたる脊梁山脈で、太平洋側と日本海側の気候を分ける境にもなっています。",
+      "八甲田山・岩手山・蔵王山・吾妻山などの火山が連なります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/20090321%E5%A5%A5%E7%BE%BD%E5%B1%B1%E8%84%88Tagged.jpg/960px-20090321%E5%A5%A5%E7%BE%BD%E5%B1%B1%E8%84%88Tagged.jpg",
+      "alt": "奥羽山脈と猪苗代湖（福島県）の空撮",
+      "caption": "奥羽山脈と猪苗代湖（福島県）の空撮",
+      "author": "BehBeh",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:20090321%E5%A5%A5%E7%BE%BD%E5%B1%B1%E8%84%88Tagged.jpg"
+    }
+  },
+  {
+    "id": 133,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "通称「北アルプス」と呼ばれ、富山県・新潟県・岐阜県・長野県にまたがる山脈はどれ？",
+    "answer": "飛騨山脈",
+    "pref": [
+      16,
+      15,
+      21,
+      20
+    ],
+    "choices": [
+      "木曽山脈",
+      "赤石山脈",
+      "越後山脈"
+    ],
+    "explanation": "飛騨山脈は通称「北アルプス」と呼ばれる山脈です。",
+    "detail": [
+      "木曽山脈（中央アルプス）、赤石山脈（南アルプス）とともに「日本アルプス」を構成します。",
+      "最高峰は標高3190mの奥穂高岳で、富士山・北岳に次いで日本で3番目に高い山です。主要部分は中部山岳国立公園に指定されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Eboshidake_from_Niseeboshidake1997-8-14.jpg/960px-Eboshidake_from_Niseeboshidake1997-8-14.jpg",
+      "alt": "二ノ烏帽子岳から見た烏帽子岳（北アルプス）",
+      "caption": "二ノ烏帽子岳から見た烏帽子岳（北アルプス）",
+      "author": "Alpsdake",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Eboshidake_from_Niseeboshidake1997-8-14.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Eboshidake_from_Niseeboshidake1997-8-14.jpg"
+    }
+  },
+  {
+    "id": 134,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "通称「南アルプス」と呼ばれ、長野県・山梨県・静岡県にまたがる山脈はどれ？",
+    "answer": "赤石山脈",
+    "pref": [
+      20,
+      19,
+      22
+    ],
+    "choices": [
+      "飛騨山脈",
+      "木曽山脈",
+      "関東山地"
+    ],
+    "explanation": "赤石山脈は通称「南アルプス」と呼ばれる山脈です。",
+    "detail": [
+      "日本第2位の高峰・北岳や、山脈名の由来となった赤石岳など、標高3000mを超える山が9つあります。",
+      "2014年には「南アルプスユネスコエコパーク」に認定されました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/20091228%E5%8D%97%E3%82%A2%E3%83%AB%E3%83%97%E3%82%B9A100Tagged.jpg/960px-20091228%E5%8D%97%E3%82%A2%E3%83%AB%E3%83%97%E3%82%B9A100Tagged.jpg",
+      "alt": "南アルプスの空撮",
+      "caption": "南アルプスの空撮",
+      "author": "BehBeh",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:20091228%E5%8D%97%E3%82%A2%E3%83%AB%E3%83%97%E3%82%B9A100Tagged.jpg"
+    }
+  },
+  {
+    "id": 135,
+    "category": "自然",
+    "difficulty": "hard",
+    "question": "通称「中央アルプス」と呼ばれ、長野県の木曽谷と伊那谷の間を南北に連なる山脈はどれ？",
+    "answer": "木曽山脈",
+    "pref": 20,
+    "choices": [
+      "飛騨山脈",
+      "赤石山脈",
+      "筑摩山地"
+    ],
+    "explanation": "木曽山脈は通称「中央アルプス」と呼ばれる、長野県内の山脈です。",
+    "detail": [
+      "西を木曽川、東を天竜川にはさまれて南北に連なります。",
+      "飛騨山脈（北アルプス）・赤石山脈（南アルプス）とともに日本アルプスを構成しています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/20101130%E6%9C%A8%E6%9B%BD%E5%B1%B1%E8%84%88.jpg/960px-20101130%E6%9C%A8%E6%9B%BD%E5%B1%B1%E8%84%88.jpg",
+      "alt": "木曽山脈と伊那谷の空撮",
+      "caption": "木曽山脈と伊那谷の空撮",
+      "author": "写真小僧",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:20101130%E6%9C%A8%E6%9B%BD%E5%B1%B1%E8%84%88.jpg"
+    }
+  },
+  {
+    "id": 136,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "北海道の中央南部を、狩勝峠付近から襟裳岬まで南北約150kmにわたって貫く山脈はどれ？",
+    "answer": "日高山脈",
+    "pref": 1,
+    "choices": [
+      "石狩山地",
+      "夕張山地",
+      "増毛山地"
+    ],
+    "explanation": "日高山脈は北海道の中央南部を南北に貫く山脈です。",
+    "detail": [
+      "最高峰は標高2053mの幌尻岳で、地形が急峻な北海道随一の険しい山脈とされています。",
+      "山域は日高山脈襟裳十勝国立公園に指定されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Hidaka_Mountains_ISS006-E-29797.jpg/960px-Hidaka_Mountains_ISS006-E-29797.jpg",
+      "alt": "国際宇宙ステーションから見た日高山脈",
+      "caption": "国際宇宙ステーションから見た日高山脈",
+      "author": "NASA（国際宇宙ステーションから撮影）",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Hidaka_Mountains_ISS006-E-29797.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Hidaka_Mountains_ISS006-E-29797.jpg"
+    }
+  },
+  {
+    "id": 137,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "高野山・吉野・熊野三山などの霊場と参詣道が世界遺産に登録されている、三重県・奈良県・和歌山県にまたがる山地はどれ？",
+    "answer": "紀伊山地",
+    "pref": [
+      24,
+      29,
+      30
+    ],
+    "choices": [
+      "鈴鹿山脈",
+      "生駒山地",
+      "四国山地"
+    ],
+    "explanation": "紀伊山地は紀伊半島の大半を占める、三重県・奈良県・和歌山県にまたがる山地です。",
+    "detail": [
+      "1500m前後の尾根が連なる険しい山地で、最高峰は奈良県の八経ヶ岳（1915m）です。",
+      "古くから修験道や熊野信仰の聖地とされ、2004年に「紀伊山地の霊場と参詣道」として世界文化遺産に登録されました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Hakkyo01.JPG/960px-Hakkyo01.JPG",
+      "alt": "八経ヶ岳（奈良県）",
+      "caption": "八経ヶ岳（奈良県）",
+      "author": "Mass Ave 975",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hakkyo01.JPG"
+    }
+  },
+  {
+    "id": 138,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "1993年に屋久島とともに日本で初めて世界自然遺産に登録された、ブナの原生林で知られる青森県・秋田県にまたがる山地はどれ？",
+    "answer": "白神山地",
+    "pref": [
+      2,
+      5
+    ],
+    "choices": [
+      "八甲田山",
+      "八幡平",
+      "北上高地"
+    ],
+    "explanation": "白神山地は青森県から秋田県にまたがる山地です。",
+    "detail": [
+      "人の影響をほとんど受けていない原生的なブナの天然林が、世界最大級の規模で分布していることが評価されました。",
+      "1993年12月、屋久島とともに日本初の世界自然遺産に登録されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Sirakami_santi.JPG/960px-Sirakami_santi.JPG",
+      "alt": "二ツ森から見た白神山地",
+      "caption": "二ツ森から見た白神山地",
+      "author": "らんで",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sirakami_santi.JPG"
+    }
+  },
+  {
+    "id": 139,
+    "category": "自然",
+    "difficulty": "easy",
+    "question": "全長367kmの日本で最も長い川で、長野県内では「千曲川」と呼ばれる川はどれ？",
+    "answer": "信濃川",
+    "pref": [
+      15,
+      20
+    ],
+    "choices": [
+      "利根川",
+      "石狩川",
+      "天竜川"
+    ],
+    "explanation": "信濃川は長野県と新潟県を流れ、新潟市で日本海に注ぐ日本最長の川です。",
+    "detail": [
+      "長野県内では「千曲川」、新潟県内では「信濃川」と呼ばれます。千曲川と呼ばれる部分（214km）の方が長いのですが、河川法では全体を信濃川としています。",
+      "流域面積は日本で第3位です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Find47_Niigata-River_%28Shinano_River%2C_Ojiya_City%29-m.jpg/960px-Find47_Niigata-River_%28Shinano_River%2C_Ojiya_City%29-m.jpg",
+      "alt": "信濃川の流れ（新潟県小千谷市）",
+      "caption": "信濃川の流れ（新潟県小千谷市）",
+      "author": "Koichi_Hayakawa",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Find47_Niigata-River_(Shinano_River,_Ojiya_City)-m.jpg"
+    }
+  },
+  {
+    "id": 140,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "「坂東太郎」の異名をもち、流域面積が日本最大の川はどれ？",
+    "answer": "利根川",
+    "pref": [
+      10,
+      11,
+      8,
+      12
+    ],
+    "choices": [
+      "荒川",
+      "信濃川",
+      "鬼怒川"
+    ],
+    "explanation": "利根川は群馬県の大水上山を水源とし、千葉県銚子市と茨城県神栖市の境で太平洋に注ぐ川です。",
+    "detail": [
+      "群馬県みなかみ町を源流とし、群馬県・埼玉県の県境、さらに茨城県・千葉県の県境を流れます。長さは約322kmで信濃川に次ぐ日本第2位、流域面積は約1万6840km²で日本第1位です。",
+      "江戸時代初期の「利根川東遷事業」で流路が変えられ、それまでの東京湾ではなく太平洋に注ぐようになりました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Estuary_of_Tone_river_20081229.jpg/960px-Estuary_of_Tone_river_20081229.jpg",
+      "alt": "利根川の河口と銚子市の空撮",
+      "caption": "利根川の河口と銚子市の空撮",
+      "author": "BehBeh",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Estuary_of_Tone_river_20081229.jpg"
+    }
+  },
+  {
+    "id": 141,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "松尾芭蕉が「五月雨をあつめて早し」と詠んだ、日本三大急流の一つに数えられる山形県の川はどれ？",
+    "answer": "最上川",
+    "pref": 6,
+    "choices": [
+      "富士川",
+      "球磨川",
+      "北上川"
+    ],
+    "explanation": "最上川は山形県を流れ、日本海に注ぐ川です。",
+    "detail": [
+      "長さ229kmで、ほぼ一つの都府県だけを流れる川としては日本一の長さです。",
+      "富士川・球磨川とともに日本三大急流の一つに数えられます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Tozawa_Mogami_Gorge_Of_Mogami_River_1.JPG/960px-Tozawa_Mogami_Gorge_Of_Mogami_River_1.JPG",
+      "alt": "最上峡（山形県戸沢村）",
+      "caption": "最上峡（山形県戸沢村）",
+      "author": "京浜にけ (Keihin Nike)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Tozawa_Mogami_Gorge_Of_Mogami_River_1.JPG"
+    }
+  },
+  {
+    "id": 142,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "人吉盆地を流れて八代海に注ぐ、最上川・富士川と並ぶ日本三大急流の一つに数えられる熊本県の川はどれ？",
+    "answer": "球磨川",
+    "pref": 43,
+    "choices": [
+      "筑後川",
+      "白川",
+      "緑川"
+    ],
+    "explanation": "球磨川は熊本県南部を流れる、熊本県内最大の川です。",
+    "detail": [
+      "人吉盆地を流れ、川辺川などの支流を合わせて八代平野から八代海（不知火海）に注ぎます。",
+      "最上川・富士川とともに日本三大急流の一つとされています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Kumagawa_Shiroishi.jpg/960px-Kumagawa_Shiroishi.jpg",
+      "alt": "球磨川",
+      "caption": "球磨川",
+      "author": "Bakkai",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Kumagawa_Shiroishi.jpg"
+    }
+  },
+  {
+    "id": 143,
+    "category": "自然",
+    "difficulty": "easy",
+    "question": "本流に大規模なダムがないことから「日本最後の清流」と呼ばれ、沈下橋で知られる高知県の川はどれ？",
+    "answer": "四万十川",
+    "pref": 39,
+    "choices": [
+      "仁淀川",
+      "吉野川",
+      "物部川"
+    ],
+    "explanation": "四万十川は高知県西部を流れる、四国でいちばん長い川です。",
+    "detail": [
+      "全長196kmで、柿田川・長良川とともに「日本三大清流」の一つに数えられます。",
+      "大雨のときに水面下に沈むよう欄干をつけない「沈下橋」が、支流を含めて47あります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Shimanto_River_And_Iwama_Bridge_1.jpg/960px-Shimanto_River_And_Iwama_Bridge_1.jpg",
+      "alt": "四万十川と岩間沈下橋（高知県四万十市）",
+      "caption": "四万十川と岩間沈下橋（高知県四万十市）",
+      "author": "京浜にけ",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Shimanto_River_And_Iwama_Bridge_1.jpg"
+    }
+  },
+  {
+    "id": 144,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "「四国三郎」の異名をもち、高知県から徳島県へ流れて徳島市で紀伊水道に注ぐ川はどれ？",
+    "answer": "吉野川",
+    "pref": [
+      39,
+      36
+    ],
+    "choices": [
+      "四万十川",
+      "仁淀川",
+      "那賀川"
+    ],
+    "explanation": "吉野川は高知県と徳島県を流れる川です。",
+    "detail": [
+      "利根川（坂東太郎）・筑後川（筑紫次郎）と並ぶ日本三大暴れ川の一つで、「四国三郎」と呼ばれます。",
+      "川幅の最も広いところは2380mあり、荒川に次いで全国で2番目の広さです。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Yoshinogawa%28Tokushima%29.jpg/960px-Yoshinogawa%28Tokushima%29.jpg",
+      "alt": "吉野川の中流域（徳島県）",
+      "caption": "吉野川の中流域（徳島県）",
+      "author": "Bakkai",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Yoshinogawa(Tokushima).jpg"
+    }
+  },
+  {
+    "id": 145,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "「筑紫次郎」の異名をもち、阿蘇山を水源として熊本・大分・福岡・佐賀の4県を流れ、有明海に注ぐ川はどれ？",
+    "answer": "筑後川",
+    "pref": [
+      43,
+      44,
+      40,
+      41
+    ],
+    "choices": [
+      "球磨川",
+      "大淀川",
+      "遠賀川"
+    ],
+    "explanation": "筑後川は九州地方最大の川です。",
+    "detail": [
+      "阿蘇山を水源とし、九州北部を東から西へ熊本・大分・福岡・佐賀の4県を流れて有明海に注ぎます。",
+      "利根川（坂東太郎）・吉野川（四国三郎）とともに日本三大暴れ川の一つとされます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Chikugo_river_up20060426.jpg/960px-Chikugo_river_up20060426.jpg",
+      "alt": "筑後川",
+      "caption": "筑後川",
+      "author": "Histwr",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Chikugo_river_up20060426.jpg"
+    }
+  },
+  {
+    "id": 146,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "岐阜市の鵜飼で知られ、四万十川・柿田川とともに「日本三大清流」に数えられる川はどれ？",
+    "answer": "長良川",
+    "pref": [
+      21,
+      24
+    ],
+    "choices": [
+      "揖斐川",
+      "木曽川",
+      "宮川"
+    ],
+    "explanation": "長良川は岐阜県郡上市の大日ヶ岳を源とし、三重県を経て伊勢湾に注ぐ川です。",
+    "detail": [
+      "木曽川・揖斐川とともに濃尾平野を流れる「木曽三川」の一つです。",
+      "岐阜市の長良川では、鵜を使って鮎をとる伝統漁法「鵜飼」が行われています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Nagara_River_and_Mount_Kinka.jpg/960px-Nagara_River_and_Mount_Kinka.jpg",
+      "alt": "長良川と金華山（岐阜県岐阜市）",
+      "caption": "長良川と金華山（岐阜県岐阜市）",
+      "author": "Alpsdake",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Nagara_River_and_Mount_Kinka.jpg"
+    }
+  },
+  {
+    "id": 147,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "北海道の中西部を流れて日本海に注ぐ、長さ268kmで日本第3位の川はどれ？",
+    "answer": "石狩川",
+    "pref": 1,
+    "choices": [
+      "天塩川",
+      "十勝川",
+      "釧路川"
+    ],
+    "explanation": "石狩川は北海道中西部を流れ、日本海に注ぐ川です。",
+    "detail": [
+      "長さは信濃川・利根川に次ぐ日本第3位、流域面積は利根川に次ぐ全国第2位です。",
+      "上流には柱状節理の断崖が続く層雲峡があり、北海道遺産にも選ばれています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Ishikari-River.Kamikawa-Sounkyo2022.JPG/960px-Ishikari-River.Kamikawa-Sounkyo2022.JPG",
+      "alt": "層雲峡付近の石狩川（北海道上川町）",
+      "caption": "層雲峡付近の石狩川（北海道上川町）",
+      "author": "RJD",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ishikari-River.Kamikawa-Sounkyo2022.JPG"
+    }
+  },
+  {
+    "id": 148,
+    "category": "自然",
+    "difficulty": "easy",
+    "question": "面積も貯水量も日本最大で、「近畿の水瓶」とも呼ばれる湖はどれ？",
+    "answer": "琵琶湖",
+    "pref": 25,
+    "choices": [
+      "霞ヶ浦",
+      "猪苗代湖",
+      "浜名湖"
+    ],
+    "explanation": "琵琶湖は滋賀県にある日本最大の湖です。",
+    "detail": [
+      "約440万年前に形成されたと考えられている古代湖で、多くの固有種が暮らしています。",
+      "淀川水系に属し、京阪神の水源として重要な役割を担っています。ラムサール条約の登録湿地でもあります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Lake_biwa.jpg/960px-Lake_biwa.jpg",
+      "alt": "琵琶湖の衛星画像",
+      "caption": "琵琶湖の衛星画像",
+      "author": "Global Land Cover Facility (GLCF)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Lake_biwa.jpg"
+    }
+  },
+  {
+    "id": 149,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "琵琶湖に次いで日本で2番目に大きい、茨城県南東部に広がる湖はどれ？",
+    "answer": "霞ヶ浦",
+    "pref": 8,
+    "choices": [
+      "猪苗代湖",
+      "サロマ湖",
+      "印旛沼"
+    ],
+    "explanation": "霞ヶ浦は茨城県南東部に広がる湖です。",
+    "detail": [
+      "狭い意味での霞ヶ浦（西浦）だけでも面積は約172km²あり、琵琶湖に次いで日本で2番目の大きさです。",
+      "広い意味では北浦や常陸利根川なども含めた水域を指します。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Kasumigaura_landsat.jpg/960px-Kasumigaura_landsat.jpg",
+      "alt": "霞ヶ浦の衛星画像",
+      "caption": "霞ヶ浦の衛星画像",
+      "author": "Tdk",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Kasumigaura_landsat.jpg"
+    }
+  },
+  {
+    "id": 150,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "最大水深423.4mで、日本で最も深い湖はどれ？",
+    "answer": "田沢湖",
+    "pref": 5,
+    "choices": [
+      "支笏湖",
+      "十和田湖",
+      "摩周湖"
+    ],
+    "explanation": "田沢湖は秋田県仙北市にある、日本で最も深い湖です。",
+    "detail": [
+      "面積は日本で19番目ですが、深さは日本一です。",
+      "湖畔には辰子姫の伝説にちなむ像が立ち、日本百景にも選ばれています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Lake_Tazawa_and_Kansa-g%C5%AB_20210213.jpg/960px-Lake_Tazawa_and_Kansa-g%C5%AB_20210213.jpg",
+      "alt": "田沢湖と漢槎宮（秋田県仙北市）",
+      "caption": "田沢湖と漢槎宮（秋田県仙北市）",
+      "author": "掬茶",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Lake_Tazawa_and_Kansa-g%C5%AB_20210213.jpg"
+    }
+  },
+  {
+    "id": 151,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "青森県と秋田県にまたがる二重カルデラ湖で、唯一流れ出す川が「奥入瀬渓流」をつくる湖はどれ？",
+    "answer": "十和田湖",
+    "pref": [
+      2,
+      5
+    ],
+    "choices": [
+      "田沢湖",
+      "猪苗代湖",
+      "洞爺湖"
+    ],
+    "explanation": "十和田湖は青森県十和田市と秋田県小坂町にまたがる二重カルデラ湖です。",
+    "detail": [
+      "火山の噴火で陥没したくぼ地に水がたまってできた湖で、最大水深は326.8mと日本で3番目の深さです。",
+      "湖から流れ出す奥入瀬川の上流約14kmが奥入瀬渓流で、十和田八幡平国立公園に含まれます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Lake_Towada_from_Ohanabe_2008.jpg/960px-Lake_Towada_from_Ohanabe_2008.jpg",
+      "alt": "御鼻部山から見た十和田湖",
+      "caption": "御鼻部山から見た十和田湖",
+      "author": "Soica2001",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Lake_Towada_from_Ohanabe_2008.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Lake_Towada_from_Ohanabe_2008.jpg"
+    }
+  },
+  {
+    "id": 152,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "日本で最も透明度が高い湖とされ、晴れた日の湖面の色が独特の青に見えることで知られる北海道弟子屈町の湖はどれ？",
+    "answer": "摩周湖",
+    "pref": 1,
+    "choices": [
+      "屈斜路湖",
+      "阿寒湖",
+      "支笏湖"
+    ],
+    "explanation": "摩周湖は北海道弟子屈町にある、日本で最も透明度が高い湖です。",
+    "detail": [
+      "世界でもバイカル湖に次ぐ透明度の高さとされています。",
+      "湖が急に深くなっていることと透明度の高さから、晴れた日の湖面は「摩周ブルー」と呼ばれる深い青色に見えます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Hokkaido%2C_Japan%2C_Lake_Mash%C5%AB%2C_2008.jpg/960px-Hokkaido%2C_Japan%2C_Lake_Mash%C5%AB%2C_2008.jpg",
+      "alt": "摩周湖（北海道弟子屈町）",
+      "caption": "摩周湖（北海道弟子屈町）",
+      "author": "Miya.m",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hokkaido,_Japan,_Lake_Mash%C5%AB,_2008.jpg"
+    }
+  },
+  {
+    "id": 153,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "特別天然記念物の「マリモ」が生息することで知られる、北海道釧路市の湖はどれ？",
+    "answer": "阿寒湖",
+    "pref": 1,
+    "choices": [
+      "摩周湖",
+      "屈斜路湖",
+      "洞爺湖"
+    ],
+    "explanation": "阿寒湖は北海道釧路市北部にある湖で、マリモの生息地として知られます。",
+    "detail": [
+      "全域が阿寒摩周国立公園に含まれ、道東を代表する観光地です。",
+      "冬は全面結氷し、ワカサギ釣りなどが盛んです。2005年にラムサール条約の登録湿地になりました。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Akanko.JPG",
+      "alt": "雄阿寒岳から見た阿寒湖",
+      "caption": "雄阿寒岳から見た阿寒湖",
+      "author": "Inti-sol",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Akanko.JPG"
+    }
+  },
+  {
+    "id": 154,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "ヤマトシジミの一大産地として知られる、島根県松江市と出雲市にまたがる汽水湖はどれ？",
+    "answer": "宍道湖",
+    "pref": 32,
+    "choices": [
+      "中海",
+      "東郷池",
+      "湖山池"
+    ],
+    "explanation": "宍道湖は島根県松江市と出雲市にまたがる汽水湖です。",
+    "detail": [
+      "大橋川・中海・境水道を通じて日本海とつながっているため、海水が混じる汽水湖になっています（塩分は海水の約10分の1）。",
+      "ヤマトシジミの一大産地で、湖に沈む夕日の景色でも知られます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Lake_shinji_landsat.jpg/960px-Lake_shinji_landsat.jpg",
+      "alt": "宍道湖の衛星画像",
+      "caption": "宍道湖の衛星画像",
+      "author": "Global Land Cover Facility (GLCF)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Lake_shinji_landsat.jpg"
+    }
+  },
+  {
+    "id": 155,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "今切口で遠州灘とつながる汽水湖で、ウナギの養殖が有名な静岡県の湖はどれ？",
+    "answer": "浜名湖",
+    "pref": 22,
+    "choices": [
+      "諏訪湖",
+      "宍道湖",
+      "霞ヶ浦"
+    ],
+    "explanation": "浜名湖は静岡県西部の浜松市と湖西市にまたがる汽水湖です。",
+    "detail": [
+      "今切口で太平洋の海水が流れ込むため、汽水湖になっています。",
+      "ウナギ・ノリ・カキなどの養殖が盛んで、特に養殖ウナギが有名です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Lake_Hamana_Aerial_photograph.2006.jpg/960px-Lake_Hamana_Aerial_photograph.2006.jpg",
+      "alt": "浜名湖の空中写真",
+      "caption": "浜名湖の空中写真",
+      "author": "国土地理院",
+      "license": "出典表示",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Lake_Hamana_Aerial_photograph.2006.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Lake_Hamana_Aerial_photograph.2006.jpg"
+    }
+  },
+  {
+    "id": 156,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "冬に全面結氷した湖面がせり上がる「御神渡り」で知られる、長野県の湖はどれ？",
+    "answer": "諏訪湖",
+    "pref": 20,
+    "choices": [
+      "野尻湖",
+      "木崎湖",
+      "山中湖"
+    ],
+    "explanation": "諏訪湖は長野県岡谷市・下諏訪町・諏訪市にまたがる湖です。",
+    "detail": [
+      "湖面が全面結氷し、氷が膨張して大きな音とともにせり上がる現象を「御神渡り（おみわたり）」と呼びます。",
+      "伝説では、諏訪大社上社の男神が下社の女神のもとへ通った跡とされています。天竜川の水源でもあります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Lake_Suwako_in_Suwa%2C_Nagano_20140311-1.JPG/960px-Lake_Suwako_in_Suwa%2C_Nagano_20140311-1.JPG",
+      "alt": "湖畔公園から見た諏訪湖",
+      "caption": "湖畔公園から見た諏訪湖",
+      "author": "そらみみ",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Lake_Suwako_in_Suwa,_Nagano_20140311-1.JPG"
+    }
+  },
+  {
+    "id": 157,
+    "category": "自然",
+    "difficulty": "hard",
+    "question": "富士五湖のうち、面積が最も大きく、湖面の標高も最も高い湖はどれ？",
+    "answer": "山中湖",
+    "pref": 19,
+    "choices": [
+      "河口湖",
+      "本栖湖",
+      "西湖"
+    ],
+    "explanation": "山中湖は山梨県山中湖村にある、富士五湖で最大の湖です。",
+    "detail": [
+      "面積は6.57km²で富士五湖最大、湖面の標高も富士五湖でいちばん高い一方、水深は富士五湖で最も浅い13.3mです。",
+      "2013年に「富士山-信仰の対象と芸術の源泉」の構成資産として世界文化遺産に登録されました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Lake_Yamanaka_and_Mount_Fuji.JPG/960px-Lake_Yamanaka_and_Mount_Fuji.JPG",
+      "alt": "山中湖と富士山",
+      "caption": "山中湖と富士山",
+      "author": "Alpsdake",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Lake_Yamanaka_and_Mount_Fuji.JPG"
     }
   }
 ]

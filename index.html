@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GeoQ-JP 地名クイズ</title>
+  <title>GeoQ-JP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
@@ -13,18 +13,24 @@
   <!-- 背景：上空から見た日本 -->
   <div id="earth">
     <canvas id="map" role="img" aria-label="上空から見た日本のドット絵地図。正解した都道府県が金色に点灯する"></canvas>
-    <p id="target-label" hidden></p>
+    <div id="target-labels"></div>
   </div>
 
   <main id="app">
     <header class="bar">
       <h1 class="brand">GeoQ-JP</h1>
       <p class="orbit" aria-hidden="true">日本列島 上空 <span id="clock">--:--:--</span> JST</p>
+      <p class="sound" role="group" aria-label="音"><button id="bgm-toggle" type="button" class="snd" aria-pressed="false">BGM OFF</button><button id="se-toggle" type="button" class="snd" aria-pressed="false">SE OFF</button><button id="vol-toggle" type="button" class="snd" aria-expanded="false" aria-controls="vol-panel">音量</button>
+        <span id="vol-panel" class="vol-panel" role="group" aria-label="音量" hidden>
+          <label class="vol-row"><span class="vol-name">BGM</span><input id="bgm-vol" class="vol" type="range" min="0" max="10" step="1" value="5"><output for="bgm-vol">5</output></label>
+          <label class="vol-row"><span class="vol-name">SE</span><input id="se-vol" class="vol" type="range" min="0" max="10" step="1" value="5"><output for="se-vol">5</output></label>
+        </span>
+      </p>
     </header>
 
     <section id="quiz" class="card" aria-label="問題">
-      <div class="log-head"><span id="qno">受信待機</span><span id="category" class="tag"></span>
-        <span class="score">正解 <strong id="correct">0</strong></span>
+      <div class="log-head"><span id="qno">受信待機</span><span id="category" class="tag"></span><span id="difficulty" class="diff"></span>
+        <span class="score">正解 <strong id="correct">0</strong><span class="pt"><strong id="points">0</strong>p</span></span>
         <button id="reset" type="button" class="cmd ghost">リセット</button>
       </div>
       <p id="question" aria-live="polite" title="クリックで全文表示"></p>
@@ -59,8 +65,10 @@
   </div>
   <script src="prefectures.js"></script>
   <script src="japan-map.js"></script>
+  <script src="foreign-map.js"></script>
   <script src="pixel-earth.js"></script>
   <script src="readings.js"></script>
+  <script src="sound.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

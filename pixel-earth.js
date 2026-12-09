@@ -11,6 +11,7 @@ const PixelEarth = (() => {
     deep: [12, 34, 66], sea: [20, 56, 98], sea2: [26, 70, 116], glint: [120, 186, 230],
     shallow: [46, 120, 160], shallow2: [70, 150, 180], foam: [190, 228, 240],
     land: [[150, 160, 118], [118, 146, 86], [92, 130, 70], [70, 112, 58]], // 北→南
+    other: [92, 104, 96], otherDark: [78, 90, 84],   // 周辺国の陸地（クイズの対象外なので彩度を落とす）
     landDark: [[128, 138, 98], [98, 124, 70], [74, 108, 56], [54, 92, 46]],
     border: [44, 64, 38],
     gold: [255, 206, 84], gold2: [255, 236, 160], goldEdge: [196, 132, 30],
@@ -21,11 +22,12 @@ const PixelEarth = (() => {
 
   let canvas, ctx, W = 0, H = 0, img = null;
   let code = null;        // 各ドットの都道府県コード（0=海）
+  let other = null;       // 日本以外の陸地（1=陸）
   let coast = null;       // 海のうち陸に接するドット（1=接する, 2=2ドット以内）
   let noise = null;       // 地表・波・雲に使うノイズ（タイル可能）
   const NS = 128;         // ノイズの一辺
   let lit = new Set();
-  let target = null;      // { code, ok, box: [x0,y0,x1,y1] }
+  let target = null;      // { codes: [JISコード…], ok, boxes: [[x0,y0,x1,y1]…] }（山や川など複数県にまたがる正解は複数）
   let frame = 0, timer = null;
   let map = null;         // 地図の配置 { s, ox, oy }
   let insetBox = null;
@@ -76,10 +78,14 @@ const PixelEarth = (() => {
     const mobile = vw <= 860;
     const rx = mobile ? 0 : W * 0.38, ry = mobile ? 50 / PX : 0;
     const rw = W - rx, rh = mobile ? H * 0.58 - ry : H;
-    const pad = 6;
-    const [vx, vy, vwB, vhB] = MAP_VIEWBOX.split(' ').map(Number);
+    const pad = mobile ? 2 : 1;   // スマホは端の北海道東部が画面の縁に付かないよう少し余白を残す
+    // viewBox の余白（各辺7）を除いた、陸地ぎりぎりの範囲で拡大率を決める
+    const [vx, vy, vwB, vhB] = MAP_VIEWBOX.split(' ').map(Number).map((v, i) => v + (i < 2 ? 7 : -14));
     const s = Math.min((rw - pad * 2) / vwB, (rh - pad * 2) / vhB);
     map = { s, ox: rx + (rw - vwB * s) / 2 - vx * s, oy: ry + (rh - vhB * s) / 2 - vy * s };
+
+    const I = MAP_INSET;
+    insetBox = [Math.round(I.x * s + map.ox), Math.round(I.y * s + map.oy), Math.round((I.x + I.w) * s + map.ox), Math.round((I.y + I.h) * s + map.oy)];
 
     // 都道府県ごとに塗って、半分以上覆われたドットにそのコードを割り当てる
     code = new Uint8Array(W * H);
@@ -87,6 +93,19 @@ const PixelEarth = (() => {
     off.width = W; off.height = H;
     const o = off.getContext('2d', { willReadFrequently: true });
     o.setTransform(s, 0, 0, s, map.ox, map.oy);
+    // 周辺国の陸地（実際の位置関係のまま）。沖縄の枠（インセット）の中は海にする
+    other = new Uint8Array(W * H);
+    if (typeof FOREIGN_PATH !== 'undefined') {
+      o.fill(new Path2D(FOREIGN_PATH));
+      const d = o.getImageData(0, 0, W, H).data;
+      const [ix0, iy0, ix1, iy1] = insetBox;
+      for (let i = 0; i < other.length; i++) {
+        if (d[i * 4 + 3] < 110) continue;
+        const x = i % W, y = (i / W) | 0;
+        if (x >= ix0 && x <= ix1 && y >= iy0 && y <= iy1) continue;
+        other[i] = 1;
+      }
+    }
     for (const k of Object.keys(PREF_PATHS)) {
       o.save(); o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, W, H); o.restore();
       o.fill(new Path2D(PREF_PATHS[k]));
@@ -109,20 +128,18 @@ const PixelEarth = (() => {
     coast = new Uint8Array(W * H);
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       const i = y * W + x;
-      if (code[i]) continue;
+      if (code[i] || other[i]) continue;
       let near = 0;
       for (let dy = -2; dy <= 2 && near !== 1; dy++) for (let dx = -2; dx <= 2; dx++) {
         const xx = x + dx, yy = y + dy;
-        if (xx < 0 || yy < 0 || xx >= W || yy >= H || !code[yy * W + xx]) continue;
+        if (xx < 0 || yy < 0 || xx >= W || yy >= H || !(code[yy * W + xx] || other[yy * W + xx])) continue;
         const dist = Math.max(Math.abs(dx), Math.abs(dy));
         if (dist === 1) { near = 1; break; }
         near = 2;
       }
       coast[i] = near;
     }
-    const I = MAP_INSET;
-    insetBox = [Math.round(I.x * s + map.ox), Math.round(I.y * s + map.oy), Math.round((I.x + I.w) * s + map.ox), Math.round((I.y + I.h) * s + map.oy)];
-    if (target) target.box = bbox(target.code);
+    if (target) target.boxes = target.codes.map(bbox);
     draw();
   }
 
@@ -148,7 +165,7 @@ const PixelEarth = (() => {
         const c = code[i];
         let col;
         if (c) {
-          if (target && c === target.code && !target.ok && !lit.has(c)) {
+          if (target && !target.ok && target.codes.includes(c) && !lit.has(c)) {
             col = blink ? C.coral : C.coral2;
           } else if (lit.has(c)) {
             const edge = isBorder(x, y, c);
@@ -159,6 +176,9 @@ const PixelEarth = (() => {
             const n = nz(landNoise, x, y);
             col = n + (dither(x, y) - 0.5) * 0.12 > 0.52 ? C.landDark[band] : C.land[band];
           }
+        } else if (other[i]) {
+          const n = nz(landNoise, x, y);
+          col = n + (dither(x, y) - 0.5) * 0.12 > 0.52 ? C.otherDark : C.other;
         } else if (coast[i] === 1) {
           // 波打ち際：泡がゆっくり明滅
           col = ((x * 7 + y * 3 + t) % 11 === 0) ? C.foam : C.shallow2;
@@ -186,7 +206,7 @@ const PixelEarth = (() => {
       }
     }
     drawInsetFrame(d);
-    if (target && target.box) drawReticle(d, target.box, target.ok ? C.gold : C.coral, blink);
+    if (target) for (const box of target.boxes) if (box) drawReticle(d, box, target.ok ? C.gold : C.coral, blink);
     ctx.putImageData(img, 0, 0);
     if (onFrame) onFrame();
   }
@@ -235,14 +255,28 @@ const PixelEarth = (() => {
   }
   function stop() { clearInterval(timer); timer = null; }
   function setLit(set) { lit = new Set(set); if (code) draw(); }
-  function setTarget(c, ok) { target = c ? { code: c, ok, box: bbox(c) } : null; draw(); }
-  // 照準の右上の位置を CSS px で返す（名前ラベルを重ねるため）
-  function targetAnchor() {
-    if (!target || !target.box) return null;
-    const [x0, y0, x1] = target.box;
-    const y1 = target.box[3];
+  // codes：JISコード1つ、またはその配列。null で照準を消す
+  function setTarget(codes, ok) {
+    const list = codes == null ? [] : [].concat(codes);
+    target = list.length ? { codes: list, ok, boxes: list.map(bbox) } : null;
+    draw();
+  }
+  // 照準の位置を CSS px で返す（名前ラベルや引き出し線を重ねるため）
+  function anchorOf(box) {
+    const [x0, y0, x1, y1] = box;
     return { left: x0 * PX, right: (x1 + 4) * PX, top: (y0 - 4) * PX, viewW: W * PX,
       cx: ((x0 + x1 + 1) / 2) * PX, cy: ((y0 + y1 + 1) / 2) * PX, bottom: (y1 + 4) * PX };
   }
-  return { init, setLit, setTarget, targetAnchor };
+  // 県ごとの位置（targetsと同じ順。地図外の県は null）
+  function targetAnchors() {
+    return target ? target.boxes.map((b) => (b ? anchorOf(b) : null)) : [];
+  }
+  // すべての照準を囲む範囲（解説パネルを置くときに避ける領域）
+  function targetAnchor() {
+    const bs = target ? target.boxes.filter(Boolean) : [];
+    if (!bs.length) return null;
+    return anchorOf([Math.min(...bs.map((b) => b[0])), Math.min(...bs.map((b) => b[1])),
+      Math.max(...bs.map((b) => b[2])), Math.max(...bs.map((b) => b[3]))]);
+  }
+  return { init, setLit, setTarget, targetAnchor, targetAnchors };
 })();

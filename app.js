@@ -1,13 +1,25 @@
 'use strict';
 
 const QUESTIONS_URL = 'data/questions.json';
-const STORAGE_KEY = 'geoq-jp-score';    // { correct, answered }（従来どおり）
+const STORAGE_KEY = 'geoq-jp-score';    // { correct, answered, points }
 const MAP_KEY = 'geoq-jp-lit';          // 点灯済み都道府県コードの配列
 const TYPE_INTERVAL_MS = 60;            // 1文字あたりの表示間隔
 const EXPLAIN_DELAY_MS = 900;           // 解答から解説ウィンドウを開くまで
+// 難易度と、正解したときにもらえるポイント。問題データの difficulty に対応（省略時は normal）
+const DIFFICULTY = {
+  easy: { label: 'Easy', points: 50 },
+  normal: { label: 'Normal', points: 100 },
+  hard: { label: 'Hard', points: 150 },
+  expert: { label: 'Expert', points: 300 },
+};
+function difficultyOf(q) { return DIFFICULTY[q.difficulty] ? q.difficulty : 'normal'; }
+// 正解の都道府県コード。pref は1つ（数値）か、山や川など複数県にまたがるときは配列
+function prefsOf(q) { return [].concat(q.pref ?? []).filter((c) => Number.isInteger(c) && PREF_NAMES[c]); }
 
 const el = {
   correct: document.getElementById('correct'),
+  points: document.getElementById('points'),
+  difficulty: document.getElementById('difficulty'),
   reset: document.getElementById('reset'),
   qno: document.getElementById('qno'),
   category: document.getElementById('category'),
@@ -17,7 +29,7 @@ const el = {
   explanation: document.getElementById('explanation'),
   next: document.getElementById('next'),
   map: document.getElementById('map'),
-  targetLabel: document.getElementById('target-label'),
+  targetLabels: document.getElementById('target-labels'),
   explain: document.getElementById('explain'),
   answerLine: document.getElementById('answer-line'),
   detail: document.getElementById('detail'),
@@ -41,9 +53,12 @@ let explainTimer = null;
 function loadScore() {
   try {
     const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (s && Number.isInteger(s.correct) && Number.isInteger(s.answered)) return s;
+    if (s && Number.isInteger(s.correct) && Number.isInteger(s.answered)) {
+      // ポイント導入前の記録には points が無いので 0 から数える
+      return { correct: s.correct, answered: s.answered, points: Number.isInteger(s.points) ? s.points : 0 };
+    }
   } catch (_) { /* 壊れたデータは無視 */ }
-  return { correct: 0, answered: 0 };
+  return { correct: 0, answered: 0, points: 0 };
 }
 function saveScore(s) { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
 
@@ -86,40 +101,63 @@ function renderLit() {
 }
 
 // 照準の横に都道府県名のラベルを出す（文字だけは DOM で描く）
-let labelState = null;
+let labelState = null;   // { codes, ok }
 function placeLabel() {
-  const a = PixelEarth.targetAnchor();
-  if (!labelState || !a) { el.targetLabel.hidden = true; return; }
-  const toLeft = a.right + 160 > a.viewW;
-  el.targetLabel.style.left = toLeft ? 'auto' : `${a.right}px`;
-  el.targetLabel.style.right = toLeft ? `${a.viewW - a.left + 12}px` : 'auto';
-  el.targetLabel.style.top = `${a.top}px`;
-  el.targetLabel.hidden = false;
+  const labels = el.targetLabels.children;
+  // 県ごとのラベルなら各県の位置、まとめたラベルなら全県を囲む範囲に置く
+  const as = !labelState ? [] : labelState.merged ? [PixelEarth.targetAnchor()] : PixelEarth.targetAnchors();
+  const placed = [];   // 置いたラベルの矩形（隣の県のラベルと重ならないよう下へずらす）
+  for (let i = 0; i < labels.length; i++) {
+    const lab = labels[i], a = as[i];
+    if (!a) { lab.hidden = true; continue; }
+    lab.hidden = false;
+    const w = lab.offsetWidth, h = lab.offsetHeight;
+    const x = a.right + w + 12 > a.viewW ? a.left - w - 12 : a.right;
+    let y = a.top;
+    for (let moved = true; moved;) {
+      moved = false;
+      for (const r of placed) {
+        if (x < r.x + r.w && x + w > r.x && y < r.y + r.h && y + h > r.y) { y = r.y + r.h + 4; moved = true; }
+      }
+    }
+    y = Math.max(0, Math.min(y, innerHeight - h));   // 画面外にはみ出さない
+    placed.push({ x, y, w, h });
+    lab.style.left = `${x}px`;
+    lab.style.top = `${y}px`;
+  }
 }
-function showReticle(code, ok) {
-  labelState = { code, ok };
-  el.targetLabel.className = ok ? 'ok' : 'ng';
-  el.targetLabel.innerHTML = '';
-  const s = document.createElement('span');
-  s.textContent = ok ? 'LOCK ON' : 'MISS';
-  const n = document.createElement('strong');
-  n.textContent = PREF_NAMES[code];
-  el.targetLabel.append(s, n);
-  PixelEarth.setTarget(code, ok);
+// 2県までは県ごとにラベルを出す。3県以上（長い川や山脈）はラベルが地図を埋めてしまうので1枚にまとめる
+const MAX_SEPARATE_LABELS = 2;
+function showReticle(codes, ok) {
+  const merged = codes.length > MAX_SEPARATE_LABELS;
+  labelState = { codes, ok, merged };
+  const groups = merged ? [codes] : codes.map((c) => [c]);
+  el.targetLabels.replaceChildren(...groups.map((group) => {
+    const lab = document.createElement('p');
+    lab.className = `target-label ${ok ? 'ok' : 'ng'}`;
+    const s = document.createElement('span');
+    s.textContent = ok ? 'LOCK ON' : 'MISS';
+    const n = document.createElement('strong');
+    n.textContent = group.map((c) => PREF_NAMES[c]).join('・');
+    lab.append(s, n);
+    return lab;
+  }));
+  PixelEarth.setTarget(codes, ok);
   placeLabel();
 }
 function clearReticle() {
   labelState = null;
+  el.targetLabels.replaceChildren();
   PixelEarth.setTarget(null);
-  placeLabel();
 }
 
 function renderScore() {
   el.correct.textContent = score.correct;
+  el.points.textContent = score.points.toLocaleString('ja-JP');
 }
 
 el.reset.addEventListener('click', () => {
-  score = { correct: 0, answered: 0 };
+  score = { correct: 0, answered: 0, points: 0 };
   lit = new Set();
   saveScore(score);
   saveLit(lit);
@@ -154,6 +192,7 @@ function typeText(target, text) {
     typingDone = finish;
     typingTimer = setInterval(() => {
       typed.textContent += chars[i++];
+      Sound.se('type');
       rest.textContent = chars.slice(i).join('');
       if (i >= chars.length) finish();
     }, TYPE_INTERVAL_MS);
@@ -175,6 +214,9 @@ async function showQuestion() {
   shownCount += 1;
   el.qno.textContent = `受信 #${String(shownCount).padStart(3, '0')}`;
   el.category.textContent = q.category || '';
+  const diff = difficultyOf(q);
+  el.difficulty.className = `diff ${diff}`;
+  el.difficulty.textContent = `${DIFFICULTY[diff].label} ${DIFFICULTY[diff].points}p`;
   el.result.textContent = '';
   el.result.className = '';
   el.explanation.textContent = '';
@@ -208,6 +250,7 @@ function answer(q, selected) {
   if (answeredCurrent) return;
   answeredCurrent = true;
   if (typingDone) typingDone(); // タイプ途中で答えたら全文を表示
+  Sound.se(selected === q.answer ? 'correct' : 'wrong');
   const isCorrect = selected === q.answer;
   for (const b of el.choices.querySelectorAll('button')) {
     b.disabled = true;
@@ -215,33 +258,46 @@ function answer(q, selected) {
     else if (b.dataset.value === selected) b.classList.add('wrong');
   }
   score.answered += 1;
-  if (isCorrect) score.correct += 1;
+  const gain = isCorrect ? DIFFICULTY[difficultyOf(q)].points : 0;
+  if (isCorrect) { score.correct += 1; score.points += gain; }
   saveScore(score);
   renderScore();
 
-  if (Number.isInteger(q.pref)) {
-    if (isCorrect && !lit.has(q.pref)) {
-      lit.add(q.pref);
+  const prefs = prefsOf(q);
+  if (prefs.length) {
+    const fresh = isCorrect ? prefs.filter((c) => !lit.has(c)) : [];
+    if (fresh.length) {
+      fresh.forEach((c) => lit.add(c));
       saveLit(lit);
       renderLit();
     }
-    showReticle(q.pref, isCorrect);
+    showReticle(prefs, isCorrect);
   }
 
-  if (isCorrect) el.result.textContent = '正解！';
+  if (isCorrect) {
+    const g = document.createElement('span');
+    g.className = 'gain';
+    g.textContent = `+${gain}p`;
+    el.result.replaceChildren('正解！', g);
+  }
   else el.result.replaceChildren('不正解。正解は「', placeName(q.answer), '」');
   el.result.className = isCorrect ? 'ok' : 'ng';
   // 詳しい解説がある問題は、短い解説と内容が重なるのでそちらだけ表示する
   el.explanation.textContent = (q.detail && q.detail.length) ? '' : (q.explanation || '');
-  const prefName = Number.isInteger(q.pref) && PREF_NAMES[q.pref];
+  const prefNames = prefs.map((c) => PREF_NAMES[c]).filter((n) => n !== q.answer);
   el.answerLine.replaceChildren('答え：', placeName(q.answer));
-  if (prefName && prefName !== q.answer) el.answerLine.append('（', placeName(prefName), '）');
+  if (prefNames.length) {
+    el.answerLine.append('（');
+    prefNames.forEach((n, i) => el.answerLine.append(...(i ? ['・'] : []), placeName(n)));
+    el.answerLine.append('）');
+  }
   renderDetail(q);
   // 地図の照準を少し見せてから、解説ウィンドウを開く
   explainTimer = setTimeout(openExplain, EXPLAIN_DELAY_MS);
 }
 
 function openExplain() {
+  if (el.explain.hidden) Sound.se('open');
   el.explain.hidden = false;
   el.explain.querySelector('.explain-text').scrollTop = 0;
   el.explain.querySelector('.explain-body').scrollTop = 0;
@@ -299,30 +355,34 @@ function placeExplain() {
   else { x = clamp(a.cx - cw / 2, M, vw - cw - M); y = Math.min(a.bottom + gap, vh - ch - M); }
   card.style.left = `${x}px`;
   card.style.top = `${y}px`;
-  // 引き出し線：地点 → パネルの一番近い辺（はみ出す場合は折れ線）
-  let pts;
-  if (best.side === 'left' || best.side === 'right') {
-    const ex = best.side === 'left' ? x + cw : x;
-    const ly = clamp(a.cy, y + 24, y + ch - 24);
-    const elbow = best.side === 'left' ? ex + 24 : ex - 24;
-    pts = ly === a.cy ? [[a.cx, a.cy], [ex, ly]] : [[a.cx, a.cy], [elbow, a.cy], [elbow, ly], [ex, ly]];
-  } else {
-    const ey = best.side === 'above' ? y + ch : y;
-    const lx = clamp(a.cx, x + 24, x + cw - 24);
-    const elbow = best.side === 'above' ? ey + 18 : ey - 18;
-    pts = lx === a.cx ? [[a.cx, a.cy], [lx, ey]] : [[a.cx, a.cy], [a.cx, elbow], [lx, elbow], [lx, ey]];
-  }
+  // 引き出し線：各県の地点 → パネルの一番近い辺（はみ出す場合は折れ線）。複数県の問題は県の数だけ引く
   leader.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
   const ns = 'http://www.w3.org/2000/svg';
-  const line = document.createElementNS(ns, 'polyline');
-  line.setAttribute('points', pts.map((p) => p.map(Math.round).join(',')).join(' '));
-  line.setAttribute('class', labelState.ok ? 'ok' : 'ng');
-  leader.appendChild(line);
-  const dot = document.createElementNS(ns, 'rect');
-  dot.setAttribute('x', Math.round(a.cx) - 6); dot.setAttribute('y', Math.round(a.cy) - 6);
-  dot.setAttribute('width', 12); dot.setAttribute('height', 12);
-  dot.setAttribute('class', labelState.ok ? 'ok' : 'ng');
-  leader.appendChild(dot);
+  const cls = labelState.ok ? 'ok' : 'ng';
+  for (const p of PixelEarth.targetAnchors()) {
+    if (!p) continue;
+    let pts;
+    if (best.side === 'left' || best.side === 'right') {
+      const ex = best.side === 'left' ? x + cw : x;
+      const ly = clamp(p.cy, y + 24, y + ch - 24);
+      const elbow = best.side === 'left' ? ex + 24 : ex - 24;
+      pts = ly === p.cy ? [[p.cx, p.cy], [ex, ly]] : [[p.cx, p.cy], [elbow, p.cy], [elbow, ly], [ex, ly]];
+    } else {
+      const ey = best.side === 'above' ? y + ch : y;
+      const lx = clamp(p.cx, x + 24, x + cw - 24);
+      const elbow = best.side === 'above' ? ey + 18 : ey - 18;
+      pts = lx === p.cx ? [[p.cx, p.cy], [lx, ey]] : [[p.cx, p.cy], [p.cx, elbow], [lx, elbow], [lx, ey]];
+    }
+    const line = document.createElementNS(ns, 'polyline');
+    line.setAttribute('points', pts.map((q) => q.map(Math.round).join(',')).join(' '));
+    line.setAttribute('class', cls);
+    leader.appendChild(line);
+    const dot = document.createElementNS(ns, 'rect');
+    dot.setAttribute('x', Math.round(p.cx) - 6); dot.setAttribute('y', Math.round(p.cy) - 6);
+    dot.setAttribute('width', 12); dot.setAttribute('height', 12);
+    dot.setAttribute('class', cls);
+    leader.appendChild(dot);
+  }
 }
 addEventListener('resize', () => setTimeout(placeExplain, 200));
 
@@ -352,7 +412,10 @@ function renderDetail(q) {
   }
 }
 
-el.next.addEventListener('click', showQuestion);
+el.next.addEventListener('click', () => { Sound.se('next'); showQuestion(); });
+Sound.bind(document.getElementById('bgm-toggle'), document.getElementById('se-toggle'));
+Sound.bindVolume(document.getElementById('vol-toggle'), document.getElementById('vol-panel'),
+  document.getElementById('bgm-vol'), document.getElementById('se-vol'));
 
 // キーボード操作：1〜4で選択、Enter/Spaceはボタン既定動作
 document.addEventListener('keydown', (e) => {
