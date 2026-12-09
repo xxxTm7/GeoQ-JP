@@ -123,6 +123,35 @@ const Sound = (() => {
     },
     open() { const t = ac.currentTime; tone(seBus, 'triangle', 67, t, 0.06, 0.6); tone(seBus, 'triangle', 74, t + 0.06, 0.08, 0.6); },
     next() { tone(seBus, 'square', 79, ac.currentTime, 0.04, 0.4, 84); },
+    rankup() {                     // ランクアップのファンファーレ（正解音のあとに鳴る）
+      const t = ac.currentTime + 0.5;
+      [67, 72, 76].forEach((m, i) => tone(seBus, 'square', m, t + i * 0.09, 0.08, 0.55));
+      tone(seBus, 'square', 79, t + 0.27, 0.16, 0.55);
+      tone(seBus, 'square', 76, t + 0.45, 0.08, 0.55);
+      tone(seBus, 'square', 84, t + 0.54, 0.5, 0.6);
+      tone(seBus, 'triangle', 60, t + 0.54, 0.5, 0.8);
+    },
+    // 連続正解（正解音のあとに鳴る）。3 → 5 → 10連続で長く・高く・にぎやかにする
+    combo1() {
+      const t = ac.currentTime + 0.42;
+      tone(seBus, 'square', 84, t, 0.07, 0.5);
+      tone(seBus, 'square', 91, t + 0.08, 0.14, 0.5);
+    },
+    combo2() {
+      const t = ac.currentTime + 0.42;
+      [79, 84, 88].forEach((m, i) => tone(seBus, 'square', m, t + i * 0.06, 0.06, 0.5));
+      tone(seBus, 'square', 91, t + 0.18, 0.22, 0.55);
+      tone(seBus, 'triangle', 67, t + 0.18, 0.22, 0.7);
+      noise(seBus, t + 0.18, 0.12, 0.15, 6000);
+    },
+    combo3() {
+      const t = ac.currentTime + 0.42;
+      [84, 88, 91, 96, 91, 96].forEach((m, i) => tone(seBus, 'square', m, t + i * 0.055, 0.05, 0.5));
+      tone(seBus, 'square', 100, t + 0.33, 0.36, 0.55);
+      tone(seBus, 'triangle', 72, t + 0.33, 0.36, 0.8);
+      tone(seBus, 'triangle', 60, t + 0.33, 0.36, 0.6);
+      [0, 0.1, 0.2].forEach((d) => noise(seBus, t + 0.33 + d, 0.06, 0.18, 8000));
+    },
   };
   function se(name) {
     if (!state.se || !ac || !SE[name]) return;

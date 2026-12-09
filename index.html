@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261209d">
+  <link rel="stylesheet" href="style.css?v=20261209g">
 </head>
 <body>
   <!-- 背景：上空から見た日本 -->
@@ -31,14 +31,16 @@
 
     <section id="quiz" class="card" aria-label="問題">
       <div class="log-head"><span id="qno">受信待機</span><span id="category" class="tag"></span><span id="difficulty" class="diff"></span>
-        <span class="score">正解 <strong id="correct">0</strong><span class="pt"><strong id="points">0</strong>p</span></span>
+        <span class="score"><span id="rank" class="rank"></span>正解 <strong id="correct">0</strong><span class="pt"><strong id="points">0</strong>p</span></span>
         <span class="tools"><button id="stats-toggle" type="button" class="cmd ghost stats-toggle" aria-expanded="false" aria-controls="stats">成績</button></span>
         <div id="stats" class="stats" hidden>
-          <p class="stats-line">正解率 <strong id="rate">--</strong><span class="sep">正解数/解答数 <strong id="ratio">0 / 0</strong></span>
+          <p class="stats-line">正解率 <strong id="rate">--</strong><span class="sep">正解数/解答数 <strong id="ratio">0 / 0</strong></span><span class="sep">最高連続正解 <strong id="best">0</strong></span>
             <button id="reset" type="button" class="cmd ghost reset">リセット…</button></p>
+          <p class="stats-line rank-line">ランク <strong id="rank-name">ルーキー</strong><span id="rank-next" class="sep"></span>
+            <span class="rank-bar" aria-hidden="true"><span id="rank-fill"></span></span></p>
           <!-- 誤操作防止：リセットは成績の中に置き、押したらもう一度確認する -->
           <p id="reset-confirm" class="reset-confirm" role="alertdialog" aria-label="リセットの確認" hidden>
-            正解数・ポイント・地図の点灯がすべて消えます。本当にリセットしますか？
+            正解数・ポイント・ランク・連続正解の記録・地図の点灯がすべて消えます。本当にリセットしますか？
             <span class="reset-actions"><button id="reset-yes" type="button" class="cmd danger">リセットする</button><button id="reset-no" type="button" class="cmd ghost">やめる</button></span>
           </p>
         </div>
@@ -56,6 +58,7 @@
       <header class="explain-head">
         <p id="result" aria-live="polite"></p>
         <p id="answer-line"></p>
+        <p id="rank-note" hidden></p>
       </header>
       <div class="explain-body">
         <figure id="figure" hidden>
@@ -73,13 +76,27 @@
       </footer>
     </section>
   </div>
+  <!-- ランクアップのお知らせ（数秒で消える。操作の邪魔をしないようクリックは素通りさせる） -->
+  <div id="rankup" role="status" aria-live="polite" hidden>
+    <p class="rankup-title">RANK UP!</p>
+    <div id="rankup-badge"></div>
+    <p id="rankup-name"></p>
+  </div>
+  <!-- 連続正解のお知らせ（3・5・10連続で段階的に豪華になる。RANK UP! と重ならないよう画面下に出す。クリックは素通り） -->
+  <div id="combo" class="combo" role="status" aria-live="polite" hidden>
+    <span id="combo-sparks" class="combo-sparks" aria-hidden="true"></span>
+    <p class="combo-title"><strong id="combo-n">3</strong> COMBO!</p>
+    <p id="combo-sub" class="combo-sub"></p>
+  </div>
+  <div id="combo-flash" aria-hidden="true" hidden></div>
   <!-- ?v= は更新時にブラウザの古いキャッシュを使わせないための版番号。ファイルを更新したら日付を変える -->
   <script src="prefectures.js?v=20261209d"></script>
   <script src="japan-map.js?v=20261209d"></script>
   <script src="foreign-map.js?v=20261209d"></script>
   <script src="pixel-earth.js?v=20261209d"></script>
   <script src="readings.js?v=20261209f"></script>
-  <script src="sound.js?v=20261209d"></script>
-  <script src="app.js?v=20261209d"></script>
+  <script src="sound.js?v=20261209g"></script>
+  <script src="rank.js?v=20261209f"></script>
+  <script src="app.js?v=20261209h"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 const QUESTIONS_URL = 'data/questions.json';
 const STORAGE_KEY = 'geoq-jp-score';    // { correct, answered, points }
 const MAP_KEY = 'geoq-jp-lit';          // 点灯済み都道府県コードの配列
+const COMBO_KEY = 'geoq-jp-combo';      // { streak: 今の連続正解数, best: 最高記録 }（連続正解の導入時に追加した新しいキー）
 const TYPE_INTERVAL_MS = 60;            // 1文字あたりの表示間隔
 const EXPLAIN_DELAY_MS = 900;           // 解答から解説ウィンドウを開くまで
 // 難易度と、正解したときにもらえるポイント。問題データの difficulty に対応（省略時は normal）
@@ -42,6 +43,20 @@ const el = {
   caption: document.getElementById('caption'),
   credit: document.getElementById('credit'),
   clock: document.getElementById('clock'),
+  rank: document.getElementById('rank'),
+  rankName: document.getElementById('rank-name'),
+  rankNext: document.getElementById('rank-next'),
+  rankFill: document.getElementById('rank-fill'),
+  rankNote: document.getElementById('rank-note'),
+  rankup: document.getElementById('rankup'),
+  rankupBadge: document.getElementById('rankup-badge'),
+  rankupName: document.getElementById('rankup-name'),
+  combo: document.getElementById('combo'),
+  comboN: document.getElementById('combo-n'),
+  comboSub: document.getElementById('combo-sub'),
+  comboSparks: document.getElementById('combo-sparks'),
+  comboFlash: document.getElementById('combo-flash'),
+  best: document.getElementById('best'),
 };
 
 let questions = [];
@@ -75,8 +90,22 @@ function loadLit() {
 }
 function saveLit(set) { localStorage.setItem(MAP_KEY, JSON.stringify([...set].sort((a, b) => a - b))); }
 
+// 連続正解。キーが無い（導入前から遊んでいる人）・壊れているときは 0 から数える
+function loadCombo() {
+  try {
+    const c = JSON.parse(localStorage.getItem(COMBO_KEY));
+    if (c && Number.isInteger(c.streak) && c.streak >= 0) {
+      const best = Number.isInteger(c.best) && c.best >= 0 ? c.best : 0;
+      return { streak: c.streak, best: Math.max(best, c.streak) };
+    }
+  } catch (_) { /* 壊れたデータは無視 */ }
+  return { streak: 0, best: 0 };
+}
+function saveCombo(c) { localStorage.setItem(COMBO_KEY, JSON.stringify(c)); }
+
 let score = loadScore();
 let lit = loadLit();
+let combo = loadCombo();
 
 // ---- ユーティリティ ----
 function shuffle(arr) { // Fisher-Yates
@@ -161,6 +190,87 @@ function renderScore() {
   // 正解率 = 正解数 ÷ 解答した問題数（まだ1問も答えていないときは「--」）
   el.rate.textContent = score.answered ? `${(score.correct / score.answered * 100).toFixed(1)}%` : '--';
   el.ratio.textContent = `${score.correct} / ${score.answered}`;
+  el.best.textContent = combo.best;
+  renderRank();
+}
+
+// ---- ランク（rank.js）。累計ポイントから毎回求めるので、ランク用の保存データは無い ----
+const fmtP = (n) => `${n.toLocaleString('ja-JP')}p`;
+function nextRankText(points) {
+  const pr = Rank.progress(points);
+  return pr ? `次の${pr.next.name}まで あと ${fmtP(pr.remain)}` : '最高ランクに到達';
+}
+let shownRankId = null;
+function renderRank() {
+  const r = Rank.of(score.points);
+  const pr = Rank.progress(score.points);
+  const text = nextRankText(score.points);
+  if (shownRankId !== r.id) {   // バッジはランクが変わったときだけ作り直す
+    shownRankId = r.id;
+    const name = document.createElement('span');
+    name.className = 'rank-name';
+    name.textContent = r.name;
+    el.rank.replaceChildren(Rank.badge(r, 32), name);
+    el.rank.className = `rank rank-${r.id}`;
+    el.rankName.textContent = r.name;
+  }
+  el.rank.title = `ランク：${r.name}（${text}）`;
+  el.rankNext.textContent = text;
+  el.rankFill.style.width = `${Math.floor((pr ? pr.ratio : 1) * 100)}%`;
+}
+let rankupTimer = null;
+function showRankUp(r) {
+  el.rankupBadge.replaceChildren(Rank.badge(r, 96));
+  el.rankupName.textContent = `${r.name} になりました`;
+  el.rankup.hidden = false;
+  el.rankup.classList.remove('pop');
+  void el.rankup.offsetWidth;    // アニメーションを最初から再生させる
+  el.rankup.classList.add('pop');
+  clearTimeout(rankupTimer);
+  rankupTimer = setTimeout(() => { el.rankup.hidden = true; }, 2600);
+}
+
+// ---- 連続正解（コンボ） ----
+// 3・5・10連続で、段階ごとに演出を豪華にする。11連続以降は毎回10連続と同じ（最上位の）演出。
+// 4・6〜9連続は、解説ウィンドウの「正解！」の横に「○連続」と出すだけ。
+// お知らせは画面下に出す（RANK UP! は画面上なので、同時に出ても重ならない）。
+// アニメーションは transform / opacity / visibility を steps() で切り替えるだけ（ぼかし・影の動きは使わない）
+function comboTier(n) {
+  if (n >= 10) return 3;
+  if (n === 5) return 2;
+  if (n === 3) return 1;
+  return 0;
+}
+const COMBO_SHOW_MS = [0, 1400, 1800, 2400];
+// 連続正解ボーナス（演出の段階と同じ回数でもらえる）：3連続 +50p、5連続 +100p、10連続以降は毎回 +150p
+const COMBO_BONUS = [0, 50, 100, 150];
+// 火花：お知らせの左右の縁から外へ飛ぶ小さな四角（文字に重ならないよう縁から出す）。
+// 10連続は8つ、5連続はそのうち上下端の4つ。左右交互に並べ、上下に散らす
+const SPARK_DY = [-34, -34, -12, -12, 12, 12, 34, 34];
+SPARK_DY.forEach((dy, i) => {
+  const sp = document.createElement('i');
+  sp.className = i % 2 ? 'l' : 'r';
+  sp.style.setProperty('--dx', `${(i % 2 ? -1 : 1) * (36 + (i % 4 < 2 ? 22 : 0))}px`);
+  sp.style.setProperty('--dy', `${dy}px`);
+  el.comboSparks.appendChild(sp);
+});
+let comboTimer = null;
+function showCombo(n, tier) {
+  el.comboN.textContent = n;
+  el.comboSub.textContent = `${n}問連続正解${tier === 3 ? '！' : ''} ボーナス +${COMBO_BONUS[tier]}p`;
+  el.combo.className = `combo tier${tier}`;
+  el.combo.hidden = false;
+  void el.combo.offsetWidth;     // アニメーションを最初から再生させる
+  el.combo.classList.add('pop');
+  el.comboFlash.hidden = tier < 3;   // 10連続以上は画面の縁を金色に点滅させる
+  if (tier >= 3) { el.comboFlash.classList.remove('pop'); void el.comboFlash.offsetWidth; el.comboFlash.classList.add('pop'); }
+  clearTimeout(comboTimer);
+  comboTimer = setTimeout(hideCombo, COMBO_SHOW_MS[tier]);
+}
+function hideCombo() {
+  clearTimeout(comboTimer);
+  el.combo.hidden = true;
+  el.comboFlash.hidden = true;
 }
 
 // 成績（正解率など）は初期状態では閉じておき、「成績」ボタンで開閉する
@@ -184,17 +294,22 @@ document.getElementById('reset-yes').addEventListener('click', () => {
   showResetConfirm(false);
   score = { correct: 0, answered: 0, points: 0 };
   lit = new Set();
+  combo = { streak: 0, best: 0 };
   saveScore(score);
   saveLit(lit);
+  saveCombo(combo);
   renderScore();
   renderLit();
   clearReticle();
+  el.rankup.hidden = true;
+  hideCombo();
 });
 
 // ---- タイプライター表示 ----
 // 全文を最初から配置し、未表示の部分は visibility:hidden で隠す。
 // こうすると問題文の高さ（行数）が最初から確定し、タイプ中に下の選択肢やカードがズレない。
 function typeText(target, text) {
+  if (typingDone) typingDone();   // 前のタイプが途中なら終わらせる（タイマーが二重に動かないように）
   return new Promise((resolve) => {
     const chars = Array.from(text); // サロゲートペア対策
     let i = 0;
@@ -284,9 +399,24 @@ function answer(q, selected) {
   }
   score.answered += 1;
   const gain = isCorrect ? DIFFICULTY[difficultyOf(q)].points : 0;
-  if (isCorrect) { score.correct += 1; score.points += gain; }
+  const rankBefore = Rank.indexOf(score.points);
+  combo.streak = isCorrect ? combo.streak + 1 : 0;
+  combo.best = Math.max(combo.best, combo.streak);
+  const tier = isCorrect ? comboTier(combo.streak) : 0;
+  const bonus = COMBO_BONUS[tier];
+  if (isCorrect) { score.correct += 1; score.points += gain + bonus; }
   saveScore(score);
+  saveCombo(combo);
   renderScore();
+  const rankAfter = Rank.indexOf(score.points);
+  const rankedUp = rankAfter > rankBefore;
+  renderRankNote(isCorrect, rankedUp ? Rank.RANKS[rankAfter] : null);
+  if (rankedUp) { Sound.se('rankup'); showRankUp(Rank.RANKS[rankAfter]); }
+  if (tier) {
+    showCombo(combo.streak, tier);
+    // ランクアップのファンファーレと同時に鳴らすと聞き取りにくいので、そのときはコンボの音は鳴らさない
+    if (!rankedUp) Sound.se(`combo${tier}`);
+  } else hideCombo();
 
   const prefs = prefsOf(q);
   if (prefs.length) {
@@ -304,6 +434,13 @@ function answer(q, selected) {
     g.className = 'gain';
     g.textContent = `+${gain}p`;
     el.result.replaceChildren('正解！', g);
+    if (combo.streak >= 2) {
+      const c = document.createElement('span');
+      // チップの色は、到達した段階（3・5・10）に合わせる
+      c.className = `combo-chip tier${combo.streak >= 10 ? 3 : combo.streak >= 5 ? 2 : combo.streak >= 3 ? 1 : 0}`;
+      c.textContent = bonus ? `${combo.streak}連続ボーナス +${bonus}p` : `${combo.streak}連続`;
+      el.result.append(c);
+    }
   }
   else el.result.replaceChildren('不正解。正解は「', placeName(q.answer), '」');
   el.result.className = isCorrect ? 'ok' : 'ng';
@@ -321,6 +458,16 @@ function answer(q, selected) {
   explainTimer = setTimeout(openExplain, EXPLAIN_DELAY_MS);
 }
 
+// 解説ウィンドウの見出しに、ランクアップしたことか、次のランクまでの残りを出す（正解したときだけ）
+function renderRankNote(isCorrect, upTo) {
+  el.rankNote.className = upTo ? 'up' : '';
+  if (upTo) {
+    const name = document.createElement('strong');
+    name.textContent = upTo.name;
+    el.rankNote.replaceChildren('RANK UP! ', Rank.badge(upTo, 32), name, ' になりました');
+  } else el.rankNote.textContent = nextRankText(score.points);
+  el.rankNote.hidden = !isCorrect;
+}
 function openExplain() {
   if (el.explain.hidden) Sound.se('open');
   el.explain.hidden = false;
