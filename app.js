@@ -168,9 +168,20 @@ el.statsToggle.addEventListener('click', () => {
   const open = el.stats.hidden;
   el.stats.hidden = !open;
   el.statsToggle.setAttribute('aria-expanded', open);
+  if (!open) { resetConfirm.hidden = true; el.reset.hidden = false; }   // 閉じたら確認も取り消す
 });
 
-el.reset.addEventListener('click', () => {
+// リセットは「成績」を開いた中にあり、押すと確認を出す（「リセットする」を押したときだけ消す）
+const resetConfirm = document.getElementById('reset-confirm');
+const showResetConfirm = (on) => {
+  resetConfirm.hidden = !on;
+  el.reset.hidden = on;
+  if (on) document.getElementById('reset-no').focus(); else el.reset.focus({ preventScroll: true });
+};
+el.reset.addEventListener('click', () => showResetConfirm(true));
+document.getElementById('reset-no').addEventListener('click', () => showResetConfirm(false));
+document.getElementById('reset-yes').addEventListener('click', () => {
+  showResetConfirm(false);
   score = { correct: 0, answered: 0, points: 0 };
   lit = new Set();
   saveScore(score);

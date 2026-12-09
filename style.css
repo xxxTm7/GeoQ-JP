@@ -178,6 +178,13 @@ body {
 .log-head .tools { margin-left: auto; display: flex; gap: 12px; }  /* 幅が足りないときは2つまとめて次の行の右端へ */
 .log-head .stats { flex-basis: 100%; margin: 2px 0 0; padding: 4px 8px; border: 2px solid var(--line-dim); background: rgba(6, 14, 28, .5); color: var(--muted); }
 .log-head .stats[hidden] { display: none; }
+.log-head .stats .stats-line { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; }
+.log-head .stats .reset { margin-left: auto; padding-left: 16px; }
+.log-head .stats .reset[hidden] { display: none; }
+.reset-confirm { margin: 8px 0 2px; padding: 8px 10px; border: 2px solid var(--coral); color: var(--ink); white-space: normal; line-height: 1.6; }
+.reset-confirm[hidden] { display: none; }
+.reset-actions { display: flex; gap: 14px; align-items: center; margin-top: 6px; }
+.cmd.danger { font-size: .85rem; padding: 3px 12px; color: #2a0a00; background: var(--coral); box-shadow: 0 3px 0 #7a2a20; }
 .log-head .stats strong { font-weight: normal; color: var(--gold); margin-left: 4px; }
 .log-head .stats .sep { margin-left: 16px; }
 

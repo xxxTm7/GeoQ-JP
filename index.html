@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
-  <link rel="stylesheet" href="style.css?v=20261209c">
+  <link rel="stylesheet" href="style.css?v=20261209d">
 </head>
 <body>
   <!-- 背景：上空から見た日本 -->
@@ -31,8 +31,16 @@
     <section id="quiz" class="card" aria-label="問題">
       <div class="log-head"><span id="qno">受信待機</span><span id="category" class="tag"></span><span id="difficulty" class="diff"></span>
         <span class="score">正解 <strong id="correct">0</strong><span class="pt"><strong id="points">0</strong>p</span></span>
-        <span class="tools"><button id="stats-toggle" type="button" class="cmd ghost stats-toggle" aria-expanded="false" aria-controls="stats">成績</button><button id="reset" type="button" class="cmd ghost">リセット</button></span>
-        <p id="stats" class="stats" hidden>正解率 <strong id="rate">--</strong><span class="sep">正解数/解答数 <strong id="ratio">0 / 0</strong></span></p>
+        <span class="tools"><button id="stats-toggle" type="button" class="cmd ghost stats-toggle" aria-expanded="false" aria-controls="stats">成績</button></span>
+        <div id="stats" class="stats" hidden>
+          <p class="stats-line">正解率 <strong id="rate">--</strong><span class="sep">正解数/解答数 <strong id="ratio">0 / 0</strong></span>
+            <button id="reset" type="button" class="cmd ghost reset">リセット…</button></p>
+          <!-- 誤操作防止：リセットは成績の中に置き、押したらもう一度確認する -->
+          <p id="reset-confirm" class="reset-confirm" role="alertdialog" aria-label="リセットの確認" hidden>
+            正解数・ポイント・地図の点灯がすべて消えます。本当にリセットしますか？
+            <span class="reset-actions"><button id="reset-yes" type="button" class="cmd danger">リセットする</button><button id="reset-no" type="button" class="cmd ghost">やめる</button></span>
+          </p>
+        </div>
       </div>
       <p id="question" aria-live="polite" title="クリックで全文表示"></p>
       <div id="choices" role="group" aria-label="選択肢"></div>
@@ -65,12 +73,12 @@
     </section>
   </div>
   <!-- ?v= は更新時にブラウザの古いキャッシュを使わせないための版番号。ファイルを更新したら日付を変える -->
-  <script src="prefectures.js?v=20261209c"></script>
-  <script src="japan-map.js?v=20261209c"></script>
-  <script src="foreign-map.js?v=20261209c"></script>
-  <script src="pixel-earth.js?v=20261209c"></script>
-  <script src="readings.js?v=20261209c"></script>
-  <script src="sound.js?v=20261209c"></script>
-  <script src="app.js?v=20261209c"></script>
+  <script src="prefectures.js?v=20261209d"></script>
+  <script src="japan-map.js?v=20261209d"></script>
+  <script src="foreign-map.js?v=20261209d"></script>
+  <script src="pixel-earth.js?v=20261209d"></script>
+  <script src="readings.js?v=20261209d"></script>
+  <script src="sound.js?v=20261209d"></script>
+  <script src="app.js?v=20261209d"></script>
 </body>
 </html>
