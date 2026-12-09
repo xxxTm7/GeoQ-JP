@@ -244,6 +244,7 @@ function answer(q, selected) {
 function openExplain() {
   el.explain.hidden = false;
   el.explain.querySelector('.explain-text').scrollTop = 0;
+  el.explain.querySelector('.explain-body').scrollTop = 0;
   placeExplain();
   el.next.focus({ preventScroll: true });
 }
@@ -283,6 +284,9 @@ function placeExplain() {
     c.fits = card.offsetHeight <= c.h;
   }
   const best = cands.sort((x, y) => (y.fits - x.fits) || (scoreOf(y) - scoreOf(x)))[0] || { side: 'below', w: fullW, h: Math.max(240, vh - a.bottom - gap - M) };
+  // スマホでは地点の上下に十分な高さが取れないことが多いので、最低でも画面の55%の高さを確保する
+  // （そのぶん地点側へ寄せる。地点に少しかかることがある）
+  if (vw <= 860) best.h = Math.min(fullH, Math.max(best.h, Math.round(vh * 0.55)));
   card.classList.toggle('narrow', best.w < 720);
   card.style.width = `${best.w}px`;
   card.style.maxHeight = `${best.h}px`;
@@ -291,8 +295,8 @@ function placeExplain() {
   let x, y;
   if (best.side === 'left') { x = a.left - gap - cw; y = clamp(a.cy - 44, M, vh - ch - M); }
   else if (best.side === 'right') { x = a.right + gap; y = clamp(a.cy - 44, M, vh - ch - M); }
-  else if (best.side === 'above') { x = clamp(a.cx - cw / 2, M, vw - cw - M); y = a.top - gap - ch; }
-  else { x = clamp(a.cx - cw / 2, M, vw - cw - M); y = a.bottom + gap; }
+  else if (best.side === 'above') { x = clamp(a.cx - cw / 2, M, vw - cw - M); y = Math.max(M, a.top - gap - ch); }
+  else { x = clamp(a.cx - cw / 2, M, vw - cw - M); y = Math.min(a.bottom + gap, vh - ch - M); }
   card.style.left = `${x}px`;
   card.style.top = `${y}px`;
   // 引き出し線：地点 → パネルの一番近い辺（はみ出す場合は折れ線）

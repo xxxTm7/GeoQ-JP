@@ -167,10 +167,14 @@ body {
 ruby { ruby-position: over; }
 rt { font-size: .5em; letter-spacing: .02em; opacity: .85; }
 #choices button ruby { line-height: 1.9; }
-.explain-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 26px; min-height: 0; }
+.explain-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 26px; min-height: 0; overflow-y: auto; }  /* 写真が収まらない高さでも枠外（ボタン側）にはみ出さない */
 .explain-body:has(#figure[hidden]) { grid-template-columns: 1fr; }
 /* 幅が狭いときは写真を上、本文を下に */
-.explain-card.narrow .explain-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
+/* 写真と本文を縦に積むときは、本文だけでなく写真ごとスクロールさせる。
+   こうしないとウィンドウが低いときに写真の枠が下の「次の問題へ」にはみ出す */
+.explain-card.narrow .explain-body { display: block; overflow-y: auto; padding-right: 6px; }
+.explain-card.narrow .explain-text { overflow: visible; padding-right: 0; }
+.explain-card.narrow #figure { margin-bottom: 12px; }
 .explain-card.narrow #photo { max-height: 24vh; }
 .explain-card.narrow #figure figcaption { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
 .explain-text { min-height: 0; overflow-y: auto; padding-right: 6px; }  /* 収まらない時だけ中でスクロール */
@@ -198,7 +202,9 @@ rt { font-size: .5em; letter-spacing: .02em; opacity: .85; }
   #choices { gap: 6px; }
   #choices button { min-height: 44px; font-size: .95rem; padding: 4px 8px; }
   .explain-card { padding: 14px 14px 12px; gap: 8px; }
-  .explain-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 10px; }
+  .explain-card .explain-body { display: block; overflow-y: auto; padding-right: 4px; }
+  .explain-card .explain-text { overflow: visible; padding-right: 0; }
+  .explain-card #figure { margin-bottom: 10px; }
   #photo, .explain-card.narrow #photo { max-height: 18vh; }
   #result { font-size: 1.5rem; }
   #answer-line { font-size: 1rem; }
