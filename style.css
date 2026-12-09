@@ -1,10 +1,235 @@
-/* 最低限のスタイル。デザインは後で差し替える前提 */
-body { font-family: sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
-#question { min-height: 4.8em; font-size: 1.2rem; white-space: pre-wrap; }
-#choices { display: grid; gap: .5rem; }
-#choices button { padding: .75rem; font-size: 1rem; text-align: left; cursor: pointer; }
-#choices button:disabled { cursor: default; }
-#choices button.correct { outline: 3px solid green; }
-#choices button.wrong { outline: 3px solid crimson; }
-#category { color: #666; font-size: .9rem; }
-#next { margin-top: 1rem; padding: .5rem 1.5rem; }
+/* 都市データHUD
+   夜の日本列島を上空から解析する端末、という設定。
+   線と文字は青緑の燐光、正解して点灯した都道府県だけがナトリウム灯のアンバーに光る。 */
+:root {
+  --glass: #08171d;      /* 下地：計器ガラス越しの夜 */
+  --glass-2: #0d2128;    /* パネル */
+  --line: #6fcabb;       /* HUDの線・文字 */
+  --line-dim: #2b5a57;   /* 目盛り・未点灯 */
+  --ink: #d6efe9;        /* 本文 */
+  --sodium: #ffb53d;     /* 点灯（街の灯） */
+  --alert: #ff6a5c;      /* 不正解 */
+  --mono: 'M PLUS 1 Code', ui-monospace, monospace;
+  --num: 'Chakra Petch', 'M PLUS 1 Code', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, #0f2a31 0%, transparent 70%),
+    var(--glass);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* 走査線。動かさない */
+.scan {
+  position: fixed; inset: 0; pointer-events: none; z-index: 10;
+  background: repeating-linear-gradient(to bottom, rgba(111, 202, 187, .035) 0 1px, transparent 1px 3px);
+}
+
+#app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-areas: "bar bar" "quiz radar";
+  gap: 20px;
+  align-items: start;
+}
+
+/* ---- 上部バー ---- */
+.bar {
+  grid-area: bar;
+  display: flex; align-items: baseline; justify-content: space-between;
+  border-bottom: 1px solid var(--line-dim);
+  padding-bottom: 10px;
+}
+.brand {
+  margin: 0;
+  font-family: var(--num);
+  font-weight: 600;
+  font-size: 1.6rem;
+  letter-spacing: .08em;
+  color: var(--line);
+}
+.brand-sub {
+  margin-left: 14px;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: .8rem;
+  letter-spacing: .2em;
+  color: var(--line-dim);
+}
+.clock { margin: 0; font-family: var(--num); color: var(--line); font-size: .9rem; letter-spacing: .1em; }
+
+/* ---- パネル共通：四隅だけのブラケット ---- */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(13, 33, 40, .85), rgba(8, 23, 29, .6));
+  border: 1px solid rgba(111, 202, 187, .14);
+  padding: 22px 24px;
+}
+.corner { position: absolute; width: 18px; height: 18px; border: 0 solid var(--line); }
+.corner.tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+.corner.br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* ---- 問題パネル ---- */
+#quiz { grid-area: quiz; min-height: 520px; display: flex; flex-direction: column; }
+.log-head {
+  margin: 0 0 14px;
+  display: flex; gap: 12px; align-items: center;
+  font-family: var(--num); font-size: .85rem; color: var(--line); letter-spacing: .12em;
+}
+.tag {
+  font-family: var(--mono); font-size: .75rem; letter-spacing: .1em;
+  border: 1px solid var(--line-dim); padding: 0 8px; color: var(--ink);
+}
+.tag:empty { display: none; }
+
+#question {
+  margin: 0 0 22px;
+  min-height: 6.8em;
+  font-size: 1.2rem;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  cursor: pointer;
+  padding-left: 18px;
+  border-left: 2px solid var(--line);
+}
+#question.typing::after {
+  content: '';
+  display: inline-block; width: .55em; height: 1.1em;
+  margin-left: 2px; vertical-align: -0.15em;
+  background: var(--line);
+  animation: blink .8s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+#choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+#choices button {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+  font: inherit; font-size: 1.05rem; text-align: left;
+  color: var(--ink);
+  background: rgba(111, 202, 187, .04);
+  border: 1px solid var(--line-dim);
+  cursor: pointer;
+  transition: background-color .12s, border-color .12s;
+}
+#choices button::after {
+  content: ''; position: absolute; top: -1px; right: -1px; width: 8px; height: 8px;
+  border-top: 2px solid currentColor; border-right: 2px solid currentColor; opacity: .5;
+}
+#choices button .key {
+  font-family: var(--num); font-size: .8rem; color: var(--line);
+  border: 1px solid var(--line-dim); width: 22px; height: 22px;
+  display: inline-grid; place-items: center; flex: none;
+}
+#choices button:hover:not(:disabled) { background: rgba(111, 202, 187, .12); border-color: var(--line); }
+#choices button:disabled { cursor: default; opacity: .45; }
+#choices button.correct { opacity: 1; border-color: var(--sodium); background: rgba(255, 181, 61, .14); color: #fff3dc; }
+#choices button.correct .key { border-color: var(--sodium); color: var(--sodium); }
+#choices button.wrong { opacity: 1; border-color: var(--alert); background: rgba(255, 106, 92, .12); }
+#choices button.wrong .key { border-color: var(--alert); color: var(--alert); }
+
+#feedback { margin-top: 20px; min-height: 5em; }
+#result { margin: 0; font-weight: 700; font-size: 1.05rem; }
+#result.ok { color: var(--sodium); }
+#result.ng { color: var(--alert); }
+#explanation { margin: 6px 0 0; color: #a9c9c3; font-size: .95rem; }
+
+.cmd {
+  align-self: flex-start;
+  margin-top: auto;
+  font: inherit; font-size: .95rem; letter-spacing: .1em;
+  color: var(--glass); background: var(--line);
+  border: 0; padding: 10px 26px;
+  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  cursor: pointer;
+}
+.cmd:hover { background: var(--ink); }
+.cmd.ghost {
+  color: var(--line-dim); background: transparent; padding: 4px 0; clip-path: none;
+  font-size: .8rem; text-decoration: underline; text-underline-offset: 3px;
+}
+.cmd.ghost:hover { color: var(--alert); }
+
+:focus-visible { outline: 2px solid var(--sodium); outline-offset: 3px; }
+
+/* ---- 解析パネル（地図とゲージ） ----
+   列島が右下に寄るので、空いた左上（日本海の上空）に計器を重ねる */
+#radar { grid-area: radar; position: relative; }
+#map { width: 100%; height: auto; display: block; overflow: visible; }
+.hud { position: absolute; top: 22px; left: 24px; display: flex; gap: 18px; align-items: center; }
+
+.grid-line { stroke: rgba(111, 202, 187, .07); stroke-width: 1; }
+.pref rect, .pref polygon { fill: rgba(111, 202, 187, .03); stroke: var(--line-dim); stroke-width: 1; transition: fill .4s, stroke .4s; }
+.pref text { fill: #4f8a84; font-family: var(--mono); font-size: 11px; text-anchor: middle; dominant-baseline: central; transition: fill .4s; }
+.pref .code { font-family: var(--num); font-size: 7px; text-anchor: start; }
+.pref.lit polygon { fill: rgba(255, 181, 61, .78); stroke: var(--sodium); filter: url(#glow); }
+.pref.lit text { fill: #2a1600; }
+.pref.lost polygon { stroke: var(--alert); fill: rgba(255, 106, 92, .25); }
+.pref.lost text { fill: var(--alert); }
+.okinawa-frame { fill: none; stroke: var(--line-dim); stroke-dasharray: 3 3; }
+
+.reticle { pointer-events: none; }
+.reticle path { fill: none; stroke: var(--sodium); stroke-width: 2; }
+.reticle.ng path { stroke: var(--alert); }
+.reticle text { paint-order: stroke; stroke: var(--glass); stroke-width: 3px; fill: var(--sodium); font-family: var(--num); font-size: 9px; letter-spacing: .1em; }
+.reticle.ng text { fill: var(--alert); }
+.reticle .r-inner { transform-box: fill-box; transform-origin: center; animation: lock .55s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes lock { from { transform: scale(3.2) rotate(45deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+
+.gauge-wrap { position: relative; width: 150px; height: 150px; flex: none; }
+.g-track { fill: none; stroke: var(--line-dim); stroke-width: 4; }
+.g-val { fill: none; stroke: var(--sodium); stroke-width: 4; transition: stroke-dashoffset .8s cubic-bezier(.2, .8, .2, 1); }
+.g-tick { stroke: var(--line-dim); stroke-width: 1; }
+.g-tick.major { stroke: var(--line); }
+.gauge-read {
+  position: absolute; inset: 0; margin: 0;
+  display: grid; place-content: center; grid-auto-flow: column; align-items: baseline;
+  font-family: var(--num); font-size: 2.4rem; font-weight: 600; color: var(--ink); line-height: 1;
+}
+.gauge-read small { font-size: .9rem; color: var(--line); margin-left: 2px; }
+.gauge-label {
+  position: absolute; left: 0; right: 0; bottom: 18px; margin: 0;
+  text-align: center; font-size: .75rem; letter-spacing: .3em; color: var(--line);
+}
+
+.stats { margin: 0; display: grid; gap: 6px; }
+.stats div { border-left: 1px solid var(--line-dim); padding-left: 10px; }
+.stats dt { font-size: .72rem; color: var(--line); letter-spacing: .15em; line-height: 1.4; }
+.stats dd { margin: 0; font-family: var(--num); font-size: 1.35rem; font-weight: 600; line-height: 1.15; }
+#reset { position: absolute; right: 28px; bottom: 22px; margin: 0; }
+
+/* ---- 狭い画面：地図を上、問題を下に ---- */
+@media (max-width: 860px) {
+  #app { grid-template-columns: 1fr; grid-template-areas: "bar" "quiz" "radar"; padding: 14px 14px 32px; gap: 14px; }
+  .brand-sub { display: none; }
+  #quiz { min-height: 0; padding: 18px 16px; }
+  #radar { padding: 14px; }
+  .hud { top: 14px; left: 14px; gap: 10px; }
+  .gauge-wrap { width: 96px; height: 96px; }
+  .gauge-read { font-size: 1.5rem; }
+  .gauge-label { bottom: 6px; font-size: .6rem; letter-spacing: .2em; }
+  .stats { gap: 2px; }
+  .stats dt { font-size: .62rem; }
+  .stats dd { font-size: 1rem; }
+  #reset { right: 16px; bottom: 12px; }
+  #question { font-size: 1.08rem; min-height: 5.4em; }
+}
+@media (max-width: 480px) {
+  #choices { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
