@@ -1,5 +1,5 @@
 'use strict';
-// レトロ風（チップチューン）のBGMと効果音。Web Audio API で波形から直接作っているので、外部の音源ファイルは使っていない。
+// レトロ風（チップチューン）のBGM（オリジナル3曲を2〜4分ごとにランダムで切り替え）と効果音。Web Audio API で波形から直接作っているので、外部の音源ファイルは使っていない。
 // 初期状態はBGM・SEともON。ただしブラウザの自動再生制限のため、実際に鳴り始めるのは最初のクリック・タップ・キー入力のあと。
 const Sound = (() => {
   const KEY = 'geoq-jp-sound';   // { bgm: bool, se: bool, bgmVol: 0-10, seVol: 0-10 }
@@ -15,7 +15,7 @@ const Sound = (() => {
   const gainOf = (kind) => BUS_MAX[kind] * Math.pow(state[kind + 'Vol'] / VOL_MAX, 2);
   const save = () => localStorage.setItem(KEY, JSON.stringify(state));
 
-  let ac = null, master, bgmBus, seBus, noiseBuf;
+  let ac = null, master, bgmBus, seBus, noiseBuf, waves = {};
   function ensure() {
     // ブラウザに閉じられていたら作り直す（BGMの予定時刻も新しい時計に合わせ直す）
     if (ac && ac.state === 'closed') { ac = null; if (seqTimer) { stopBgm(); needRestart = true; } }
@@ -29,6 +29,8 @@ const Sound = (() => {
     noiseBuf = ac.createBuffer(1, ac.sampleRate * 0.5, ac.sampleRate);
     const ch = noiseBuf.getChannelData(0);
     for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    // 幅の狭いパルス波（ファミコン風の細い音色）。最初に1回だけ作る
+    waves = { pulse25: pulseWave(0.25), pulse12: pulseWave(0.125) };
     if (needRestart) { needRestart = false; startBgm(); }
     return true;
   }
@@ -39,11 +41,20 @@ const Sound = (() => {
     if (ac && ac.state !== 'running' && ac.state !== 'closed' && !document.hidden) ac.resume().catch(() => {});
   }
   const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  // デューティ比 duty のパルス波をフーリエ級数（32倍音）で作る
+  function pulseWave(duty) {
+    const N = 32, re = new Float32Array(N), im = new Float32Array(N);
+    for (let n = 1; n < N; n++) {
+      re[n] = 2 / (n * Math.PI) * Math.sin(2 * Math.PI * n * duty);
+      im[n] = 2 / (n * Math.PI) * (1 - Math.cos(2 * Math.PI * n * duty));
+    }
+    return ac.createPeriodicWave(re, im);
+  }
 
   // 1音：矩形波・三角波などを短いエンベロープで鳴らす
   function tone(bus, type, midi, t, dur, vol = 1, slideTo = null) {
     const o = ac.createOscillator(), g = ac.createGain();
-    o.type = type;
+    if (waves[type]) o.setPeriodicWave(waves[type]); else o.type = type;
     o.frequency.setValueAtTime(hz(midi), t);
     if (slideTo !== null) o.frequency.exponentialRampToValueAtTime(hz(slideTo), t + dur);
     g.gain.setValueAtTime(0.0001, t);
@@ -68,38 +79,150 @@ const Sound = (() => {
     o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.16);
   }
 
-  // ---- BGM：8小節のオリジナル曲（Am - F - C - G 進行）を8分音符単位で繰り返す ----
-  const TEMPO = 132, STEP = 60 / TEMPO / 2;   // 8分音符の長さ（秒）
-  const LEAD = [
-    69, 72, 76, 72, 69, 0, 76, 74,   72, 0, 69, 72, 77, 76, 74, 72,
-    72, 76, 79, 76, 72, 0, 79, 77,   74, 0, 71, 74, 79, 77, 76, 74,
-    76, 0, 76, 77, 79, 0, 76, 72,    77, 0, 77, 76, 74, 72, 69, 72,
-    74, 0, 74, 76, 77, 79, 77, 74,   76, 0, 71, 68, 71, 0, 0, 0,
+  // ---- BGM：オリジナル曲3曲。どれも8小節を8分音符単位で繰り返す ----
+  // lead / bass の数値はMIDIノート番号（bass は小節の根音からの差）。0 は休み、H は直前の音をのばす。
+  // drums は1小節分（8分音符×8）の文字列で、x の位置で鳴らす。
+  const H = -1;
+  const SONGS = [
+    { // 1曲目：Am - F - C - G（もとからある曲。音は変えていない）
+      id: 'tabidachi', tempo: 132,
+      lead: [
+        69, 72, 76, 72, 69, 0, 76, 74,   72, 0, 69, 72, 77, 76, 74, 72,
+        72, 76, 79, 76, 72, 0, 79, 77,   74, 0, 71, 74, 79, 77, 76, 74,
+        76, 0, 76, 77, 79, 0, 76, 72,    77, 0, 77, 76, 74, 72, 69, 72,
+        74, 0, 74, 76, 77, 79, 77, 74,   76, 0, 71, 68, 71, 0, 0, 0,
+      ],
+      leadWave: 'square', leadVol: 0.5,
+      roots: [45, 41, 48, 43, 45, 41, 43, 40],          // A F C G A F G E
+      bassPat: [0, 12, 0, 12, 0, 12, 0, 12], bassVol: 0.9,
+      drums: { kick: 'x...x...', snare: '..x...x.', hat: 'xx.xxx.x' }, snareVol: 0.35, hatVol: 0.12,
+    },
+    { // 2曲目：D - Bm - G - A - D - F#m - G - A。明るく弾む旅の曲（25%パルス波）
+      id: 'hareru', tempo: 144,
+      lead: [
+        81, 0, 78, 81, 86, 0, 85, 86,    83, 0, 78, 74, 71, 74, 78, 0,
+        79, 0, 83, 86, 83, 0, 79, 83,    81, H, H, 76, 73, 76, 81, 0,
+        78, 0, 81, 78, 74, 0, 78, 81,    85, 0, 81, 78, 73, 0, 78, 81,
+        83, 81, 79, 83, 86, 0, 83, 79,   81, H, 76, 0, 73, 76, 79, 0,
+      ],
+      leadWave: 'pulse25', leadVol: 0.5,
+      roots: [50, 47, 43, 45, 50, 42, 43, 45],          // D B G A D F# G A
+      bassPat: [0, 12, 7, 12, 0, 12, 7, 12], bassVol: 0.85,
+      drums: { kick: 'x...x..x', snare: '..x...x.', hat: '.x.x.x..' }, snareVol: 0.3, hatVol: 0.1,
+    },
+    { // 3曲目：Em - C - G - D - Em - C - Am - B。ゆったりした凪の曲（三角波の主旋律＋細い分散和音）
+      id: 'nagi', tempo: 100,
+      lead: [
+        83, H, H, 81, 79, H, 78, 79,     76, H, H, H, 0, 72, 76, 79,
+        79, H, 74, 79, 83, H, 81, 79,    78, H, H, H, 0, 0, 74, 76,
+        79, H, H, 78, 76, H, 71, 76,     79, H, 76, 79, 84, H, 83, 81,
+        81, H, H, 79, 76, H, 72, 76,     75, H, H, H, 78, H, 71, H,
+      ],
+      leadWave: 'triangle', leadVol: 0.75,
+      roots: [40, 48, 43, 50, 40, 48, 45, 47],          // E C G D E C A B
+      bassPat: [0, H, H, 7, 12, H, 7, H], bassVol: 0.8,
+      arp: {
+        chords: [[64, 67, 71], [64, 67, 72], [62, 67, 71], [62, 66, 69],
+                 [64, 67, 71], [64, 67, 72], [64, 69, 72], [63, 66, 71]],
+        pat: [0, 1, 2, 1, 0, 1, 2, 1], wave: 'pulse12', vol: 0.2,
+      },
+      drums: { kick: 'x.....x.', snare: '....x...', hat: '..x...x.' }, snareVol: 0.18, hatVol: 0.08,
+    },
   ];
-  const ROOTS = [45, 41, 48, 43, 45, 41, 43, 40];   // 各小節のベース（A F C G A F G E）
-  let seqTimer = null, nextT = 0, step = 0;
+  const SWITCH_MIN = 120, SWITCH_MAX = 240;   // 曲を替えるまでの演奏時間（秒）。この範囲でランダム
+  const FADE_OUT = 3, FADE_IN = 2.5, GAP = 0.4;   // つなぎ目：フェードアウト → 少し間 → フェードイン
+  const pickTarget = () => SWITCH_MIN + Math.random() * (SWITCH_MAX - SWITCH_MIN);
+  // 今と違う曲をランダムに選ぶ（同じ曲が続かない）
+  const pickOther = (i) => (i + 1 + Math.floor(Math.random() * (SONGS.length - 1))) % SONGS.length;
+  let cur = Math.floor(Math.random() * SONGS.length);   // サイトを開いた最初の曲からランダム
+  let target = pickTarget(), played = 0;                // played は今の曲を実際に鳴らした秒数（止まっていた時間は数えない）
+
+  // 長さを H（のばし）の数から求める
+  function heldSteps(arr, i, len) {
+    let n = 1;
+    while (n < len && arr[(i + n) % len] === H) n++;
+    return n;
+  }
+  let seqTimer = null, nextT = 0, step = 0, voice = null, fadeEnd = null;
+  // 曲ごとの音量つまみ（フェードに使う）。BGM全体の音量 bgmBus の手前に入れる
+  function newVoice(t, fadeIn) {
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(1, t + fadeIn);
+    g.connect(bgmBus);
+    return g;
+  }
+  function dropVoice(g, delay) {
+    // 鳴り終わってから外す（すぐ外すと予約済みの音がブツッと切れる）
+    setTimeout(() => { try { g.disconnect(); } catch (_) {} }, delay * 1000);
+  }
+  function playStep(song, t, stp) {
+    const S = 60 / song.tempo / 2;   // 8分音符の長さ（秒）
+    const len = song.lead.length, i = stp % len;
+    const bar = Math.floor(stp / 8) % song.roots.length, beat = stp % 8;
+    const m = song.lead[i];
+    if (m > 0) {
+      const n = heldSteps(song.lead, i, len);
+      tone(voice, song.leadWave, m, t, n === 1 ? S * 0.85 : S * (n - 0.15), song.leadVol);
+    }
+    const b = song.bassPat[beat];
+    if (b !== null && b !== H) {
+      const n = heldSteps(song.bassPat, beat, 8);
+      tone(voice, 'triangle', song.roots[bar] + b, t, n === 1 ? S * 0.9 : S * (n - 0.1), song.bassVol);
+    }
+    if (song.arp) tone(voice, song.arp.wave, song.arp.chords[bar][song.arp.pat[beat]], t, S * 0.6, song.arp.vol);
+    const d = song.drums;
+    if (d.kick[beat] === 'x') kick(voice, t);
+    if (d.snare[beat] === 'x') noise(voice, t, 0.09, song.snareVol, 1800);
+    if (d.hat[beat] === 'x') noise(voice, t, 0.03, song.hatVol, 7000);
+    return S;
+  }
   function schedule() {
     // 止まっていた間に時計が進んでいたら、遅れた分をまとめて鳴らさず今から続ける
     if (nextT < ac.currentTime - 0.1) nextT = ac.currentTime + 0.05;
     while (nextT < ac.currentTime + 0.25) {
-      const bar = Math.floor(step / 8) % 8, beat = step % 8;
-      const m = LEAD[step % LEAD.length];
-      if (m) tone(bgmBus, 'square', m, nextT, STEP * 0.85, 0.5);
-      const root = ROOTS[bar];
-      tone(bgmBus, 'triangle', beat % 2 ? root + 12 : root, nextT, STEP * 0.9, 0.9);
-      if (beat === 0 || beat === 4) kick(bgmBus, nextT);
-      if (beat === 2 || beat === 6) noise(bgmBus, nextT, 0.09, 0.35, 1800);
-      else noise(bgmBus, nextT, 0.03, 0.12, 7000);
-      nextT += STEP; step++;
+      if (fadeEnd !== null && nextT >= fadeEnd) {
+        // フェードアウトが終わったので次の曲へ。少し間をあけてフェードイン
+        dropVoice(voice, 1);
+        nextT = Math.max(nextT, fadeEnd + GAP);
+        cur = pickOther(cur); target = pickTarget(); played = 0; step = 0; fadeEnd = null;
+        voice = newVoice(nextT, FADE_IN);
+        continue;
+      }
+      if (fadeEnd === null && played >= target && step % 8 === 0) {
+        // 決めた時間を過ぎたら、小節の頭からフェードアウトを始める（その間も今の曲は流れ続ける）
+        voice.gain.cancelScheduledValues(nextT);
+        voice.gain.setValueAtTime(1, nextT);
+        voice.gain.linearRampToValueAtTime(0, nextT + FADE_OUT);
+        fadeEnd = nextT + FADE_OUT;
+      }
+      const S = playStep(SONGS[cur], nextT, step);
+      nextT += S; step++; played += S;
     }
   }
   function startBgm() {
     if (seqTimer || !ensure()) return;
+    // フェードアウトの途中で止めていたら、そのまま次の曲から始める
+    if (fadeEnd !== null) { cur = pickOther(cur); target = pickTarget(); played = 0; fadeEnd = null; }
     nextT = ac.currentTime + 0.05; step = 0;
+    voice = newVoice(nextT, 0.6);
     schedule();
     seqTimer = setInterval(schedule, 60);
   }
-  function stopBgm() { clearInterval(seqTimer); seqTimer = null; }
+  function stopBgm() {
+    clearInterval(seqTimer); seqTimer = null;
+    if (voice) {
+      // 予約済みの音を短く絞ってから外す
+      if (ac && ac.state !== 'closed') {
+        const t = ac.currentTime;
+        voice.gain.cancelScheduledValues(t);
+        voice.gain.setValueAtTime(voice.gain.value, t);
+        voice.gain.linearRampToValueAtTime(0, t + 0.05);
+      }
+      dropVoice(voice, 0.3);
+      voice = null;
+    }
+  }
 
   // ---- 効果音 ----
   let lastType = 0;
@@ -224,5 +347,7 @@ const Sound = (() => {
     // 一部のブラウザは bfcache から戻ると visibilitychange が来ないので pageshow でも再開する
     addEventListener('pageshow', () => { if (ac && (state.bgm || state.se)) wake(); });
   }
-  return { bind, bindVolume, se };
+  // 確認用：今の曲と切り替えまでの残り（画面には出さない）
+  const bgmInfo = () => ({ song: SONGS[cur].id, played, target, fading: fadeEnd !== null });
+  return { bind, bindVolume, se, bgmInfo };
 })();
