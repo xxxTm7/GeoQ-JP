@@ -1,219 +1,159 @@
-/* 上空から見た日本
-   画面全体が「地球を見下ろす窓」。海と雲はゆっくり動き、問題は窓の手前に浮かぶガラスの板に出す。
-   正解した都道府県は金色に光って残る。 */
+/* 上空から見た日本（ドット絵）
+   背景は低解像度キャンバスを拡大した 1ドット=3px の絵。毎秒6回だけ描き直す。
+   手前のUIもドット絵のウィンドウに合わせ、ぼかし・影・なめらかなアニメーションは使わない。 */
 :root {
-  --deep: #05182b;       /* 外洋 */
-  --sea: #0b3557;        /* 海 */
-  --shallow: #2f8db0;    /* 浅瀬 */
-  --glass: rgba(6, 22, 38, .72);
-  --edge: rgba(190, 225, 245, .18);
-  --ink: #eef5f8;
-  --muted: #a8c2d0;
-  --gold: #ffcd57;       /* 点灯・正解 */
-  --coral: #ff7f6e;      /* 不正解 */
-  --sans: 'Zen Kaku Gothic New', system-ui, sans-serif;
-  --num: 'Chakra Petch', 'Zen Kaku Gothic New', sans-serif;
-  --tex-cloud: none; --tex-cloud-shadow: none; --tex-haze: none; --tex-wave: none;
+  --night: #0c2242;
+  --panel: #0e1e36;
+  --panel-2: #16304f;
+  --line: #8fc0dc;       /* 枠線 */
+  --line-dim: #3f6488;
+  --ink: #f2f6f8;
+  --muted: #a9c3d4;
+  --gold: #ffce54;
+  --coral: #ff7868;
+  --dot: 'DotGothic16', 'MS Gothic', monospace;
 }
 
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
   min-height: 100vh;
-  background: var(--deep);
+  background: var(--night);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--dot);
   font-size: 16px;
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
-/* ================= 背景：地球 ================= */
+/* ---- 背景：ドット絵の地球 ---- */
 #earth { position: fixed; inset: 0; overflow: hidden; }
-#earth > div { position: absolute; }
-
-.ocean {
-  inset: 0;
-  background:
-    radial-gradient(ellipse 70% 60% at 68% 42%, rgba(38, 110, 150, .55), transparent 70%),
-    linear-gradient(160deg, #0d3f64 0%, var(--sea) 45%, var(--deep) 100%);
+#map {
+  display: block;
+  width: 100vw; height: 100vh;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
-
-/* 波：横すじのテクスチャを2枚、逆方向にゆっくり流して干渉させる。
-   アニメーションは transform だけで行い、タイル1枚分動いたら継ぎ目なくループする */
-.waves {
-  top: -420px; left: -700px; right: 0; bottom: 0;
-  background-image: var(--tex-wave);
-  background-size: 700px 420px;
-  opacity: .8;
-  will-change: transform;
-  animation: wave-a 38s linear infinite;
-}
-.waves-2 { top: -300px; left: 0; right: -520px; background-size: 520px 300px; opacity: .6; animation: wave-b 29s linear infinite; }
-@keyframes wave-a { to { transform: translate3d(700px, 420px, 0); } }
-@keyframes wave-b { to { transform: translate3d(-520px, 300px, 0); } }
-
-.map-wrap {
-  top: 0; bottom: 0; right: 0; left: 36%;
-  display: grid; place-items: center;
-  padding: 3vh 3vw;
-}
-#map { width: 100%; height: 100%; max-height: 94vh; overflow: visible; }
-
-.shallows path { fill: var(--shallow); opacity: .55; }
-.pref { fill: url(#landGrad); stroke: rgba(30, 50, 25, .55); stroke-width: .7; stroke-linejoin: round; transition: fill .3s; }
-.pref:hover { fill: #a6b886; }
-.pref.lost { fill: var(--coral); }
-.lit-layer path {
-  fill: var(--gold); stroke: #fff2c4; stroke-width: .8;
-  filter: url(#glow);
-  animation: lit-in .8s ease-out both;
-}
-@keyframes lit-in { from { opacity: 0; } }
-.inset-frame { fill: rgba(5, 24, 43, .25); stroke: rgba(190, 225, 245, .35); stroke-dasharray: 5 5; }
-.inset-label { fill: rgba(220, 238, 248, .7); font-family: var(--sans); font-size: 15px; }
-
-.reticle { pointer-events: none; }
-.reticle path { fill: none; stroke: var(--gold); stroke-width: 3; }
-.reticle.ng path { stroke: var(--coral); }
-.reticle text {
-  paint-order: stroke; stroke: rgba(5, 24, 43, .85); stroke-width: 5px;
-  fill: var(--gold); font-family: var(--num); font-size: 15px; letter-spacing: .14em;
-}
-.reticle .r-name { font-family: var(--sans); font-weight: 700; font-size: 20px; letter-spacing: 0; }
-.reticle.ng text { fill: var(--coral); }
-.reticle .r-inner { transform-box: fill-box; transform-origin: center; animation: lock .6s cubic-bezier(.2, .8, .2, 1) both; }
-@keyframes lock { from { transform: scale(3) rotate(45deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
-
-/* 雲：偏西風に合わせて西から東へ流す。低い雲（影つき）と高い薄雲で速さを変える */
-.clouds, .cloud-shadow {
-  top: -10%; bottom: -10%; left: -900px; right: 0;
-  background-image: var(--tex-cloud);
-  background-size: 900px 900px;
+/* キャンバスは画面サイズを3で割って切り上げているので、はみ出した分は切る */
+#target-label {
+  position: absolute; margin: 0;
+  display: flex; flex-direction: column; line-height: 1.3;
+  padding: 4px 8px;
+  background: var(--panel);
+  border: 3px solid var(--gold);
   pointer-events: none;
-  will-change: transform;
-  animation: drift 160s linear infinite;
 }
-.clouds { opacity: .5; }
-.cloud-shadow {
-  top: calc(-10% + 22px); left: calc(-900px + 14px);
-  background-image: var(--tex-cloud-shadow);
-}
-.clouds-high {
-  left: -1400px;
-  background-image: var(--tex-haze);
-  background-size: 1400px 700px;
-  opacity: .5;
-  animation: drift-high 240s linear infinite;
-}
-@keyframes drift { to { transform: translate3d(900px, 0, 0); } }
-@keyframes drift-high { to { transform: translate3d(1400px, 0, 0); } }
+#target-label span { font-size: .75rem; letter-spacing: .15em; color: var(--gold); }
+#target-label strong { font-weight: normal; font-size: 1.05rem; }
+#target-label.ng { border-color: var(--coral); }
+#target-label.ng span { color: var(--coral); }
+#target-label[hidden] { display: none; }
 
-/* 大気：周縁を暗くし、上辺に薄い大気の光 */
-.atmosphere {
-  inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 120% 90% at 65% 50%, transparent 55%, rgba(2, 8, 18, .75) 100%),
-    linear-gradient(180deg, rgba(120, 190, 255, .18), transparent 18%);
+/* ---- ドット絵のウィンドウ ----
+   角を1段欠いた枠を clip-path と二重の枠線で作る */
+.card, #choices button, .cmd:not(.ghost), .tag {
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
 }
 
-/* ================= 手前のUI ================= */
 #app {
   position: relative; z-index: 1;
-  width: min(560px, 40vw);
-  margin-left: max(24px, 3vw);
-  padding: 22px 0 40px;
-  display: flex; flex-direction: column; gap: 16px;
+  width: min(560px, 37vw);
+  margin-left: max(18px, 3vw);
+  padding: 18px 0 40px;
+  display: flex; flex-direction: column; gap: 14px;
 }
 
-.bar { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-.brand { margin: 0; font-family: var(--num); font-weight: 600; font-size: 1.7rem; letter-spacing: .06em; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
-.orbit { margin: 0; font-size: .82rem; color: var(--muted); text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
-.orbit span { font-family: var(--num); }
+.bar { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.brand {
+  margin: 0; font-weight: normal; font-size: 1.9rem; letter-spacing: .04em;
+  color: var(--gold);
+  text-shadow: 3px 3px 0 #5a3a08;
+}
+.orbit {
+  margin: 0; font-size: .8rem; color: var(--ink);
+  background: var(--panel); padding: 0 8px;
+}
 
 .card {
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  backdrop-filter: blur(14px) saturate(1.2);
-  border: 1px solid var(--edge);
-  border-radius: 18px;
-  padding: 24px 26px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+  background: var(--panel);
+  border: 3px solid var(--line);
+  box-shadow: inset 0 0 0 3px var(--panel-2);
+  padding: 22px 24px;
 }
-.card.small { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; border-radius: 14px; }
+.card.small { padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; }
 
-.log-head { margin: 0 0 12px; display: flex; gap: 10px; align-items: center; font-family: var(--num); font-size: .85rem; color: var(--muted); letter-spacing: .1em; }
-.tag { font-family: var(--sans); font-size: .75rem; letter-spacing: .05em; color: var(--ink); background: rgba(190, 225, 245, .12); border-radius: 99px; padding: 0 10px; }
+.log-head { margin: 0 0 10px; display: flex; gap: 10px; align-items: center; font-size: .85rem; color: var(--muted); }
+.tag { font-size: .78rem; color: var(--night); background: var(--line); padding: 0 10px; }
 .tag:empty { display: none; }
 
-#question { margin: 0 0 20px; min-height: 5.4em; font-size: 1.22rem; font-weight: 500; line-height: 1.75; white-space: pre-wrap; cursor: pointer; }
+#question { margin: 0 0 18px; min-height: 5.4em; font-size: 1.2rem; line-height: 1.75; white-space: pre-wrap; cursor: pointer; }
 #question.typing::after {
-  content: ''; display: inline-block; width: .5em; height: 1.05em; margin-left: 2px; vertical-align: -0.15em;
-  background: var(--gold); animation: blink .8s steps(1) infinite;
+  content: ''; display: inline-block; width: .55em; height: 1em; margin-left: 2px; vertical-align: -0.1em;
+  background: var(--gold); animation: blink 1s steps(1) infinite;
 }
 @keyframes blink { 50% { opacity: 0; } }
 
 #choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 #choices button {
-  display: flex; align-items: center; gap: 12px;
-  min-height: 54px; padding: 10px 14px;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 52px; padding: 8px 12px;
   font: inherit; font-size: 1.04rem; text-align: left; color: var(--ink);
-  background: rgba(190, 225, 245, .07);
-  border: 1px solid var(--edge); border-radius: 12px;
-  cursor: pointer; transition: background-color .15s, border-color .15s;
+  background: var(--panel-2);
+  border: 3px solid var(--line-dim);
+  cursor: pointer;
 }
 #choices button .key {
   flex: none; width: 24px; height: 24px; display: inline-grid; place-items: center;
-  font-family: var(--num); font-size: .8rem; color: var(--muted);
-  border: 1px solid var(--edge); border-radius: 50%;
+  font-size: .85rem; color: var(--night); background: var(--line-dim);
 }
-#choices button:hover:not(:disabled) { background: rgba(190, 225, 245, .16); border-color: rgba(190, 225, 245, .4); }
-#choices button:disabled { cursor: default; opacity: .45; }
-#choices button.correct { opacity: 1; border-color: var(--gold); background: rgba(255, 205, 87, .16); }
-#choices button.correct .key { border-color: var(--gold); color: var(--gold); }
-#choices button.wrong { opacity: 1; border-color: var(--coral); background: rgba(255, 127, 110, .14); }
-#choices button.wrong .key { border-color: var(--coral); color: var(--coral); }
+#choices button:hover:not(:disabled) { border-color: var(--line); background: #1d3b60; }
+#choices button:hover:not(:disabled) .key { background: var(--line); }
+#choices button:disabled { cursor: default; color: #6f8aa0; }
+#choices button.correct { color: var(--ink); border-color: var(--gold); background: #3b3518; }
+#choices button.correct .key { background: var(--gold); }
+#choices button.wrong { color: var(--ink); border-color: var(--coral); background: #3b1d1d; }
+#choices button.wrong .key { background: var(--coral); }
 
-#feedback { margin-top: 18px; }
-#result { margin: 0; font-weight: 700; font-size: 1.08rem; }
+#feedback { margin-top: 16px; }
+#result { margin: 0; font-size: 1.15rem; }
 #result.ok { color: var(--gold); }
 #result.ng { color: var(--coral); }
 #explanation { margin: 6px 0 0; color: var(--muted); font-size: .95rem; }
-#detail { margin-top: 10px; }
-#detail p { margin: 0 0 .7em; font-size: .96rem; line-height: 1.85; }
-#figure { margin: 14px 0 4px; border-radius: 12px; overflow: hidden; background: rgba(0, 0, 0, .3); }
+#detail { margin-top: 8px; }
+#detail p { margin: 0 0 .7em; font-size: .97rem; line-height: 1.85; }
+#figure { margin: 14px 0 4px; border: 3px solid var(--line-dim); background: #071223; }
 #figure[hidden] { display: none; }
 #photo { display: block; width: 100%; height: auto; max-height: 320px; object-fit: cover; }
-#figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 12px; font-size: .82rem; color: var(--muted); }
+#figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 6px 10px; font-size: .82rem; color: var(--muted); }
 #credit { font-size: .72rem; }
-#credit a { color: inherit; text-underline-offset: 2px; }
+#credit a { color: inherit; }
 #credit a:hover { color: var(--ink); }
 
 .cmd {
-  margin-top: 18px;
-  font: inherit; font-weight: 700; font-size: .95rem;
-  color: #1b1405; background: var(--gold);
-  border: 0; border-radius: 99px; padding: 10px 28px;
+  margin-top: 16px;
+  font: inherit; font-size: 1rem;
+  color: #2a1a00; background: var(--gold);
+  border: 0; padding: 8px 26px;
+  box-shadow: inset -3px -3px 0 #c8902a, inset 3px 3px 0 #fff0b8;
   cursor: pointer;
 }
-.cmd:hover { background: #ffe08f; }
-.cmd.ghost { margin: 0; padding: 4px 0; font-weight: 400; font-size: .8rem; color: var(--muted); background: none; text-decoration: underline; text-underline-offset: 3px; border-radius: 0; }
+.cmd:hover { background: #ffe08a; }
+.cmd:active { box-shadow: inset 3px 3px 0 #c8902a; }
+.cmd.ghost { margin: 0; padding: 2px 0; font-size: .8rem; color: var(--muted); background: none; box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
 .cmd.ghost:hover { color: var(--coral); }
 
-.stats { margin: 0; display: flex; gap: 26px; }
-.stats dt { font-size: .72rem; color: var(--muted); letter-spacing: .1em; line-height: 1.3; }
-.stats dd { margin: 0; font-family: var(--num); font-weight: 600; font-size: 1.4rem; line-height: 1.2; }
-.stats dd small { font-size: .8rem; color: var(--muted); margin-left: 1px; }
+.stats { margin: 0; display: flex; gap: 24px; }
+.stats dt { font-size: .72rem; color: var(--muted); line-height: 1.3; }
+.stats dd { margin: 0; font-size: 1.4rem; line-height: 1.2; }
+.stats dd small { font-size: .8rem; color: var(--muted); }
 
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
-/* ================= 狭い画面 =================
-   地図は上半分に見せ、問題カードはその下から始めてスクロールで地図の上に重なる */
+/* ---- 狭い画面：地図は上62%、カードはその下から始まりスクロールで重なる ---- */
 @media (max-width: 860px) {
-  .map-wrap { left: 0; bottom: auto; height: 62vh; padding: 56px 8px 8px; }
-  #map { max-height: none; }
-  #app { width: auto; margin: 0 12px; padding-top: 14px; }
+  #app { width: auto; margin: 0 10px; padding-top: 12px; }
   .bar { margin-bottom: 46vh; }
-  .card { padding: 18px 16px; border-radius: 16px; }
+  .card { padding: 16px 14px; }
   #question { font-size: 1.08rem; min-height: 4.2em; }
   .stats { gap: 16px; }
   .stats dd { font-size: 1.15rem; }
@@ -223,5 +163,5 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; }
 }

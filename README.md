@@ -7,22 +7,22 @@
 - 4択で解答（選択肢の並びは毎回シャッフル）
 - 全問を出し切るまで同じ問題は出ない、ランダム出題
 - 正解数・解答数を `localStorage` に記録（「記録をリセット」で消去）
-- 上空から日本を見下ろしたデザイン。海の波と雲（西から東へ流れる）がアニメーションする。動きを減らす設定（prefers-reduced-motion）のときは止まる
+- 上空から日本を見下ろしたドット絵のデザイン。低解像度キャンバス（1ドット=3px）に描き、海の波・波打ち際・雲（西から東へ流れる）を毎秒6回だけ描き直す。動きを減らす設定（prefers-reduced-motion）のときやタブが非表示のときは止まる
 - 正解した問題の都道府県が日本地図上で金色に点灯し、蓄積される（`localStorage` の `geoq-jp-lit`）
 - 解答後に詳しい解説と関連画像を表示（画像には撮影者・ライセンス・出典ページへのリンクを表示）
 - キーボードの 1〜4 で選択肢を選べる
 
 ## 素材の出典とライセンス
-- **日本地図**：[Natural Earth](https://www.naturalearthdata.com/) 1:10m Cultural Vectors「Admin 1 – States, Provinces」から都道府県境を抽出し、簡略化して SVG パスに変換したもの（`japan-map.js`）。Natural Earth のデータはパブリックドメイン。奄美・沖縄は左上の枠内に移動して表示し、小笠原諸島・大東諸島などの遠隔の島は省略している。
+- **日本地図**：[Natural Earth](https://www.naturalearthdata.com/) 1:10m Cultural Vectors「Admin 1 – States, Provinces」から都道府県境を抽出し、簡略化して SVG パスに変換したもの（`japan-map.js`）。表示時にドット絵へラスタライズしている。Natural Earth のデータはパブリックドメイン。奄美・沖縄は左上の枠内に移動して表示し、小笠原諸島・大東諸島などの遠隔の島は省略している。
 - **写真**：すべて [Wikimedia Commons](https://commons.wikimedia.org/) の画像を直接読み込んでいる（ファイルは同梱していない）。撮影者とライセンス（CC BY / CC BY-SA / CC0）は `data/questions.json` の `image` に記録し、画面にも表示している。
-- **雲・波**：`effects.js` がノイズから自前で生成している（外部素材なし）。
-- **フォント**：Google Fonts の Chakra Petch と Zen Kaku Gothic New（いずれも SIL Open Font License 1.1）。
+- **雲・波・地表の模様**：`pixel-earth.js` がノイズから自前で生成している（外部素材なし）。
+- **フォント**：Google Fonts の DotGothic16（SIL Open Font License 1.1）。
 
 ## ファイル構成
 ```
 index.html          画面
-style.css           スタイル（地球の背景・海と雲のアニメーション含む）
-effects.js          雲と波のテクスチャを起動時に生成（外部画像なし）
+style.css           スタイル
+pixel-earth.js      ドット絵の地図・海・雲の描画とアニメーション
 prefectures.js      都道府県名（JISコード→名前）
 japan-map.js        都道府県境の SVG パス（Natural Earth から生成）
 app.js              出題・表示・記録・地図・ゲージのロジック

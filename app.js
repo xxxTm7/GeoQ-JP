@@ -4,7 +4,6 @@ const QUESTIONS_URL = 'data/questions.json';
 const STORAGE_KEY = 'geoq-jp-score';    // { correct, answered }（従来どおり）
 const MAP_KEY = 'geoq-jp-lit';          // 点灯済み都道府県コードの配列
 const TYPE_INTERVAL_MS = 60;            // 1文字あたりの表示間隔
-const SVG_NS = 'http://www.w3.org/2000/svg';
 
 const el = {
   correct: document.getElementById('correct'),
@@ -19,6 +18,7 @@ const el = {
   explanation: document.getElementById('explanation'),
   next: document.getElementById('next'),
   map: document.getElementById('map'),
+  targetLabel: document.getElementById('target-label'),
   detail: document.getElementById('detail'),
   figure: document.getElementById('figure'),
   photo: document.getElementById('photo'),
@@ -66,104 +66,40 @@ function shuffle(arr) { // Fisher-Yates
   }
   return a;
 }
-function svg(tag, attrs = {}, parent) {
-  const n = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-  if (parent) parent.appendChild(n);
-  return n;
-}
 
-// ---- 地図 ----
-const prefNodes = new Map(); // code -> <path>
-let reticleLayer = null;
-let litLayer = null;
-
-function buildMap() {
-  el.map.setAttribute('viewBox', MAP_VIEWBOX);
-  el.map.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-  const defs = svg('defs', {}, el.map);
-
-  // 点灯した県の光
-  const f = svg('filter', { id: 'glow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
-  svg('feGaussianBlur', { stdDeviation: '5', result: 'b' }, f);
-  const m = svg('feMerge', {}, f);
-  svg('feMergeNode', { in: 'b' }, m);
-  svg('feMergeNode', { in: 'SourceGraphic' }, m);
-
-  // 沿岸の浅瀬：陸地をぼかして明るい青で敷く
-  const sh = svg('filter', { id: 'shallow', x: '-10%', y: '-10%', width: '120%', height: '120%' }, defs);
-  svg('feMorphology', { operator: 'dilate', radius: '3', result: 'd' }, sh);
-  svg('feGaussianBlur', { in: 'd', stdDeviation: '7' }, sh);
-
-  // 地表の起伏感：静的なノイズで陸地にムラを付ける（アニメーションしない）
-  const t = svg('filter', { id: 'terrain', x: '0', y: '0', width: '100%', height: '100%' }, defs);
-  svg('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.035', numOctaves: '4', seed: '3', result: 'n' }, t);
-  svg('feColorMatrix', { in: 'n', type: 'matrix', values: '0 0 0 0 0.08  0 0 0 0 0.14  0 0 0 0 0.04  0 0 0 -1.1 0.78', result: 'shade' }, t);
-  svg('feComposite', { in: 'shade', in2: 'SourceGraphic', operator: 'in', result: 'shadeIn' }, t);
-  const tm = svg('feMerge', {}, t);
-  svg('feMergeNode', { in: 'SourceGraphic' }, tm);
-  svg('feMergeNode', { in: 'shadeIn' }, tm);
-
-  // 北は寒色寄り、南は緑の濃いグラデーション
-  const [vx, vy, vw, vh] = MAP_VIEWBOX.split(' ').map(Number);
-  const g = svg('linearGradient', { id: 'landGrad', gradientUnits: 'userSpaceOnUse', x1: 0, y1: vy, x2: 0, y2: vy + vh }, defs);
-  svg('stop', { offset: '0', 'stop-color': '#9aa888' }, g);
-  svg('stop', { offset: '.35', 'stop-color': '#6f8d55' }, g);
-  svg('stop', { offset: '1', 'stop-color': '#3f7a3e' }, g);
-
-  // 奄美・沖縄のインセット枠
-  const I = MAP_INSET;
-  svg('rect', { class: 'inset-frame', x: I.x, y: I.y, width: I.w, height: I.h, rx: 6 }, el.map);
-  svg('text', { class: 'inset-label', x: I.x + 10, y: I.y + 22 }, el.map).textContent = '奄美・沖縄（位置を移動して表示）';
-
-  const all = Object.keys(PREF_PATHS).map(Number);
-  const shallows = svg('g', { class: 'shallows', filter: 'url(#shallow)', 'aria-hidden': 'true' }, el.map);
-  for (const code of all) svg('path', { d: PREF_PATHS[code] }, shallows);
-
-  const land = svg('g', { class: 'land', filter: 'url(#terrain)' }, el.map);
-  for (const code of all) {
-    const path = svg('path', { class: 'pref', d: PREF_PATHS[code], 'data-code': code }, land);
-    svg('title', {}, path).textContent = PREF_NAMES[code];
-    prefNodes.set(code, path);
-  }
-  // 点灯した県は地形フィルタの外に重ねて描く（光をはっきり見せるため）
-  litLayer = svg('g', { class: 'lit-layer', 'aria-hidden': 'true' }, el.map);
-  reticleLayer = svg('g', { 'aria-hidden': 'true' }, el.map);
-}
-
+// ---- 地図（ドット絵の描画は pixel-earth.js） ----
 function renderLit() {
-  litLayer.innerHTML = '';
-  for (const code of [...lit].sort((x, y) => x - y)) {
-    if (PREF_PATHS[code]) svg('path', { class: 'lit', d: PREF_PATHS[code] }, litLayer);
-  }
+  PixelEarth.setLit(lit);
   el.lit.textContent = lit.size;
 }
 
-// 解答した都道府県にロックオン表示を出す
+// 照準の横に都道府県名のラベルを出す（文字だけは DOM で描く）
+let labelState = null;
+function placeLabel() {
+  const a = PixelEarth.targetAnchor();
+  if (!labelState || !a) { el.targetLabel.hidden = true; return; }
+  const toLeft = a.right + 160 > a.viewW;
+  el.targetLabel.style.left = toLeft ? 'auto' : `${a.right}px`;
+  el.targetLabel.style.right = toLeft ? `${a.viewW - a.left + 12}px` : 'auto';
+  el.targetLabel.style.top = `${a.top}px`;
+  el.targetLabel.hidden = false;
+}
 function showReticle(code, ok) {
-  reticleLayer.innerHTML = '';
-  const node = prefNodes.get(code);
-  if (!node) return;
-  const bb = node.getBBox();
-  // 小さい県でも照準が見えるよう最小サイズを確保
-  const size = Math.max(bb.width, bb.height, 36);
-  const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
-  const L = cx - size / 2 - 8, T = cy - size / 2 - 8, R = cx + size / 2 + 8, B = cy + size / 2 + 8, s = 12;
-  const r = svg('g', { class: `reticle${ok ? '' : ' ng'}` }, reticleLayer);
-  const inner = svg('g', { class: 'r-inner' }, r);
-  svg('path', {
-    d: `M${L},${T + s}V${T}H${L + s} M${R - s},${T}H${R}V${T + s} M${R},${B - s}V${B}H${R - s} M${L + s},${B}H${L}V${B - s}`,
-  }, inner);
-  const [vx, , vw] = MAP_VIEWBOX.split(' ').map(Number);
-  const right = R + 140 < vx + vw;
-  const tx = right ? R + 8 : L - 8, anchor = right ? 'start' : 'end';
-  svg('text', { x: tx, y: T + 12, 'text-anchor': anchor }, r).textContent = ok ? 'LOCKED' : 'MISSED';
-  svg('text', { x: tx, y: T + 32, 'text-anchor': anchor, class: 'r-name' }, r).textContent = PREF_NAMES[code];
-  if (!ok && !lit.has(code)) node.classList.add('lost');
+  labelState = { code, ok };
+  el.targetLabel.className = ok ? 'ok' : 'ng';
+  el.targetLabel.innerHTML = '';
+  const s = document.createElement('span');
+  s.textContent = ok ? 'LOCK ON' : 'MISS';
+  const n = document.createElement('strong');
+  n.textContent = PREF_NAMES[code];
+  el.targetLabel.append(s, n);
+  PixelEarth.setTarget(code, ok);
+  placeLabel();
 }
 function clearReticle() {
-  if (reticleLayer) reticleLayer.innerHTML = '';
-  for (const n of prefNodes.values()) n.classList.remove('lost');
+  labelState = null;
+  PixelEarth.setTarget(null);
+  placeLabel();
 }
 
 function renderScore() {
@@ -324,7 +260,7 @@ tick();
 setInterval(tick, 1000);
 
 // ---- 起動 ----
-buildMap();
+PixelEarth.init(el.map, { onFrame: () => { if (labelState) placeLabel(); } });
 renderLit();
 renderScore();
 

@@ -6,22 +6,14 @@
   <title>GeoQ-JP 地名クイズ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <!-- 背景：上空から見た日本 -->
   <div id="earth">
-    <div class="ocean" aria-hidden="true"></div>
-    <div class="waves" aria-hidden="true"></div>
-    <div class="waves waves-2" aria-hidden="true"></div>
-    <div class="map-wrap">
-      <svg id="map" role="img" aria-label="正解した都道府県が点灯する日本地図"></svg>
-    </div>
-    <div class="cloud-shadow" aria-hidden="true"></div>
-    <div class="clouds" aria-hidden="true"></div>
-    <div class="clouds clouds-high" aria-hidden="true"></div>
-    <div class="atmosphere" aria-hidden="true"></div>
+    <canvas id="map" role="img" aria-label="上空から見た日本のドット絵地図。正解した都道府県が金色に点灯する"></canvas>
+    <p id="target-label" hidden></p>
   </div>
 
   <main id="app">
@@ -55,9 +47,9 @@
       <button id="reset" type="button" class="cmd ghost">記録をリセット</button>
     </section>
   </main>
-  <script src="effects.js"></script>
   <script src="prefectures.js"></script>
   <script src="japan-map.js"></script>
+  <script src="pixel-earth.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
