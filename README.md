@@ -20,7 +20,7 @@
 ## 素材の出典とライセンス
 - **日本地図**：[Natural Earth](https://www.naturalearthdata.com/) 1:10m Cultural Vectors「Admin 1 – States, Provinces」から都道府県境を抽出し、簡略化して SVG パスに変換したもの（`japan-map.js`）。表示時にドット絵へラスタライズしている。Natural Earth のデータはパブリックドメイン。奄美・沖縄は左上の枠内に移動して表示し、小笠原諸島・大東諸島などの遠隔の島は省略している。
 - **周辺国の陸地**：Natural Earth「Admin 0 – Countries」から日本以外の陸地を切り出し（日本の周辺は 1:10m、その外側は 1:50m。どの画面サイズでも陸地が切れないよう東経60〜180度・南緯5〜北緯75度を収録）、日本地図と同じ投影で SVG パスにしたもの（`foreign-map.js`）。国境は描かず、背景の陸地として一色で表示している。
-- **写真**：すべて [Wikimedia Commons](https://commons.wikimedia.org/) の画像を直接読み込んでいる（ファイルは同梱していない）。撮影者とライセンス（CC BY / CC BY-SA / CC0）は `data/questions.json` の `image` に記録し、画面にも表示している。
+- **写真**：すべて [Wikimedia Commons](https://commons.wikimedia.org/) の画像を直接読み込んでいる（ファイルは同梱していない）。撮影者とライセンス（CC BY / CC BY-SA / CC0 / パブリックドメインなど）は `data/questions.json` の `image` に記録し、画面にも表示している。
 - **雲・波・地表の模様**：`pixel-earth.js` がノイズから自前で生成している（外部素材なし）。
 - **フォント**：Google Fonts の DotGothic16（SIL Open Font License 1.1）。
 
@@ -60,6 +60,17 @@ data/questions.json 問題データ
 ```
 
 新しい地名を `answer` や `choices` に使ったら、`readings.js` にその読みを追加する（未登録の地名はふりがな無しで表示される）。
+
+## ブラウザに保存するデータ（更新しても引き継ぐ）
+成績などは `localStorage` に保存している。サイトを更新しても以前のデータを読めるよう、次のキーと形式は変えない。変える必要があるときは、旧形式から新形式へ移す処理を入れ、旧形式のデータを入れた状態で読み込めることを確認してから公開する。
+
+| キー | 形式 | 備考 |
+|---|---|---|
+| `geoq-jp-score` | `{ correct, answered, points }` | `points` はポイント導入前の記録には無い（0 として読む） |
+| `geoq-jp-lit` | 点灯した都道府県の JIS コードの配列 | 1〜47 以外は無視 |
+| `geoq-jp-sound` | `{ bgm, se, bgmVol, seVol }` | `bgmVol`・`seVol` が無い古い設定は 5 として読む |
+
+問題の追加・削除・並べ替えはこれらのデータに影響しない（問題 ID は保存していない）。
 
 ## ローカルでの確認
 `fetch` で JSON を読むため、`file://` で直接開くと読み込みに失敗する。HTTP サーバー経由で開く。

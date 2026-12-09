@@ -5647,5 +5647,1274 @@
       "licenseUrl": "https://commons.wikimedia.org/wiki/File:Kangien1.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Kangien1.jpg"
     }
+  },
+  {
+    "id": 208,
+    "category": "産業",
+    "difficulty": "easy",
+    "question": "リンゴの生産量が全国1位で、岩木山のふもとなどにリンゴ畑が広がる都道府県はどこ？",
+    "answer": "青森県",
+    "pref": 2,
+    "choices": [
+      "長野県",
+      "岩手県",
+      "山形県"
+    ],
+    "explanation": "リンゴの生産量が全国1位なのは青森県です。",
+    "detail": [
+      "青森県では津軽地方を中心にリンゴが栽培されています。",
+      "県西部にそびえる岩木山のふもとには、広いリンゴ畑が広がっています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Apple_orchard_and_Mt._Iwaki%2C_autumn_2018.jpg/960px-Apple_orchard_and_Mt._Iwaki%2C_autumn_2018.jpg",
+      "alt": "岩木山のふもとのリンゴ畑",
+      "caption": "岩木山のふもとのリンゴ畑",
+      "author": "掬茶",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Apple_orchard_and_Mt._Iwaki%2C_autumn_2018.jpg"
+    }
+  },
+  {
+    "id": 209,
+    "category": "地理",
+    "difficulty": "easy",
+    "question": "隣接する都道府県の数が8つで、47都道府県の中で最も多い本州中部の内陸県はどこ？",
+    "answer": "長野県",
+    "pref": 20,
+    "choices": [
+      "岐阜県",
+      "埼玉県",
+      "山梨県"
+    ],
+    "explanation": "8つの県と接している長野県が、隣接する都道府県の数で全国最多です。",
+    "detail": [
+      "長野県は群馬県・埼玉県・山梨県・静岡県・愛知県・岐阜県・富山県・新潟県の8県と接しています。",
+      "海に面していない内陸県で、面積は北海道・岩手県・福島県に次いで全国4位です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/%E7%A7%8B%E3%81%AE%E4%B8%8A%E9%AB%98%E5%9C%B0_%28Kamikochi_in_autumn%29_24_Oct%2C_2011_-_panoramio.jpg/960px-%E7%A7%8B%E3%81%AE%E4%B8%8A%E9%AB%98%E5%9C%B0_%28Kamikochi_in_autumn%29_24_Oct%2C_2011_-_panoramio.jpg",
+      "alt": "秋の上高地（長野県松本市）",
+      "caption": "秋の上高地（長野県松本市）",
+      "author": "Hiroaki Kaneko",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%A7%8B%E3%81%AE%E4%B8%8A%E9%AB%98%E5%9C%B0_%28Kamikochi_in_autumn%29_24_Oct%2C_2011_-_panoramio.jpg"
+    }
+  },
+  {
+    "id": 210,
+    "category": "産業",
+    "difficulty": "easy",
+    "question": "瀬戸内海に面し、養殖カキの生産量が全国の過半数を占める県はどこ？",
+    "answer": "広島県",
+    "pref": 34,
+    "choices": [
+      "岡山県",
+      "山口県",
+      "愛媛県"
+    ],
+    "explanation": "養殖カキの生産量で全国の過半数を占めるのは広島県です。",
+    "detail": [
+      "広島県のカキ養殖は広島湾の干潟で始まったとされ、江戸時代の初めにはすでに「広島の牡蠣」として各地に知られていました。",
+      "現在は海に浮かべた筏からカキを吊るして育てる「筏式」が主流です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/2017%E5%AE%89%E8%8A%B8%E6%B4%A5%E7%94%BA%E3%81%AE%E7%89%A1%E8%A0%A3%EF%BC%88%E5%8F%8E%E7%A9%AB%EF%BC%8902_442b1b10-0eb4-4dee-9eb3-56a69b0af0c5.jpg/960px-2017%E5%AE%89%E8%8A%B8%E6%B4%A5%E7%94%BA%E3%81%AE%E7%89%A1%E8%A0%A3%EF%BC%88%E5%8F%8E%E7%A9%AB%EF%BC%8902_442b1b10-0eb4-4dee-9eb3-56a69b0af0c5.jpg",
+      "alt": "東広島市安芸津町で収穫されたカキ",
+      "caption": "東広島市安芸津町で収穫されたカキ",
+      "author": "東広島市",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:2017%E5%AE%89%E8%8A%B8%E6%B4%A5%E7%94%BA%E3%81%AE%E7%89%A1%E8%A0%A3%EF%BC%88%E5%8F%8E%E7%A9%AB%EF%BC%8902_442b1b10-0eb4-4dee-9eb3-56a69b0af0c5.jpg"
+    }
+  },
+  {
+    "id": 211,
+    "category": "産業",
+    "difficulty": "easy",
+    "question": "鉾田市を中心にメロンの栽培が盛んで、霞ヶ浦がある関東地方の県はどこ？",
+    "answer": "茨城県",
+    "pref": 8,
+    "choices": [
+      "千葉県",
+      "栃木県",
+      "群馬県"
+    ],
+    "explanation": "鉾田市は茨城県の市で、メロンの大産地として知られています。",
+    "detail": [
+      "茨城県南東部の鉾田市周辺は、静岡県西部などと並ぶメロンの大産地で、出荷量は日本一とされます。",
+      "茨城県では土浦市などでレンコンの栽培も盛んです。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Asahi_Melons%2C_Hokota%2C_Ibaraki.jpg/960px-Asahi_Melons%2C_Hokota%2C_Ibaraki.jpg",
+      "alt": "鉾田市産のメロン",
+      "caption": "鉾田市産のメロン",
+      "author": "Miyuki Meinaka",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Asahi_Melons%2C_Hokota%2C_Ibaraki.jpg"
+    }
+  },
+  {
+    "id": 212,
+    "category": "歴史",
+    "difficulty": "easy",
+    "question": "江戸時代、諸藩の蔵屋敷が立ち並んで全国の物資が集まり、「天下の台所」と呼ばれた都市がある都道府県はどこ？",
+    "answer": "大阪府",
+    "pref": 27,
+    "choices": [
+      "京都府",
+      "東京都",
+      "兵庫県"
+    ],
+    "explanation": "「天下の台所」と呼ばれたのは大坂（現在の大阪市）です。",
+    "detail": [
+      "江戸時代の大坂には大坂町奉行が置かれ、全国の経済・商業の中心地として栄えました。",
+      "諸藩が年貢米などを売りさばくための蔵屋敷が立ち並び、堂島には米の取引所（堂島米会所）が開かれました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Dojima_komeichiba.jpg/960px-Dojima_komeichiba.jpg",
+      "alt": "堂島米市場跡の記念碑（大阪市北区）",
+      "caption": "堂島米市場跡の記念碑（大阪市北区）",
+      "author": "Tonatsu",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Dojima_komeichiba.jpg"
+    }
+  },
+  {
+    "id": 213,
+    "category": "地理",
+    "difficulty": "easy",
+    "question": "47都道府県の中で、面積が最も大きいのはどこ？",
+    "answer": "北海道",
+    "pref": 1,
+    "choices": [
+      "岩手県",
+      "福島県",
+      "長野県"
+    ],
+    "explanation": "面積が最も大きいのは北海道です。",
+    "detail": [
+      "北海道の面積は約8万3千km²で、日本の国土の2割以上を占めます。",
+      "2位は岩手県（約1万5千km²）で、北海道は2位の5倍以上の広さがあります。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/6/66/Tokachi_plain_01.jpg",
+      "alt": "十勝平野と日高山脈",
+      "caption": "十勝平野と日高山脈",
+      "author": "satoshi sawada",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Tokachi_plain_01.jpg"
+    }
+  },
+  {
+    "id": 214,
+    "category": "地理",
+    "difficulty": "easy",
+    "question": "人口が約1400万人で、47都道府県の中で最も多いのはどこ？",
+    "answer": "東京都",
+    "pref": 13,
+    "choices": [
+      "神奈川県",
+      "大阪府",
+      "愛知県"
+    ],
+    "explanation": "人口が最も多いのは東京都です。",
+    "detail": [
+      "東京都の人口は約1429万人（2026年11月）で、日本の人口の約11%を占めます。",
+      "一方で面積は香川県・大阪府に次いで全国で3番目に狭く、人口密度は47都道府県で最も高くなっています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Tokyo_Station_Marunouchi_Building_P5228787.jpg/960px-Tokyo_Station_Marunouchi_Building_P5228787.jpg",
+      "alt": "東京駅丸の内駅舎と周辺のビル",
+      "caption": "東京駅丸の内駅舎と周辺のビル",
+      "author": "Kestrel",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Station_Marunouchi_Building_P5228787.jpg"
+    }
+  },
+  {
+    "id": 215,
+    "category": "地理",
+    "difficulty": "easy",
+    "question": "人口が約52万人で、47都道府県の中で最も少ない県はどこ？",
+    "answer": "鳥取県",
+    "pref": 31,
+    "choices": [
+      "島根県",
+      "高知県",
+      "徳島県"
+    ],
+    "explanation": "人口が最も少ないのは鳥取県です。",
+    "detail": [
+      "鳥取県は山陰地方の東側にあり、人口は約52万人で都道府県の中で最も少なくなっています。",
+      "市の数も4市（鳥取市・米子市・倉吉市・境港市）で、都道府県の中で最も少ないです。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Tottori-Sakyu_Tottori_Japan.JPG/960px-Tottori-Sakyu_Tottori_Japan.JPG",
+      "alt": "鳥取砂丘",
+      "caption": "鳥取砂丘",
+      "author": "Hashi photo",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Tottori-Sakyu_Tottori_Japan.JPG"
+    }
+  },
+  {
+    "id": 216,
+    "category": "地理",
+    "difficulty": "easy",
+    "question": "北海道に次いで面積が全国2位で、本州では最も広い東北地方の県はどこ？",
+    "answer": "岩手県",
+    "pref": 3,
+    "choices": [
+      "秋田県",
+      "福島県",
+      "青森県"
+    ],
+    "explanation": "北海道に次いで面積が広いのは岩手県です。",
+    "detail": [
+      "岩手県の面積は約1万5千km²で、本州の都府県の中では最も広くなっています。",
+      "県の人口の8割以上は、内陸の北上盆地に集中しています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Mt._Iwate_and_Morioka.jpg/960px-Mt._Iwate_and_Morioka.jpg",
+      "alt": "岩手山と北上川（盛岡市）",
+      "caption": "岩手山と北上川（盛岡市）",
+      "author": "yisris from Morioka, Japan",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mt._Iwate_and_Morioka.jpg"
+    }
+  },
+  {
+    "id": 217,
+    "category": "地理",
+    "difficulty": "easy",
+    "question": "五島列島・壱岐島・対馬などを含み、47都道府県の中で島の数が最も多い県はどこ？",
+    "answer": "長崎県",
+    "pref": 42,
+    "choices": [
+      "鹿児島県",
+      "沖縄県",
+      "佐賀県"
+    ],
+    "explanation": "島の数が最も多い都道府県は長崎県です。",
+    "detail": [
+      "長崎県は五島列島・壱岐島・対馬など数多くの島を含みます。",
+      "島が多いうえにリアス式海岸も多いため、海岸線の長さは都道府県で第2位です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Sasebo_Kujukushima_Islands_2010-08.JPG/960px-Sasebo_Kujukushima_Islands_2010-08.JPG",
+      "alt": "佐世保市の九十九島",
+      "caption": "佐世保市の九十九島",
+      "author": "At by At",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sasebo_Kujukushima_Islands_2010-08.JPG"
+    }
+  },
+  {
+    "id": 218,
+    "category": "文化",
+    "difficulty": "easy",
+    "question": "2011年の「ゆるキャラグランプリ」で優勝した、黒いクマのPRマスコットキャラクター「くまモン」を生んだ県はどこ？",
+    "answer": "熊本県",
+    "pref": 43,
+    "choices": [
+      "宮崎県",
+      "鹿児島県",
+      "大分県"
+    ],
+    "explanation": "くまモンは熊本県のPRマスコットキャラクターです。",
+    "detail": [
+      "2010年に熊本県が始めた「くまもとサプライズ」キャンペーンのキャラクターとして登場しました。",
+      "「ゆるキャラグランプリ2011」で優勝し、全国的な人気を集めました。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/1/13/Kumamon.png",
+      "alt": "くまモン",
+      "caption": "くまモン",
+      "author": "Ministry of Land, Infrastructure, Transport and Tourism",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kumamon.png"
+    }
+  },
+  {
+    "id": 219,
+    "category": "歴史",
+    "difficulty": "expert",
+    "question": "第二次世界大戦中にユダヤ人難民へ「命のビザ」を発給した外交官・杉原千畝を記念する「杉原千畝記念館」がある岐阜県の町はどこ？",
+    "answer": "八百津町",
+    "pref": 21,
+    "choices": [
+      "御嵩町",
+      "川辺町",
+      "白川町"
+    ],
+    "explanation": "杉原千畝記念館は岐阜県加茂郡八百津町にあります。",
+    "detail": [
+      "杉原千畝はリトアニアの日本領事館で領事代理を務めていた1940年、ナチス・ドイツの迫害から逃れてきたユダヤ人難民に日本通過のビザを発給しました。",
+      "ビザを手にした難民の多くは、シベリア鉄道とウラジオストクを経て福井県の敦賀港に上陸しました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/The_Chiune_Sugihara_Memorial_Hall_20210723_01.jpg/960px-The_Chiune_Sugihara_Memorial_Hall_20210723_01.jpg",
+      "alt": "杉原千畝記念館（岐阜県八百津町）",
+      "caption": "杉原千畝記念館（岐阜県八百津町）",
+      "author": "先従隗始",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:The_Chiune_Sugihara_Memorial_Hall_20210723_01.jpg"
+    }
+  },
+  {
+    "id": 220,
+    "category": "歴史",
+    "difficulty": "expert",
+    "question": "「古式捕鯨発祥の地」とされ、町立の「くじらの博物館」がある和歌山県の町はどこ？",
+    "answer": "太地町",
+    "pref": 30,
+    "choices": [
+      "串本町",
+      "那智勝浦町",
+      "すさみ町"
+    ],
+    "explanation": "古式捕鯨発祥の地とされるのは和歌山県東牟婁郡太地町です。",
+    "detail": [
+      "太地町は紀伊半島の南東部、熊野灘に面した小さな町です。",
+      "町内には捕鯨の歴史やクジラの生態を紹介する町立くじらの博物館があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Taiji_Town_Whale_Museum.jpg/960px-Taiji_Town_Whale_Museum.jpg",
+      "alt": "太地町立くじらの博物館",
+      "caption": "太地町立くじらの博物館",
+      "author": "KishujiRapid",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Taiji_Town_Whale_Museum.jpg"
+    }
+  },
+  {
+    "id": 221,
+    "category": "産業",
+    "difficulty": "expert",
+    "question": "料理に添える葉や花を「つまもの」として出荷する「葉っぱビジネス（いろどり）」で知られ、2003年に「ゼロ・ウェイスト宣言」をした徳島県の町はどこ？",
+    "answer": "上勝町",
+    "pref": 36,
+    "choices": [
+      "神山町",
+      "那賀町",
+      "佐那河内村"
+    ],
+    "explanation": "葉っぱビジネスで知られるのは徳島県勝浦郡上勝町です。",
+    "detail": [
+      "山の木々の葉や花を料理の飾り（つまもの）として出荷する事業でです。",
+      "2003年にはごみをゼロにすることを目指す「ゼロ・ウェイスト宣言」を行い、ごみの削減に取り組んでいます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Gecchozan_Jigenji_05.JPG/960px-Gecchozan_Jigenji_05.JPG",
+      "alt": "慈眼寺の本堂（徳島県上勝町）",
+      "caption": "慈眼寺の本堂（徳島県上勝町）",
+      "author": "Reggaeman",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Gecchozan_Jigenji_05.JPG"
+    }
+  },
+  {
+    "id": 222,
+    "category": "歴史",
+    "difficulty": "expert",
+    "question": "隠岐諸島の中ノ島の全域を町域とし、承久の乱に敗れた後鳥羽上皇が配流された地として知られる島根県の町はどこ？",
+    "answer": "海士町",
+    "pref": 32,
+    "choices": [
+      "西ノ島町",
+      "隠岐の島町",
+      "知夫村"
+    ],
+    "explanation": "隠岐の中ノ島は、島全体が島根県隠岐郡海士町です。",
+    "detail": [
+      "1221年の承久の乱で鎌倉幕府に敗れた後鳥羽上皇は中ノ島に流され、この地で生涯を終えました。",
+      "町内には後鳥羽天皇を祀る隠岐神社があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Oki_Shrine_1.jpg/960px-Oki_Shrine_1.jpg",
+      "alt": "隠岐神社（島根県海士町）",
+      "caption": "隠岐神社（島根県海士町）",
+      "author": "Totti",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Oki_Shrine_1.jpg"
+    }
+  },
+  {
+    "id": 223,
+    "category": "文化",
+    "difficulty": "expert",
+    "question": "1985年に「写真の町」を宣言し、北海道で唯一、上水道がなく地下水で暮らす町として知られる、大雪山のふもとの町はどこ？",
+    "answer": "東川町",
+    "pref": 1,
+    "choices": [
+      "東神楽町",
+      "美瑛町",
+      "上川町"
+    ],
+    "explanation": "「写真の町」を宣言したのは北海道上川郡東川町です。",
+    "detail": [
+      "1985年に「写真の町」を宣言し、写真をテーマにした町づくりを続けています。",
+      "大雪山系からの豊富な地下水があるため上水道がなく、住民は井戸水を使って生活しています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Asahidake_spa_Higashikawa_Hokkaido_Japan.jpg/960px-Asahidake_spa_Higashikawa_Hokkaido_Japan.jpg",
+      "alt": "旭岳温泉（北海道東川町）",
+      "caption": "旭岳温泉（北海道東川町）",
+      "author": "user:ほくなん",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Asahidake_spa_Higashikawa_Hokkaido_Japan.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Asahidake_spa_Higashikawa_Hokkaido_Japan.jpg"
+    }
+  },
+  {
+    "id": 224,
+    "category": "文化",
+    "difficulty": "expert",
+    "question": "南アルプスのふもとにあり、大磧神社の舞台などで村人が演じる地芝居（農村歌舞伎）が伝わる長野県下伊那郡の村はどこ？",
+    "answer": "大鹿村",
+    "pref": 20,
+    "choices": [
+      "阿智村",
+      "根羽村",
+      "売木村"
+    ],
+    "explanation": "この地芝居は長野県下伊那郡大鹿村に伝わる大鹿歌舞伎です。",
+    "detail": [
+      "大鹿歌舞伎は、村の神社の舞台などで村人自身が演じる農村歌舞伎です。",
+      "大鹿村は赤石山脈（南アルプス）の山々に囲まれた山あいの村です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Daisekijinja_1.jpg/960px-Daisekijinja_1.jpg",
+      "alt": "大磧神社での大鹿歌舞伎の上演",
+      "caption": "大磧神社での大鹿歌舞伎の上演",
+      "author": "Mobnoboka",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Daisekijinja_1.jpg"
+    }
+  },
+  {
+    "id": 225,
+    "category": "文化",
+    "difficulty": "expert",
+    "question": "尾瀬の玄関口の一つで、村人が演じる農村歌舞伎が今も伝わる福島県南会津郡の村はどこ？",
+    "answer": "檜枝岐村",
+    "pref": 7,
+    "choices": [
+      "只見町",
+      "南会津町",
+      "下郷町"
+    ],
+    "explanation": "この農村歌舞伎は福島県南会津郡檜枝岐村に伝わる檜枝岐歌舞伎です。",
+    "detail": [
+      "檜枝岐歌舞伎は、村内の舞台で村人自身によって演じられます。",
+      "檜枝岐村は群馬県・新潟県との県境に近い山あいの村で、尾瀬への入り口の一つになっています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Hinoemata_Kabuki_Stage_01.jpg/960px-Hinoemata_Kabuki_Stage_01.jpg",
+      "alt": "檜枝岐歌舞伎の舞台",
+      "caption": "檜枝岐歌舞伎の舞台",
+      "author": "KQuhen",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hinoemata_Kabuki_Stage_01.jpg"
+    }
+  },
+  {
+    "id": 226,
+    "category": "地理",
+    "difficulty": "expert",
+    "question": "阿蘇地方の北部にあり、山あいの温泉街「黒川温泉」がある熊本県の町はどこ？",
+    "answer": "南小国町",
+    "pref": 43,
+    "choices": [
+      "小国町",
+      "産山村",
+      "南阿蘇村"
+    ],
+    "explanation": "黒川温泉は熊本県阿蘇郡南小国町にあります。",
+    "detail": [
+      "黒川温泉は、阿蘇の外輪山の北側の山あいにある温泉地です。",
+      "隣の小国町と合わせて「小国郷」と呼ばれる地域に属しています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Kurokawa_Onsen_-%E6%B8%A9%E6%B3%89%E8%A1%97.jpg/960px-Kurokawa_Onsen_-%E6%B8%A9%E6%B3%89%E8%A1%97.jpg",
+      "alt": "黒川温泉の温泉街",
+      "caption": "黒川温泉の温泉街",
+      "author": "hiroooooki from Tokyo, Japan",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kurokawa_Onsen_-%E6%B8%A9%E6%B3%89%E8%A1%97.jpg"
+    }
+  },
+  {
+    "id": 227,
+    "category": "地理",
+    "difficulty": "expert",
+    "question": "伊豆諸島の火山島にあり、人口が200人に満たず日本で最も人口の少ない自治体とされる東京都の村はどこ？",
+    "answer": "青ヶ島村",
+    "pref": 13,
+    "choices": [
+      "御蔵島村",
+      "利島村",
+      "小笠原村"
+    ],
+    "explanation": "日本で最も人口が少ない自治体は東京都青ヶ島村です。",
+    "detail": [
+      "伊豆諸島の南部にある青ヶ島の全域が村の区域です。",
+      "島はカルデラの中にさらに火山がある「二重カルデラ」の地形になっています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/%E9%9D%92%E3%83%B6%E5%B3%B6.jpg/960px-%E9%9D%92%E3%83%B6%E5%B3%B6.jpg",
+      "alt": "青ヶ島の航空写真",
+      "caption": "青ヶ島の航空写真",
+      "author": "国土地理院",
+      "license": "Attribution",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:%E9%9D%92%E3%83%B6%E5%B3%B6.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:%E9%9D%92%E3%83%B6%E5%B3%B6.jpg"
+    }
+  },
+  {
+    "id": 228,
+    "category": "産業",
+    "difficulty": "expert",
+    "question": "ユズの栽培と加工で村おこしを進め、ユズのポン酢しょうゆやジュースが全国で売られている高知県の村はどこ？",
+    "answer": "馬路村",
+    "pref": 39,
+    "choices": [
+      "北川村",
+      "大川村",
+      "芸西村"
+    ],
+    "explanation": "ユズの加工品で知られるのは高知県安芸郡馬路村です。",
+    "detail": [
+      "村の農協が作るユズのジュースやポン酢しょうゆが全国に広まり、ユズによる村おこしの成功例として知られます。",
+      "1988年には、ユズのジュースが「日本の101村展」で最優秀賞を受賞しました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Umajispaland_maji_forest_railway3.jpg/960px-Umajispaland_maji_forest_railway3.jpg",
+      "alt": "馬路温泉の森林鉄道",
+      "caption": "馬路温泉の森林鉄道",
+      "author": "ブルーノ・プラス",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Umajispaland_maji_forest_railway3.jpg"
+    }
+  },
+  {
+    "id": 229,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "「日本三大稲荷」の一つに数えられることがある祐徳稲荷神社がある佐賀県の市はどこ？",
+    "answer": "鹿島市",
+    "pref": 41,
+    "choices": [
+      "嬉野市",
+      "武雄市",
+      "唐津市"
+    ],
+    "explanation": "祐徳稲荷神社は佐賀県鹿島市にあります。",
+    "detail": [
+      "京都の伏見稲荷大社などとともに「日本三大稲荷」の一つに数えられることがあります。",
+      "山の斜面に建つ朱塗りの本殿は「鎮西日光」とも呼ばれます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/%E7%A5%90%E5%BE%B3%E7%A8%B2%E8%8D%B7%E7%A5%9E%E7%A4%BE_%E6%A5%BC%E9%96%80.JPG/960px-%E7%A5%90%E5%BE%B3%E7%A8%B2%E8%8D%B7%E7%A5%9E%E7%A4%BE_%E6%A5%BC%E9%96%80.JPG",
+      "alt": "祐徳稲荷神社の楼門",
+      "caption": "祐徳稲荷神社の楼門",
+      "author": "JNN360",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:%E7%A5%90%E5%BE%B3%E7%A8%B2%E8%8D%B7%E7%A5%9E%E7%A4%BE_%E6%A5%BC%E9%96%80.JPG"
+    }
+  },
+  {
+    "id": 230,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "『忠臣蔵』で知られる四十七士の主君・浅野内匠頭（長矩）が城主を務めた城がある兵庫県の市はどこ？",
+    "answer": "赤穂市",
+    "pref": 28,
+    "choices": [
+      "姫路市",
+      "相生市",
+      "たつの市"
+    ],
+    "explanation": "浅野内匠頭は兵庫県赤穂市にあった赤穂藩の藩主でした。",
+    "detail": [
+      "1701年に浅野内匠頭が江戸城で吉良上野介に斬りつけて切腹となり、翌年、家臣の大石内蔵助らが吉良邸に討ち入りました。",
+      "この事件は後に『仮名手本忠臣蔵』などの作品になりました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/141115_Ako_Castle_Ako_Hyogo_pref_Japan01bs3.jpg/960px-141115_Ako_Castle_Ako_Hyogo_pref_Japan01bs3.jpg",
+      "alt": "赤穂城",
+      "caption": "赤穂城",
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:141115_Ako_Castle_Ako_Hyogo_pref_Japan01bs3.jpg"
+    }
+  },
+  {
+    "id": 231,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "巨大な石を組んだ石室がむき出しになっている「石舞台古墳」がある奈良県の村はどこ？",
+    "answer": "明日香村",
+    "pref": 29,
+    "choices": [
+      "斑鳩町",
+      "橿原市",
+      "桜井市"
+    ],
+    "explanation": "石舞台古墳は奈良県高市郡明日香村にあります。",
+    "detail": [
+      "盛り土が失われて、巨大な石を組んだ横穴式石室がむき出しになっている古墳です。",
+      "飛鳥時代の権力者・蘇我馬子の墓とする説が有力です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Ishibutai-kofun_Asuka_Nara_pref05n4592.jpg/960px-Ishibutai-kofun_Asuka_Nara_pref05n4592.jpg",
+      "alt": "石舞台古墳",
+      "caption": "石舞台古墳",
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Ishibutai-kofun_Asuka_Nara_pref05n4592.jpg"
+    }
+  },
+  {
+    "id": 232,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "『仮面ライダー』『サイボーグ009』で知られる漫画家・石ノ森章太郎の出身地である宮城県の市はどこ？",
+    "answer": "登米市",
+    "pref": 4,
+    "choices": [
+      "石巻市",
+      "栗原市",
+      "大崎市"
+    ],
+    "explanation": "石ノ森章太郎は宮城県登米郡石森町（現在の登米市）の出身です。",
+    "detail": [
+      "ペンネームの「石ノ森」は、出身地の石森町に由来します。",
+      "市内には生家と石ノ森章太郎ふるさと記念館があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Tome_Montage.jpg/960px-Tome_Montage.jpg",
+      "alt": "登米市の風景",
+      "caption": "登米市の風景",
+      "author": "水だらけのプール",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Tome_Montage.jpg"
+    }
+  },
+  {
+    "id": 233,
+    "category": "産業",
+    "difficulty": "hard",
+    "question": "化学メーカー・旭化成の創業の地で、その工場が立ち並ぶ宮崎県北部の市はどこ？",
+    "answer": "延岡市",
+    "pref": 45,
+    "choices": [
+      "日向市",
+      "都城市",
+      "宮崎市"
+    ],
+    "explanation": "旭化成の創業の地は宮崎県延岡市です。",
+    "detail": [
+      "延岡市は旭化成の工場が集まる企業城下町として発展しました。",
+      "宮崎県北部の中心都市で、五ヶ瀬川などの河口に市街地が広がっています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Night_View_of_Nobeoka_2011_Jan.JPG/960px-Night_View_of_Nobeoka_2011_Jan.JPG",
+      "alt": "延岡市の夜景",
+      "caption": "延岡市の夜景",
+      "author": "ja:User:Sanjo",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Night_View_of_Nobeoka_2011_Jan.JPG"
+    }
+  },
+  {
+    "id": 234,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "「みんなちがって、みんないい」の詩で知られる童謡詩人・金子みすゞが生まれた仙崎がある山口県の市はどこ？",
+    "answer": "長門市",
+    "pref": 35,
+    "choices": [
+      "萩市",
+      "下関市",
+      "美祢市"
+    ],
+    "explanation": "金子みすゞは山口県大津郡仙崎村（現在の長門市）で生まれました。",
+    "detail": [
+      "金子みすゞは大正時代から昭和初期に活躍した童謡詩人で、26歳で亡くなりました。",
+      "仙崎には金子みすゞ記念館があります。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Senzaki.jpg",
+      "alt": "青海島から見た仙崎",
+      "caption": "青海島から見た仙崎",
+      "author": "Bsx",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Senzaki.jpg"
+    }
+  },
+  {
+    "id": 235,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "将棋の駒の産地として知られ、「将棋駒の街」を名乗る山形県の市はどこ？",
+    "answer": "天童市",
+    "pref": 6,
+    "choices": [
+      "山形市",
+      "寒河江市",
+      "上山市"
+    ],
+    "explanation": "将棋駒の産地として知られるのは山形県天童市です。",
+    "detail": [
+      "江戸時代の天童織田藩で、武士の内職として将棋駒づくりが広まったと伝えられます。",
+      "市内の舞鶴山には大きな王将の駒の像が立っています。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/6/60/Osho_statue_at_Mt_Maizuru.jpg",
+      "alt": "舞鶴山の王将の像",
+      "caption": "舞鶴山の王将の像",
+      "author": "Tamago915",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Osho_statue_at_Mt_Maizuru.jpg"
+    }
+  },
+  {
+    "id": 236,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "文豪・森鷗外が生まれ、その生家が残る島根県西部の町はどこ？",
+    "answer": "津和野町",
+    "pref": 32,
+    "choices": [
+      "吉賀町",
+      "益田市",
+      "浜田市"
+    ],
+    "explanation": "森鷗外は石見国津和野（現在の島根県鹿足郡津和野町）で生まれました。",
+    "detail": [
+      "森鷗外は津和野藩の典医の家に生まれ、のちに陸軍軍医として働きながら『舞姫』『高瀬舟』などの作品を書きました。",
+      "生家は国の史跡に指定され、隣に森鷗外記念館があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Birthplace_of_Mori_Ogai_20170503.jpg/960px-Birthplace_of_Mori_Ogai_20170503.jpg",
+      "alt": "森鷗外の生家",
+      "caption": "森鷗外の生家",
+      "author": "そらみみ",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Birthplace_of_Mori_Ogai_20170503.jpg"
+    }
+  },
+  {
+    "id": 237,
+    "category": "地理",
+    "difficulty": "normal",
+    "question": "瀬戸内海に面し、古い町並みが残る港町「鞆の浦」がある広島県の市はどこ？",
+    "answer": "福山市",
+    "pref": 34,
+    "choices": [
+      "尾道市",
+      "三原市",
+      "呉市"
+    ],
+    "explanation": "鞆の浦は広島県福山市にあります。",
+    "detail": [
+      "沼隈半島の先端にある港町で、古くから瀬戸内海の海上交通の要所として栄えました。",
+      "江戸時代の港の施設である常夜燈や雁木（がんぎ）が今も残っています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Tomonoura_viewed_from_Taishiden.jpg/960px-Tomonoura_viewed_from_Taishiden.jpg",
+      "alt": "医王寺太子殿から見た鞆の浦",
+      "caption": "医王寺太子殿から見た鞆の浦",
+      "author": "Saigen Jiro",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Tomonoura_viewed_from_Taishiden.jpg"
+    }
+  },
+  {
+    "id": 238,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "1916年に建てられ、国の重要文化財に指定されている木造の芝居小屋がある愛媛県の町はどこ？",
+    "answer": "内子町",
+    "pref": 38,
+    "choices": [
+      "大洲市",
+      "砥部町",
+      "久万高原町"
+    ],
+    "explanation": "この芝居小屋は愛媛県喜多郡内子町の内子座です。",
+    "detail": [
+      "内子座は大正天皇の即位を祝って1916年に建てられた芝居小屋で、国の重要文化財に指定されています。",
+      "内子町は木蝋（もくろう）の生産で栄え、当時の町並みが残っています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Uchiko-za_ac_%281%29.jpg/960px-Uchiko-za_ac_%281%29.jpg",
+      "alt": "内子座",
+      "caption": "内子座",
+      "author": "Asturio Cantabrio",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Uchiko-za_ac_%281%29.jpg"
+    }
+  },
+  {
+    "id": 239,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "明治時代の建物を移築して公開している野外博物館「博物館明治村」がある愛知県の市はどこ？",
+    "answer": "犬山市",
+    "pref": 23,
+    "choices": [
+      "小牧市",
+      "春日井市",
+      "瀬戸市"
+    ],
+    "explanation": "博物館明治村は愛知県犬山市にあります。",
+    "detail": [
+      "明治時代を中心とした建物を全国から移築・保存している野外博物館で、1965年に開館しました。",
+      "旧帝国ホテルの中央玄関などが移築されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Meijimura1.jpg/960px-Meijimura1.jpg",
+      "alt": "明治村に移築された帝国ホテル中央玄関",
+      "caption": "明治村に移築された帝国ホテル中央玄関",
+      "author": "Bariston",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Meijimura1.jpg"
+    }
+  },
+  {
+    "id": 240,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "皇室の別荘「御用邸」があり、茶臼岳などの山々のふもとに高原の観光地が広がる栃木県の町はどこ？",
+    "answer": "那須町",
+    "pref": 9,
+    "choices": [
+      "大田原市",
+      "塩谷町",
+      "日光市"
+    ],
+    "explanation": "那須御用邸は栃木県那須郡那須町にあります。",
+    "detail": [
+      "那須御用邸は1926年に造られた皇室の別荘です。",
+      "町の北西部には那須岳（茶臼岳）がそびえ、温泉や高原リゾートが広がっています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Mt.Chausudake_%28Nasu%29_01.jpg/960px-Mt.Chausudake_%28Nasu%29_01.jpg",
+      "alt": "那須岳（茶臼岳）",
+      "caption": "那須岳（茶臼岳）",
+      "author": "Σ64",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Mt.Chausudake_%28Nasu%29_01.jpg"
+    }
+  },
+  {
+    "id": 241,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "戦国時代に北条氏の本拠地となり、1590年に豊臣秀吉に攻められた城がある神奈川県の市はどこ？",
+    "answer": "小田原市",
+    "pref": 14,
+    "choices": [
+      "鎌倉市",
+      "箱根町",
+      "平塚市"
+    ],
+    "explanation": "北条氏の本拠地だった小田原城は神奈川県小田原市にあります。",
+    "detail": [
+      "戦国大名の北条氏（後北条氏）は5代にわたって小田原城を本拠に関東を治めました。",
+      "1590年、豊臣秀吉の小田原攻めで北条氏は降伏し、秀吉の天下統一が完成しました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/161223_Odawara_Castle_Odawara_Japan01s3.jpg/960px-161223_Odawara_Castle_Odawara_Japan01s3.jpg",
+      "alt": "小田原城の天守",
+      "caption": "小田原城の天守",
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:161223_Odawara_Castle_Odawara_Japan01s3.jpg"
+    }
+  },
+  {
+    "id": 242,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "詩人・北原白秋が育った沖端（おきのはた）があり、水路（掘割）が町中にめぐる福岡県の市はどこ？",
+    "answer": "柳川市",
+    "pref": 40,
+    "choices": [
+      "大川市",
+      "みやま市",
+      "久留米市"
+    ],
+    "explanation": "北原白秋は福岡県山門郡沖端村（現在の柳川市）で育ちました。",
+    "detail": [
+      "北原白秋は熊本県の母の実家で生まれ、まもなく沖端村の生家に戻って育ちました。「からたちの花」「この道」などの童謡の作詞でも知られます。",
+      "柳川市は市内に掘割（水路）がめぐり、舟で巡る川下りが観光名所になっています。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/7/71/Kitahara_Hakushu.jpg",
+      "alt": "北原白秋",
+      "caption": "北原白秋",
+      "author": "撮影者不明",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Kitahara_Hakushu.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kitahara_Hakushu.jpg"
+    }
+  },
+  {
+    "id": 243,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "安藤忠雄が設計した地中美術館（2004年開館）などがあり、現代アートの島として知られる香川県の町はどこ？",
+    "answer": "直島町",
+    "pref": 37,
+    "choices": [
+      "小豆島町",
+      "土庄町",
+      "多度津町"
+    ],
+    "explanation": "地中美術館は香川県香川郡直島町にあります。",
+    "detail": [
+      "地中美術館は、建物の大部分が地下に埋まった美術館で、建築家の安藤忠雄が設計しました。",
+      "直島町は瀬戸内海の直島などの島々からなる町で、島の各地に美術館や現代アートの作品があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Naoshima_Islands%2C_Naoshima_Kagawa_Aerial_photograph.2007.jpg/960px-Naoshima_Islands%2C_Naoshima_Kagawa_Aerial_photograph.2007.jpg",
+      "alt": "直島諸島の航空写真",
+      "caption": "直島諸島の航空写真",
+      "author": "国土地理院",
+      "license": "Attribution",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Naoshima_Islands%2C_Naoshima_Kagawa_Aerial_photograph.2007.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Naoshima_Islands%2C_Naoshima_Kagawa_Aerial_photograph.2007.jpg"
+    }
+  },
+  {
+    "id": 244,
+    "category": "地理",
+    "difficulty": "hard",
+    "question": "年間降水量が約4000mmに達し、日本有数の多雨地帯として知られる三重県の市はどこ？",
+    "answer": "尾鷲市",
+    "pref": 24,
+    "choices": [
+      "熊野市",
+      "鳥羽市",
+      "志摩市"
+    ],
+    "explanation": "三重県尾鷲市は日本有数の多雨地帯です。",
+    "detail": [
+      "尾鷲の年間降水量は平年値で約3970mmにもなります。",
+      "紀伊半島の東側に位置し、海からの湿った風が背後の山にぶつかって大量の雨を降らせます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Owase%2C_Mie.JPG/960px-Owase%2C_Mie.JPG",
+      "alt": "尾鷲市の中心部と高峰山",
+      "caption": "尾鷲市の中心部と高峰山",
+      "author": "Alpsdake",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Owase%2C_Mie.JPG"
+    }
+  },
+  {
+    "id": 245,
+    "category": "産業",
+    "difficulty": "expert",
+    "question": "筆の生産量が日本一で、毛筆や化粧筆などの筆づくりで知られる広島県の町はどこ？",
+    "answer": "熊野町",
+    "pref": 34,
+    "choices": [
+      "海田町",
+      "府中町",
+      "坂町"
+    ],
+    "explanation": "筆づくりで知られるのは広島県安芸郡熊野町です。",
+    "detail": [
+      "熊野町で作られる「熊野筆」は日本最大の筆の産地として知られ、国の伝統的工芸品に指定されています。",
+      "書道用の毛筆のほか、化粧筆や画筆も作られています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/%E5%B7%A8%E5%A4%A7%E7%86%8A%E9%87%8E%E7%AD%8601.jpg/960px-%E5%B7%A8%E5%A4%A7%E7%86%8A%E9%87%8E%E7%AD%8601.jpg",
+      "alt": "巨大な熊野筆",
+      "caption": "巨大な熊野筆",
+      "author": "Taisyo",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:%E5%B7%A8%E5%A4%A7%E7%86%8A%E9%87%8E%E7%AD%8601.jpg"
+    }
+  },
+  {
+    "id": 246,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "高度経済成長期に石油化学コンビナートが形成され、その大気汚染によるぜんそくが四大公害病の一つとなった三重県の市はどこ？",
+    "answer": "四日市市",
+    "pref": 24,
+    "choices": [
+      "鈴鹿市",
+      "津市",
+      "桑名市"
+    ],
+    "explanation": "三重県四日市市で起きた公害病は「四日市ぜんそく」と呼ばれます。",
+    "detail": [
+      "1950年代以降、臨海部に石油化学コンビナートが造られ、工場の排煙による大気汚染でぜんそくの患者が多く出ました。",
+      "四日市ぜんそくは、水俣病・新潟水俣病・イタイイタイ病とともに四大公害病に数えられます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/YokkaichiCity_NightView_from_TarusakaPark.jpg/960px-YokkaichiCity_NightView_from_TarusakaPark.jpg",
+      "alt": "四日市市の夜景",
+      "caption": "四日市市の夜景",
+      "author": "Nryate",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:YokkaichiCity_NightView_from_TarusakaPark.jpg"
+    }
+  },
+  {
+    "id": 247,
+    "category": "産業",
+    "difficulty": "hard",
+    "question": "大手電機メーカー・パナソニックの本社がある大阪府の市はどこ？",
+    "answer": "門真市",
+    "pref": 27,
+    "choices": [
+      "守口市",
+      "寝屋川市",
+      "枚方市"
+    ],
+    "explanation": "パナソニックの本社は大阪府門真市にあります。",
+    "detail": [
+      "パナソニックは松下幸之助が創業した電機メーカーで、門真市に本社を置いています。",
+      "門真市は大阪府の北東部にあり、大阪市のベッドタウンでもあります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/PanasonicHeadquarters.JPG/960px-PanasonicHeadquarters.JPG",
+      "alt": "パナソニックの本社（大阪府門真市）",
+      "caption": "パナソニックの本社（大阪府門真市）",
+      "author": "Pokarin",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:PanasonicHeadquarters.JPG"
+    }
+  },
+  {
+    "id": 248,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "かつて炭鉱で栄え、2007年に財政再建団体となった北海道の市で、赤肉のブランドメロンでも知られるのはどこ？",
+    "answer": "夕張市",
+    "pref": 1,
+    "choices": [
+      "美唄市",
+      "岩見沢市",
+      "芦別市"
+    ],
+    "explanation": "北海道夕張市は、夕張メロンで知られる旧炭鉱の町です。",
+    "detail": [
+      "石炭産業で栄えましたが、炭鉱の閉山後に財政が悪化し、2007年に財政再建団体となりました。",
+      "果肉がオレンジ色の赤肉メロン「夕張メロン」は全国的なブランドになっています。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Half_cut_of_Yubari_melon.JPG",
+      "alt": "夕張メロン",
+      "caption": "夕張メロン",
+      "author": "Captain76",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Half_cut_of_Yubari_melon.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Half_cut_of_Yubari_melon.JPG"
+    }
+  },
+  {
+    "id": 249,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "大みそかの晩に鬼のような面をつけた若者が家々を回る行事「なまはげ」で知られる秋田県の市はどこ？",
+    "answer": "男鹿市",
+    "pref": 5,
+    "choices": [
+      "能代市",
+      "由利本荘市",
+      "潟上市"
+    ],
+    "explanation": "なまはげは秋田県男鹿市を中心に伝わる行事です。",
+    "detail": [
+      "なまはげは、大みそかの晩に面をかぶった若者が「泣く子はいねがー」などと言いながら家々を訪ねる行事です。",
+      "「男鹿のナマハゲ」は国の重要無形民俗文化財に指定されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Straw_namahage.2.jpg/960px-Straw_namahage.2.jpg",
+      "alt": "なまはげ館の展示（秋田県男鹿市）",
+      "caption": "なまはげ館の展示（秋田県男鹿市）",
+      "author": "Douglas P Perkins",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Straw_namahage.2.jpg"
+    }
+  },
+  {
+    "id": 250,
+    "category": "歴史",
+    "difficulty": "hard",
+    "question": "幕末に漁の途中で遭難してアメリカに渡ったジョン万次郎（中浜万次郎）の出身地・中浜がある高知県の市はどこ？",
+    "answer": "土佐清水市",
+    "pref": 39,
+    "choices": [
+      "四万十市",
+      "宿毛市",
+      "室戸市"
+    ],
+    "explanation": "ジョン万次郎は土佐国中ノ浜（現在の高知県土佐清水市中浜）の出身です。",
+    "detail": [
+      "14歳のとき漁の途中で遭難し、アメリカの捕鯨船に救われて渡米しました。",
+      "帰国後は幕府に登用され、通訳などとして活躍しました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Manjiro_Nakahama_circa_1880%2C_Millicent_Library_collection.jpg/960px-Manjiro_Nakahama_circa_1880%2C_Millicent_Library_collection.jpg",
+      "alt": "中浜万次郎（1880年頃）",
+      "caption": "中浜万次郎（1880年頃）",
+      "author": "撮影者不明",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Manjiro_Nakahama_circa_1880%2C_Millicent_Library_collection.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Manjiro_Nakahama_circa_1880%2C_Millicent_Library_collection.jpg"
+    }
+  },
+  {
+    "id": 251,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "作曲家・滝廉太郎が名曲『荒城の月』の曲想を得たといわれる岡城の跡がある大分県の市はどこ？",
+    "answer": "竹田市",
+    "pref": 44,
+    "choices": [
+      "豊後大野市",
+      "臼杵市",
+      "日田市"
+    ],
+    "explanation": "岡城跡は大分県竹田市にあります。",
+    "detail": [
+      "岡城は険しい崖の上に築かれた山城で、石垣が今も残り、日本100名城に選ばれています。",
+      "滝廉太郎は幼少期を竹田で過ごしており、城跡には廉太郎の銅像が立っています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Okajoshi.jpg/960px-Okajoshi.jpg",
+      "alt": "岡城跡",
+      "caption": "岡城跡",
+      "author": "As6673",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Okajoshi.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Okajoshi.jpg"
+    }
+  },
+  {
+    "id": 252,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "沖縄戦で日本軍の司令部が置かれ組織的な戦闘が終わった摩文仁の丘に、「平和祈念公園」や「平和の礎」がある沖縄県の市はどこ？",
+    "answer": "糸満市",
+    "pref": 47,
+    "choices": [
+      "豊見城市",
+      "南城市",
+      "那覇市"
+    ],
+    "explanation": "平和祈念公園は沖縄県糸満市の摩文仁地区にあります。",
+    "detail": [
+      "1945年6月23日、日本軍の司令官が摩文仁の司令部壕で自決し、日本軍の組織的な抵抗が終わりました。沖縄県ではこの日を「慰霊の日」としています。",
+      "公園には沖縄戦で亡くなった人々の名前を刻んだ「平和の礎」や、沖縄県平和祈念資料館があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Okinawa_prefectural_Peace_memorial_Museum-2007-06-27_4.jpg/960px-Okinawa_prefectural_Peace_memorial_Museum-2007-06-27_4.jpg",
+      "alt": "沖縄県平和祈念資料館（沖縄県糸満市）",
+      "caption": "沖縄県平和祈念資料館（沖縄県糸満市）",
+      "author": "Syohei Arai",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Okinawa_prefectural_Peace_memorial_Museum-2007-06-27_4.jpg"
+    }
+  },
+  {
+    "id": 253,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "世界遺産「明治日本の産業革命遺産」の構成資産の一つで、幕末の洋式高炉の跡が残る「橋野鉄鉱山」がある岩手県の市はどこ？",
+    "answer": "釜石市",
+    "pref": 3,
+    "choices": [
+      "宮古市",
+      "大船渡市",
+      "遠野市"
+    ],
+    "explanation": "橋野鉄鉱山は岩手県釜石市橋野町にあります。",
+    "detail": [
+      "幕末に洋式高炉による製鉄が行われた場所で、高炉の跡は国の史跡に指定されています。",
+      "2015年に「明治日本の産業革命遺産」の構成資産として世界遺産に登録されました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Hashino-sanbankouroato.jpg/960px-Hashino-sanbankouroato.jpg",
+      "alt": "橋野高炉跡",
+      "caption": "橋野高炉跡",
+      "author": "のりまき at Japanese Wikipedia",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hashino-sanbankouroato.jpg"
+    }
+  },
+  {
+    "id": 254,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "茅葺き屋根の民家が多く残り、国の重要伝統的建造物群保存地区に選ばれた「かやぶきの里」（旧美山町）がある京都府の市はどこ？",
+    "answer": "南丹市",
+    "pref": 26,
+    "choices": [
+      "綾部市",
+      "亀岡市",
+      "福知山市"
+    ],
+    "explanation": "かやぶきの里は京都府南丹市美山町にあります。",
+    "detail": [
+      "美山町北地区には茅葺き屋根の民家が多く残り、国の重要伝統的建造物群保存地区に選ばれています。",
+      "美山町は2006年に周辺の町と合併して南丹市になりました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Kayabukinosato01.JPG/960px-Kayabukinosato01.JPG",
+      "alt": "美山町のかやぶきの里",
+      "caption": "美山町のかやぶきの里",
+      "author": "Kansai explorer",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kayabukinosato01.JPG"
+    }
   }
 ]
