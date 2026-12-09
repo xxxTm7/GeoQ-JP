@@ -141,10 +141,17 @@ body {
 /* ---- 解説ウィンドウ（画面中央・大きく） ---- */
 #explain {
   position: fixed; inset: 0; z-index: 5;
-  display: grid; place-items: center;
-  background: rgba(6, 14, 28, .55);
-  padding: 3vh 3vw;
+  background: rgba(6, 14, 28, .22);
 }
+#explain .explain-card { position: absolute; }
+/* 解答地点からパネルへの引き出し線（ドット風の破線を低fpsで流す） */
+#leader { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; shape-rendering: crispEdges; }
+#leader polyline { fill: none; stroke-width: 3; stroke-dasharray: 9 6; animation: march 1s steps(5) infinite; }
+#leader .ok { stroke: var(--gold); }
+#leader .ng { stroke: var(--coral); }
+#leader rect.ok { fill: var(--gold); stroke: #2a1a00; stroke-width: 3; }
+#leader rect.ng { fill: var(--coral); stroke: #2a1a00; stroke-width: 3; }
+@keyframes march { to { stroke-dashoffset: -15; } }
 #explain[hidden] { display: none; }
 .explain-card {
   width: min(1080px, 100%);
@@ -161,6 +168,10 @@ body {
 #answer-line { margin: 0; font-size: 1.25rem; }
 .explain-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 26px; min-height: 0; }
 .explain-body:has(#figure[hidden]) { grid-template-columns: 1fr; }
+/* 幅が狭いときは写真を上、本文を下に */
+.explain-card.narrow .explain-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 12px; }
+.explain-card.narrow #photo { max-height: 24vh; }
+.explain-card.narrow #figure figcaption { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
 .explain-text { min-height: 0; overflow-y: auto; padding-right: 6px; }  /* 収まらない時だけ中でスクロール */
 #explanation { margin: 0 0 .6em; font-size: 1.15rem; line-height: 1.9; }
 #explanation:empty { display: none; }
@@ -190,10 +201,9 @@ body {
   .stats { gap: 16px; }
   .stats dt { display: inline; margin-right: 4px; }
   .stats dd { display: inline; font-size: 1.05rem; }
-  #explain { padding: 10px; }
-  .explain-card { padding: 16px 14px 14px; gap: 10px; max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+  .explain-card { padding: 14px 14px 12px; gap: 8px; }
   .explain-body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 10px; }
-  #photo { max-height: 26vh; }
+  #photo, .explain-card.narrow #photo { max-height: 18vh; }
   #result { font-size: 1.5rem; }
   #answer-line { font-size: 1rem; }
   #explanation, #detail p { font-size: 1rem; line-height: 1.8; }

@@ -225,8 +225,76 @@ function answer(q, selected) {
 function openExplain() {
   el.explain.hidden = false;
   el.explain.querySelector('.explain-text').scrollTop = 0;
+  placeExplain();
   el.next.focus({ preventScroll: true });
 }
+
+// 解説パネルを、解答地点が隠れない位置に大きく置き、地点からパネルの見出しへ引き出し線を引く
+function placeExplain() {
+  if (el.explain.hidden) return;
+  const card = el.explain.querySelector('.explain-card');
+  const leader = document.getElementById('leader');
+  const vw = innerWidth, vh = innerHeight;
+  const a = labelState ? PixelEarth.targetAnchor() : null;
+  const M = vw <= 860 ? 10 : Math.round(vw * 0.03);
+  card.style.left = card.style.top = card.style.width = card.style.maxHeight = '';
+  leader.innerHTML = '';
+  if (!a) {                       // 地点がない問題は中央に置く
+    card.style.width = `${Math.min(1080, vw - M * 2)}px`;
+    card.style.left = `${(vw - card.offsetWidth) / 2}px`;
+    card.style.top = `${Math.max(M, (vh - card.offsetHeight) / 2)}px`;
+    return;
+  }
+  // 候補：地点の左・右・上・下。いちばん広く取れる場所にパネルを置く
+  const gap = vw <= 860 ? 26 : 60;
+  const fullW = Math.min(1080, vw - M * 2), fullH = vh - M * 2;
+  const cands = [
+    { side: 'left', w: Math.min(1080, a.left - gap - M), h: fullH },
+    { side: 'right', w: Math.min(1080, vw - a.right - gap - M), h: fullH },
+    { side: 'above', w: fullW, h: a.top - gap - M },
+    { side: 'below', w: fullW, h: vh - a.bottom - gap - M },
+  ].filter((c) => c.w >= 340 && c.h >= 240);
+  // 横長すぎ・縦長すぎを避けるため、面積に縦横比の補正をかけて比べる
+  const scoreOf = vw <= 860 ? (c) => c.h + (c.side === 'below' ? 60 : 0) : (c) => Math.min(c.w, c.h * 1.9) * Math.min(c.h, c.w / 1.2);
+  const best = cands.sort((x, y) => scoreOf(y) - scoreOf(x))[0] || { side: 'below', w: fullW, h: Math.max(240, vh - a.bottom - gap - M) };
+  card.classList.toggle('narrow', best.w < 720);
+  card.style.width = `${best.w}px`;
+  card.style.maxHeight = `${best.h}px`;
+  const cw = card.offsetWidth, ch = card.offsetHeight;
+  const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+  let x, y;
+  if (best.side === 'left') { x = a.left - gap - cw; y = clamp(a.cy - 44, M, vh - ch - M); }
+  else if (best.side === 'right') { x = a.right + gap; y = clamp(a.cy - 44, M, vh - ch - M); }
+  else if (best.side === 'above') { x = clamp(a.cx - cw / 2, M, vw - cw - M); y = a.top - gap - ch; }
+  else { x = clamp(a.cx - cw / 2, M, vw - cw - M); y = a.bottom + gap; }
+  card.style.left = `${x}px`;
+  card.style.top = `${y}px`;
+  // 引き出し線：地点 → パネルの一番近い辺（はみ出す場合は折れ線）
+  let pts;
+  if (best.side === 'left' || best.side === 'right') {
+    const ex = best.side === 'left' ? x + cw : x;
+    const ly = clamp(a.cy, y + 24, y + ch - 24);
+    const elbow = best.side === 'left' ? ex + 24 : ex - 24;
+    pts = ly === a.cy ? [[a.cx, a.cy], [ex, ly]] : [[a.cx, a.cy], [elbow, a.cy], [elbow, ly], [ex, ly]];
+  } else {
+    const ey = best.side === 'above' ? y + ch : y;
+    const lx = clamp(a.cx, x + 24, x + cw - 24);
+    const elbow = best.side === 'above' ? ey + 18 : ey - 18;
+    pts = lx === a.cx ? [[a.cx, a.cy], [lx, ey]] : [[a.cx, a.cy], [a.cx, elbow], [lx, elbow], [lx, ey]];
+  }
+  leader.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+  const ns = 'http://www.w3.org/2000/svg';
+  const line = document.createElementNS(ns, 'polyline');
+  line.setAttribute('points', pts.map((p) => p.map(Math.round).join(',')).join(' '));
+  line.setAttribute('class', labelState.ok ? 'ok' : 'ng');
+  leader.appendChild(line);
+  const dot = document.createElementNS(ns, 'rect');
+  dot.setAttribute('x', Math.round(a.cx) - 6); dot.setAttribute('y', Math.round(a.cy) - 6);
+  dot.setAttribute('width', 12); dot.setAttribute('height', 12);
+  dot.setAttribute('class', labelState.ok ? 'ok' : 'ng');
+  leader.appendChild(dot);
+}
+addEventListener('resize', () => setTimeout(placeExplain, 200));
 
 // 詳しい解説と画像（画像は出典・ライセンスを必ず表示）
 function renderDetail(q) {

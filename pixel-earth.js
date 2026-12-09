@@ -240,7 +240,9 @@ const PixelEarth = (() => {
   function targetAnchor() {
     if (!target || !target.box) return null;
     const [x0, y0, x1] = target.box;
-    return { left: x0 * PX, right: (x1 + 4) * PX, top: (y0 - 4) * PX, viewW: W * PX };
+    const y1 = target.box[3];
+    return { left: x0 * PX, right: (x1 + 4) * PX, top: (y0 - 4) * PX, viewW: W * PX,
+      cx: ((x0 + x1 + 1) / 2) * PX, cy: ((y0 + y1 + 1) / 2) * PX, bottom: (y1 + 4) * PX };
   }
   return { init, setLit, setTarget, targetAnchor };
 })();
