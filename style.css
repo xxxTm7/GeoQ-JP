@@ -140,7 +140,7 @@ body {
 #choices button.wrong { opacity: 1; border-color: var(--alert); background: rgba(255, 106, 92, .12); }
 #choices button.wrong .key { border-color: var(--alert); color: var(--alert); }
 
-#feedback { margin-top: 20px; min-height: 5em; }
+#feedback { margin-top: 20px; }
 #result { margin: 0; font-weight: 700; font-size: 1.05rem; }
 #result.ok { color: var(--sodium); }
 #result.ng { color: var(--alert); }
@@ -164,66 +164,61 @@ body {
 
 :focus-visible { outline: 2px solid var(--sodium); outline-offset: 3px; }
 
-/* ---- 解析パネル（地図とゲージ） ----
-   列島が右下に寄るので、空いた左上（日本海の上空）に計器を重ねる */
-#radar { grid-area: radar; position: relative; }
-#map { width: 100%; height: auto; display: block; overflow: visible; }
-.hud { position: absolute; top: 22px; left: 24px; display: flex; gap: 18px; align-items: center; }
+/* ---- 地図パネル ---- */
+#radar { grid-area: radar; position: sticky; top: 16px; }
+#map { width: 100%; height: auto; max-height: calc(100vh - 200px); display: block; overflow: visible; }
 
-.grid-line { stroke: rgba(111, 202, 187, .07); stroke-width: 1; }
-.pref rect, .pref polygon { fill: rgba(111, 202, 187, .03); stroke: var(--line-dim); stroke-width: 1; transition: fill .4s, stroke .4s; }
-.pref text { fill: #4f8a84; font-family: var(--mono); font-size: 11px; text-anchor: middle; dominant-baseline: central; transition: fill .4s; }
-.pref .code { font-family: var(--num); font-size: 7px; text-anchor: start; }
-.pref.lit polygon { fill: rgba(255, 181, 61, .78); stroke: var(--sodium); filter: url(#glow); }
-.pref.lit text { fill: #2a1600; }
-.pref.lost polygon { stroke: var(--alert); fill: rgba(255, 106, 92, .25); }
-.pref.lost text { fill: var(--alert); }
-.okinawa-frame { fill: none; stroke: var(--line-dim); stroke-dasharray: 3 3; }
+.grid-line { stroke: rgba(111, 202, 187, .06); stroke-width: 1; }
+.inset-frame { fill: none; stroke: var(--line-dim); stroke-dasharray: 4 4; }
+.pref {
+  fill: rgba(111, 202, 187, .07);
+  stroke: #3f7a74; stroke-width: .8; stroke-linejoin: round;
+  transition: fill .4s, stroke .4s;
+}
+.pref:hover { fill: rgba(111, 202, 187, .18); }
+.pref.lit { fill: var(--sodium); stroke: #ffd795; filter: url(#glow); }
+.pref.lost { fill: rgba(255, 106, 92, .45); stroke: var(--alert); }
 
 .reticle { pointer-events: none; }
-.reticle path { fill: none; stroke: var(--sodium); stroke-width: 2; }
+.reticle path { fill: none; stroke: var(--sodium); stroke-width: 2.5; }
 .reticle.ng path { stroke: var(--alert); }
-.reticle text { paint-order: stroke; stroke: var(--glass); stroke-width: 3px; fill: var(--sodium); font-family: var(--num); font-size: 9px; letter-spacing: .1em; }
+.reticle text {
+  paint-order: stroke; stroke: var(--glass); stroke-width: 4px;
+  fill: var(--sodium); font-family: var(--num); font-size: 15px; letter-spacing: .12em;
+}
+.reticle .r-name { font-family: var(--mono); font-size: 18px; letter-spacing: 0; }
 .reticle.ng text { fill: var(--alert); }
 .reticle .r-inner { transform-box: fill-box; transform-origin: center; animation: lock .55s cubic-bezier(.2, .8, .2, 1) both; }
 @keyframes lock { from { transform: scale(3.2) rotate(45deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
 
-.gauge-wrap { position: relative; width: 150px; height: 150px; flex: none; }
-.g-track { fill: none; stroke: var(--line-dim); stroke-width: 4; }
-.g-val { fill: none; stroke: var(--sodium); stroke-width: 4; transition: stroke-dashoffset .8s cubic-bezier(.2, .8, .2, 1); }
-.g-tick { stroke: var(--line-dim); stroke-width: 1; }
-.g-tick.major { stroke: var(--line); }
-.gauge-read {
-  position: absolute; inset: 0; margin: 0;
-  display: grid; place-content: center; grid-auto-flow: column; align-items: baseline;
-  font-family: var(--num); font-size: 2.4rem; font-weight: 600; color: var(--ink); line-height: 1;
-}
-.gauge-read small { font-size: .9rem; color: var(--line); margin-left: 2px; }
-.gauge-label {
-  position: absolute; left: 0; right: 0; bottom: 18px; margin: 0;
-  text-align: center; font-size: .75rem; letter-spacing: .3em; color: var(--line);
-}
-
-.stats { margin: 0; display: grid; gap: 6px; }
+.stats { margin: 14px 0 0; display: flex; gap: 28px; }
 .stats div { border-left: 1px solid var(--line-dim); padding-left: 10px; }
 .stats dt { font-size: .72rem; color: var(--line); letter-spacing: .15em; line-height: 1.4; }
 .stats dd { margin: 0; font-family: var(--num); font-size: 1.35rem; font-weight: 600; line-height: 1.15; }
 #reset { position: absolute; right: 28px; bottom: 22px; margin: 0; }
+
+/* ---- 詳しい解説と画像 ---- */
+#detail { margin-top: 14px; }
+#detail p { margin: 0 0 .7em; font-size: .95rem; line-height: 1.8; color: var(--ink); }
+#figure { margin: 16px 0 6px; border: 1px solid var(--line-dim); background: #050f13; }
+#figure[hidden] { display: none; }
+#photo { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; }
+#figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 12px; font-size: .82rem; color: #a9c9c3; }
+#credit { font-size: .72rem; color: #7fa8a2; }
+#credit a { color: inherit; text-underline-offset: 2px; }
+#credit a:hover { color: var(--line); }
+#next { margin-top: 20px; }
 
 /* ---- 狭い画面：地図を上、問題を下に ---- */
 @media (max-width: 860px) {
   #app { grid-template-columns: 1fr; grid-template-areas: "bar" "quiz" "radar"; padding: 14px 14px 32px; gap: 14px; }
   .brand-sub { display: none; }
   #quiz { min-height: 0; padding: 18px 16px; }
-  #radar { padding: 14px; }
-  .hud { top: 14px; left: 14px; gap: 10px; }
-  .gauge-wrap { width: 96px; height: 96px; }
-  .gauge-read { font-size: 1.5rem; }
-  .gauge-label { bottom: 6px; font-size: .6rem; letter-spacing: .2em; }
-  .stats { gap: 2px; }
-  .stats dt { font-size: .62rem; }
-  .stats dd { font-size: 1rem; }
-  #reset { right: 16px; bottom: 12px; }
+  #radar { position: relative; top: 0; padding: 14px; }
+  #map { max-height: none; }
+  .stats { gap: 16px; }
+  .stats dd { font-size: 1.1rem; }
+  #reset { right: 16px; bottom: 14px; }
   #question { font-size: 1.08rem; min-height: 5.4em; }
 }
 @media (max-width: 480px) {

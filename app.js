@@ -5,14 +5,11 @@ const STORAGE_KEY = 'geoq-jp-score';    // { correct, answered }（従来どお�
 const MAP_KEY = 'geoq-jp-lit';          // 点灯済み都道府県コードの配列
 const TYPE_INTERVAL_MS = 60;            // 1文字あたりの表示間隔
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const CELL = 44;                        // 地図の1マス（SVG座標）
-const PAD = 3;                          // マス同士の隙間の半分
 
 const el = {
   correct: document.getElementById('correct'),
   answered: document.getElementById('answered'),
   lit: document.getElementById('lit'),
-  rate: document.getElementById('rate'),
   reset: document.getElementById('reset'),
   qno: document.getElementById('qno'),
   category: document.getElementById('category'),
@@ -22,7 +19,11 @@ const el = {
   explanation: document.getElementById('explanation'),
   next: document.getElementById('next'),
   map: document.getElementById('map'),
-  gauge: document.getElementById('gauge'),
+  detail: document.getElementById('detail'),
+  figure: document.getElementById('figure'),
+  photo: document.getElementById('photo'),
+  caption: document.getElementById('caption'),
+  credit: document.getElementById('credit'),
   clock: document.getElementById('clock'),
 };
 
@@ -71,120 +72,74 @@ function svg(tag, attrs = {}, parent) {
   if (parent) parent.appendChild(n);
   return n;
 }
-// 角を1つ落とした四角形（HUDのタイル）
-function chamfer(x, y, w, h, c = 7) {
-  return `${x},${y} ${x + w - c},${y} ${x + w},${y + c} ${x + w},${y + h} ${x},${y + h}`;
-}
 
 // ---- 地図 ----
-const prefNodes = new Map(); // code -> <g>
+const prefNodes = new Map(); // code -> <path>
 let reticleLayer = null;
 
 function buildMap() {
-  const cols = 14, rows = 13.6;
-  const W = cols * CELL, H = rows * CELL;
-  el.map.setAttribute('viewBox', `-6 -6 ${W + 12} ${H + 12}`);
-
+  el.map.setAttribute('viewBox', MAP_VIEWBOX);
   const defs = svg('defs', {}, el.map);
   const f = svg('filter', { id: 'glow', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs);
-  svg('feGaussianBlur', { stdDeviation: '3', result: 'b' }, f);
+  svg('feGaussianBlur', { stdDeviation: '4', result: 'b' }, f);
   const m = svg('feMerge', {}, f);
   svg('feMergeNode', { in: 'b' }, m);
   svg('feMergeNode', { in: 'SourceGraphic' }, m);
 
-  // 背景の方眼
+  // 経緯線風の方眼（装飾）
+  const [vx, vy, vw, vh] = MAP_VIEWBOX.split(' ').map(Number);
   const grid = svg('g', { 'aria-hidden': 'true' }, el.map);
-  for (let i = 0; i <= cols; i++) svg('line', { class: 'grid-line', x1: i * CELL, y1: 0, x2: i * CELL, y2: H }, grid);
-  for (let j = 0; j <= Math.floor(rows); j++) svg('line', { class: 'grid-line', x1: 0, y1: j * CELL, x2: W, y2: j * CELL }, grid);
+  for (let x = vx; x <= vx + vw; x += 60) svg('line', { class: 'grid-line', x1: x, y1: vy, x2: x, y2: vy + vh }, grid);
+  for (let y = vy; y <= vy + vh; y += 60) svg('line', { class: 'grid-line', x1: vx, y1: y, x2: vx + vw, y2: y }, grid);
 
-  // 沖縄の囲み（離れた位置に置いていることを示す）
-  const oki = PREFECTURES.find((p) => p.code === 47);
-  svg('rect', { class: 'okinawa-frame', x: oki.x * CELL - 4, y: oki.y * CELL - 4, width: CELL + 8, height: CELL + 8 }, el.map);
+  // 奄美・沖縄のインセット枠
+  const I = MAP_INSET;
+  svg('rect', { class: 'inset-frame', x: I.x, y: I.y, width: I.w, height: I.h }, el.map);
 
-  for (const p of PREFECTURES) {
-    const x = p.x * CELL + PAD, y = p.y * CELL + PAD;
-    const w = (p.w || 1) * CELL - PAD * 2, h = (p.h || 1) * CELL - PAD * 2;
-    const g = svg('g', { class: 'pref', 'data-code': p.code }, el.map);
-    svg('title', {}, g).textContent = p.name;
-    svg('polygon', { points: chamfer(x, y, w, h) }, g);
-    const t = svg('text', { x: x + w / 2, y: y + h / 2 + 3 }, g);
-    t.textContent = p.short;
-    if (p.short.length >= 3 && !p.w) t.setAttribute('font-size', '9.5');
-    const c = svg('text', { class: 'code', x: x + 3, y: y + 7 }, g);
-    c.textContent = String(p.code).padStart(2, '0');
-    prefNodes.set(p.code, g);
+  const land = svg('g', { class: 'land' }, el.map);
+  for (const code of Object.keys(PREF_PATHS).map(Number)) {
+    const path = svg('path', { class: 'pref', d: PREF_PATHS[code], 'data-code': code }, land);
+    svg('title', {}, path).textContent = PREF_NAMES[code];
+    prefNodes.set(code, path);
   }
   reticleLayer = svg('g', { 'aria-hidden': 'true' }, el.map);
 }
 
 function renderLit() {
-  for (const [code, g] of prefNodes) g.classList.toggle('lit', lit.has(code));
+  for (const [code, node] of prefNodes) node.classList.toggle('lit', lit.has(code));
   el.lit.textContent = lit.size;
 }
 
 // 解答した都道府県にロックオン表示を出す
 function showReticle(code, ok) {
   reticleLayer.innerHTML = '';
-  const p = PREFECTURES.find((q) => q.code === code);
-  if (!p) return;
-  const w = (p.w || 1) * CELL, h = (p.h || 1) * CELL;
-  const x = p.x * CELL, y = p.y * CELL, s = 10, o = 5;
+  const node = prefNodes.get(code);
+  if (!node) return;
+  const bb = node.getBBox();
+  // 小さい県でも照準が見えるよう最小サイズを確保
+  const size = Math.max(bb.width, bb.height, 36);
+  const cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
+  const L = cx - size / 2 - 8, T = cy - size / 2 - 8, R = cx + size / 2 + 8, B = cy + size / 2 + 8, s = 12;
   const r = svg('g', { class: `reticle${ok ? '' : ' ng'}` }, reticleLayer);
   const inner = svg('g', { class: 'r-inner' }, r);
-  const L = x - o, T = y - o, R = x + w + o, B = y + h + o;
   svg('path', {
     d: `M${L},${T + s}V${T}H${L + s} M${R - s},${T}H${R}V${T + s} M${R},${B - s}V${B}H${R - s} M${L + s},${B}H${L}V${B - s}`,
   }, inner);
-  // 地図の右端に近いときはラベルを左側に出す
-  const right = R + 6 + 60 < 14 * CELL;
-  const label = svg('text', { x: right ? R + 6 : L - 6, y: T + 8, 'text-anchor': right ? 'start' : 'end' }, r);
-  label.textContent = ok ? 'LOCKED' : 'MISSED';
-  const name = svg('text', { x: right ? R + 6 : L - 6, y: T + 20, 'text-anchor': right ? 'start' : 'end' }, r);
-  name.textContent = p.name;
-
-  const g = prefNodes.get(code);
-  if (!ok && g && !lit.has(code)) {
-    g.classList.add('lost');
-  }
+  const [vx, , vw] = MAP_VIEWBOX.split(' ').map(Number);
+  const right = R + 140 < vx + vw;
+  const tx = right ? R + 8 : L - 8, anchor = right ? 'start' : 'end';
+  svg('text', { x: tx, y: T + 12, 'text-anchor': anchor }, r).textContent = ok ? 'LOCKED' : 'MISSED';
+  svg('text', { x: tx, y: T + 32, 'text-anchor': anchor, class: 'r-name' }, r).textContent = PREF_NAMES[code];
+  if (!ok && !lit.has(code)) node.classList.add('lost');
 }
 function clearReticle() {
   if (reticleLayer) reticleLayer.innerHTML = '';
-  for (const g of prefNodes.values()) g.classList.remove('lost');
-}
-
-// ---- 解析率ゲージ（正解数 / 解答数） ----
-const G = { cx: 60, cy: 60, r: 50, start: 135, sweep: 270 };
-let gaugeVal = null;
-function polar(deg, r) {
-  const a = (deg * Math.PI) / 180;
-  return [G.cx + r * Math.cos(a), G.cy + r * Math.sin(a)];
-}
-function buildGauge() {
-  const [sx, sy] = polar(G.start, G.r);
-  const [ex, ey] = polar(G.start + G.sweep, G.r);
-  const d = `M${sx},${sy} A${G.r},${G.r} 0 1 1 ${ex},${ey}`;
-  svg('path', { class: 'g-track', d }, el.gauge);
-  gaugeVal = svg('path', { class: 'g-val', d }, el.gauge);
-  const len = gaugeVal.getTotalLength();
-  gaugeVal.style.strokeDasharray = len;
-  gaugeVal.style.strokeDashoffset = len;
-  gaugeVal.dataset.len = len;
-  for (let i = 0; i <= 20; i++) {
-    const deg = G.start + (G.sweep * i) / 20;
-    const major = i % 5 === 0;
-    const [x1, y1] = polar(deg, G.r + 5);
-    const [x2, y2] = polar(deg, G.r + (major ? 11 : 8));
-    svg('line', { class: `g-tick${major ? ' major' : ''}`, x1, y1, x2, y2 }, el.gauge);
-  }
+  for (const n of prefNodes.values()) n.classList.remove('lost');
 }
 
 function renderScore() {
   el.correct.textContent = score.correct;
   el.answered.textContent = score.answered;
-  const rate = score.answered ? Math.round((score.correct / score.answered) * 100) : null;
-  el.rate.textContent = rate === null ? '--' : rate;
-  const len = Number(gaugeVal.dataset.len);
-  gaugeVal.style.strokeDashoffset = len * (1 - (rate || 0) / 100);
 }
 
 el.reset.addEventListener('click', () => {
@@ -238,6 +193,9 @@ async function showQuestion() {
   el.result.textContent = '';
   el.result.className = '';
   el.explanation.textContent = '';
+  el.detail.innerHTML = '';
+  el.figure.hidden = true;
+  el.photo.removeAttribute('src');
   el.next.hidden = true;
   el.choices.innerHTML = '';
   clearReticle();
@@ -285,9 +243,37 @@ function answer(q, selected) {
 
   el.result.textContent = isCorrect ? '正解。解析完了' : `不正解。正解は「${q.answer}」`;
   el.result.className = isCorrect ? 'ok' : 'ng';
-  el.explanation.textContent = q.explanation || '';
+  // 詳しい解説がある問題は、短い解説と内容が重なるのでそちらだけ表示する
+  el.explanation.textContent = (q.detail && q.detail.length) ? '' : (q.explanation || '');
+  renderDetail(q);
   el.next.hidden = false;
-  el.next.focus();
+  el.next.focus({ preventScroll: true });
+}
+
+// 詳しい解説と画像（画像は出典・ライセンスを必ず表示）
+function renderDetail(q) {
+  for (const para of q.detail || []) {
+    const p = document.createElement('p');
+    p.textContent = para;
+    el.detail.appendChild(p);
+  }
+  const img = q.image;
+  if (img && img.src) {
+    el.photo.src = img.src;
+    el.photo.alt = img.alt || '';
+    el.caption.textContent = img.caption || '';
+    el.credit.textContent = '';
+    const src = document.createElement('a');
+    src.href = img.page; src.target = '_blank'; src.rel = 'noopener';
+    src.textContent = `撮影：${img.author}`;
+    const lic = document.createElement('a');
+    lic.href = img.licenseUrl; lic.target = '_blank'; lic.rel = 'noopener license';
+    lic.textContent = img.license;
+    el.credit.append(src, ' / ', lic, '（Wikimedia Commons）');
+    el.figure.hidden = false;
+    // 画像が読めなかったときは枠ごと隠す
+    el.photo.onerror = () => { el.figure.hidden = true; };
+  }
 }
 
 el.next.addEventListener('click', showQuestion);
@@ -310,7 +296,6 @@ setInterval(tick, 1000);
 
 // ---- 起動 ----
 buildMap();
-buildGauge();
 renderLit();
 renderScore();
 

@@ -7,25 +7,27 @@
 - 4択で解答（選択肢の並びは毎回シャッフル）
 - 全問を出し切るまで同じ問題は出ない、ランダム出題
 - 正解数・解答数を `localStorage` に記録（「記録をリセット」で消去）
-- 都市データHUD風デザイン：解析率（＝正解数 ÷ 解答数）をゲージで表示
-- 正解した問題の都道府県が日本地図上で点灯し、蓄積される（`localStorage` の `geoq-jp-lit`）
+- 都市データHUD風デザイン。正解した問題の都道府県が日本地図上で点灯し、蓄積される（`localStorage` の `geoq-jp-lit`）
+- 解答後に詳しい解説と関連画像を表示（画像には撮影者・ライセンス・出典ページへのリンクを表示）
 - キーボードの 1〜4 で選択肢を選べる
 
-## 地図について
-日本地図は47都道府県を正方形のマスで並べた**自作のタイルマップ**（`prefectures.js`）。実際の形状ではなく、隣接関係をおおまかに保った模式図。外部の地図データは使っていないので、地図に関する第三者ライセンスはない。
-フォントは Google Fonts の Chakra Petch と M PLUS 1 Code（いずれも SIL Open Font License 1.1）を読み込んでいる。
+## 素材の出典とライセンス
+- **日本地図**：[Natural Earth](https://www.naturalearthdata.com/) 1:10m Cultural Vectors「Admin 1 – States, Provinces」から都道府県境を抽出し、簡略化して SVG パスに変換したもの（`japan-map.js`）。Natural Earth のデータはパブリックドメイン。奄美・沖縄は左上の枠内に移動して表示し、小笠原諸島・大東諸島などの遠隔の島は省略している。
+- **写真**：すべて [Wikimedia Commons](https://commons.wikimedia.org/) の画像を直接読み込んでいる（ファイルは同梱していない）。撮影者とライセンス（CC BY / CC BY-SA / CC0）は `data/questions.json` の `image` に記録し、画面にも表示している。
+- **フォント**：Google Fonts の Chakra Petch と M PLUS 1 Code（いずれも SIL Open Font License 1.1）。
 
 ## ファイル構成
 ```
 index.html          画面
 style.css           HUD風スタイル
-prefectures.js      都道府県タイルマップの配置データ
+prefectures.js      都道府県名（JISコード→名前）
+japan-map.js        都道府県境の SVG パス（Natural Earth から生成）
 app.js              出題・表示・記録・地図・ゲージのロジック
 data/questions.json 問題データ
 ```
 
 ## 問題の追加方法
-`data/questions.json` に次の形式で追記する。`choices` は不正解の選択肢3つ。`pref` は正解の地名が属する都道府県の JIS コード（1〜47。例：東京都=13）で、正解時に地図のそのマスが点灯する。省略すると地図は変化しない。
+`data/questions.json` に次の形式で追記する。`choices` は不正解の選択肢3つ。`pref` は正解の地名が属する都道府県の JIS コード（1〜47。例：東京都=13）で、正解時に地図のそのマスが点灯する。省略すると地図は変化しない。`detail` と `image` は任意。画像はライセンスが明確なものだけを使い、`author`・`license`・`page` を必ず入れる。
 ```json
 {
   "id": 9,
@@ -34,7 +36,13 @@ data/questions.json 問題データ
   "answer": "正解",
   "pref": 13,
   "choices": ["不正解1", "不正解2", "不正解3"],
-  "explanation": "解説（任意）"
+  "explanation": "短い解説（detail が無いときに表示）",
+  "detail": ["詳しい解説の段落1", "段落2"],
+  "image": {
+    "src": "画像URL", "alt": "代替テキスト", "caption": "キャプション",
+    "author": "撮影者", "license": "CC BY 4.0", "licenseUrl": "ライセンスURL",
+    "page": "Wikimedia Commons のファイルページURL"
+  }
 }
 ```
 

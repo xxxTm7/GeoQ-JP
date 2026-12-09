@@ -25,29 +25,28 @@
       <div id="feedback">
         <p id="result" aria-live="polite"></p>
         <p id="explanation"></p>
+        <div id="detail"></div>
+        <figure id="figure" hidden>
+          <img id="photo" alt="" loading="lazy" decoding="async">
+          <figcaption><span id="caption"></span><small id="credit"></small></figcaption>
+        </figure>
       </div>
       <button id="next" type="button" class="cmd" hidden>次の問題へ</button>
     </section>
 
-    <section id="radar" class="panel" aria-label="解析状況">
+    <section id="radar" class="panel" aria-label="解答状況の地図">
       <span class="corner tl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
       <svg id="map" role="img" aria-label="正解した都道府県が点灯する日本地図"></svg>
-      <div class="hud">
-        <div class="gauge-wrap">
-          <svg id="gauge" viewBox="0 0 120 120" aria-hidden="true"></svg>
-          <p class="gauge-read"><span id="rate">--</span><small>%</small></p>
-          <p class="gauge-label">解析率</p>
-        </div>
-        <dl class="stats" id="score">
-          <div><dt>正解</dt><dd id="correct">0</dd></div>
-          <div><dt>解答</dt><dd id="answered">0</dd></div>
-          <div><dt>点灯</dt><dd><span id="lit">0</span>/47</dd></div>
-        </dl>
-      </div>
+      <dl class="stats" id="score">
+        <div><dt>正解</dt><dd id="correct">0</dd></div>
+        <div><dt>解答</dt><dd id="answered">0</dd></div>
+        <div><dt>点灯</dt><dd><span id="lit">0</span>/47</dd></div>
+      </dl>
       <button id="reset" type="button" class="cmd ghost">記録をリセット</button>
     </section>
   </main>
   <script src="prefectures.js"></script>
+  <script src="japan-map.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -5,8 +5,26 @@
     "question": "日本の市町村のうち、面積が最も大きいのはどこ？",
     "answer": "高山市",
     "pref": 21,
-    "choices": ["浜松市", "日光市", "北見市"],
-    "explanation": "岐阜県高山市の面積は約2,178km²で、東京都とほぼ同じ広さです。"
+    "choices": [
+      "浜松市",
+      "日光市",
+      "北見市"
+    ],
+    "explanation": "岐阜県高山市の面積は約2,178km²で、東京都とほぼ同じ広さです。",
+    "detail": [
+      "高山市は2005年に周辺の9町村と合併し、面積が約2,178km²の日本一広い市町村になりました。東京都（約2,200km²）とほぼ同じ広さです。",
+      "市の面積の約92％を山林が占めています。選択肢の浜松市・日光市・北見市も、面積が全国上位の市です。",
+      "写真の「古い町並み」（三町）は、江戸時代の城下町・商家町の姿を残し、国の重要伝統的建造物群保存地区に選定されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Takayama_Old_Town_%28Sanmachi_Suji%29_%2835819349621%29.jpg/960px-Takayama_Old_Town_%28Sanmachi_Suji%29_%2835819349621%29.jpg",
+      "alt": "高山市の古い町並み（三町）",
+      "caption": "高山市の古い町並み（三町）",
+      "author": "Ankur P",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Takayama_Old_Town_(Sanmachi_Suji)_(35819349621).jpg"
+    }
   },
   {
     "id": 2,
@@ -14,8 +32,26 @@
     "question": "47都道府県のうち、面積が最も小さいのはどこ？",
     "answer": "香川県",
     "pref": 37,
-    "choices": ["大阪府", "東京都", "沖縄県"],
-    "explanation": "香川県が最小で、次いで大阪府です。"
+    "choices": [
+      "大阪府",
+      "東京都",
+      "沖縄県"
+    ],
+    "explanation": "香川県が最小で、次いで大阪府です。",
+    "detail": [
+      "香川県の面積は約1,877km²で、2位の大阪府（約1,905km²）との差は30km²ほどです。",
+      "県庁所在地は高松市です。岡山県倉敷市と香川県坂出市の間は瀬戸大橋で結ばれています。",
+      "写真は高松市にある栗林公園で、国の特別名勝に指定されている大名庭園です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Ritsurin_garden_kangetsu_bridge.jpg/960px-Ritsurin_garden_kangetsu_bridge.jpg",
+      "alt": "栗林公園の南湖と観月橋",
+      "caption": "栗林公園（高松市）の南湖と観月橋",
+      "author": "ブルーノ・プラス",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ritsurin_garden_kangetsu_bridge.jpg"
+    }
   },
   {
     "id": 3,
@@ -23,8 +59,26 @@
     "question": "1543年、ポルトガル人によって鉄砲が伝えられたとされる種子島は、現在のどの都道府県に属する？",
     "answer": "鹿児島県",
     "pref": 46,
-    "choices": ["長崎県", "宮崎県", "熊本県"],
-    "explanation": "種子島は鹿児島県の大隅諸島に属します。"
+    "choices": [
+      "長崎県",
+      "宮崎県",
+      "熊本県"
+    ],
+    "explanation": "種子島は鹿児島県の大隅諸島に属します。",
+    "detail": [
+      "通説では、1543年にポルトガル人を乗せた船が種子島に漂着し、島主の種子島時尭が鉄砲を買い取ったとされます。伝来の年については1542年とする説もあります。",
+      "その後、島の刀鍛冶が複製を試み、国産化が進みました。このため当時の火縄銃は「種子島」とも呼ばれました。",
+      "種子島には西之表市・中種子町・南種子町の1市2町があり、南種子町にはJAXAの種子島宇宙センターがあります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/TanegashimaGun.jpg/960px-TanegashimaGun.jpg",
+      "alt": "火縄銃（種子島銃）",
+      "caption": "火縄銃（種子島銃）",
+      "author": "PHGCOM",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:TanegashimaGun.jpg"
+    }
   },
   {
     "id": 4,
@@ -32,8 +86,26 @@
     "question": "本州最南端の岬「潮岬」がある自治体はどこ？",
     "answer": "串本町",
     "pref": 30,
-    "choices": ["白浜町", "那智勝浦町", "室戸市"],
-    "explanation": "潮岬は和歌山県東牟婁郡串本町にあります。"
+    "choices": [
+      "白浜町",
+      "那智勝浦町",
+      "室戸市"
+    ],
+    "explanation": "潮岬は和歌山県東牟婁郡串本町にあります。",
+    "detail": [
+      "潮岬は和歌山県串本町にある本州最南端の岬で、岬には明治時代初期に建てられた洋式灯台の潮岬灯台があります。",
+      "串本町には、海岸に岩柱が並ぶ橋杭岩や、くしもと大橋で本州と結ばれた紀伊大島もあります。1890年には紀伊大島の沖でオスマン帝国の軍艦エルトゥールル号が遭難し、住民が救助にあたりました。",
+      "選択肢の白浜町と那智勝浦町も和歌山県の町ですが、室戸市は高知県の市です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Cape_Shionomisaki_%2821952677209%29.jpg/960px-Cape_Shionomisaki_%2821952677209%29.jpg",
+      "alt": "潮岬",
+      "caption": "潮岬（和歌山県串本町）",
+      "author": "hiroaki",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Cape_Shionomisaki_(21952677209).jpg"
+    }
   },
   {
     "id": 5,
@@ -41,8 +113,26 @@
     "question": "縁結びの神として知られる出雲大社がある市はどこ？",
     "answer": "出雲市",
     "pref": 32,
-    "choices": ["松江市", "米子市", "鳥取市"],
-    "explanation": "出雲大社は島根県出雲市大社町にあります。"
+    "choices": [
+      "松江市",
+      "米子市",
+      "鳥取市"
+    ],
+    "explanation": "出雲大社は島根県出雲市大社町にあります。",
+    "detail": [
+      "出雲大社の主祭神は大国主大神です。本殿は国宝に指定されています。",
+      "旧暦10月は一般に「神無月」と呼ばれますが、全国の神々が出雲に集まるという伝承から、出雲では「神在月」と呼ばれます。",
+      "参拝の作法は一般的な神社の「二拝二拍手一拝」ではなく、「二拝四拍手一拝」とされています。写真は拝殿です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Haiden_of_Izumo-taisha-1.JPG/960px-Haiden_of_Izumo-taisha-1.JPG",
+      "alt": "出雲大社の拝殿",
+      "caption": "出雲大社 拝殿（島根県出雲市）",
+      "author": "Saigen Jiro",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+      "page": "https://commons.wikimedia.org/wiki/File:Haiden_of_Izumo-taisha-1.JPG"
+    }
   },
   {
     "id": 6,
@@ -50,8 +140,26 @@
     "question": "日本の「市」のうち、人口が最も多いのはどこ？（東京23区は市ではないので除く）",
     "answer": "横浜市",
     "pref": 14,
-    "choices": ["大阪市", "名古屋市", "札幌市"],
-    "explanation": "市としては横浜市が最多で、大阪市がそれに続きます。"
+    "choices": [
+      "大阪市",
+      "名古屋市",
+      "札幌市"
+    ],
+    "explanation": "市としては横浜市が最多で、大阪市がそれに続きます。",
+    "detail": [
+      "横浜市の人口は2025年の国勢調査で約375万人で、市としては全国最多です。2位の大阪市は約281万人です。",
+      "横浜市は18の行政区に分かれた政令指定都市です。1859年に開港して以来、港町として発展しました。",
+      "写真はみなとみらい21地区で、横浜ランドマークタワーや観覧車のコスモクロック21が見えます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/20250105_Minato_Mirai_21_%28Landmark_Tower%2C_Queen%27s_Square_Yokohama%2C_Cosmo_Clock_21%29_080219.jpg/960px-20250105_Minato_Mirai_21_%28Landmark_Tower%2C_Queen%27s_Square_Yokohama%2C_Cosmo_Clock_21%29_080219.jpg",
+      "alt": "みなとみらい21地区",
+      "caption": "みなとみらい21地区（横浜市西区）",
+      "author": "Matthide127",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+      "page": "https://commons.wikimedia.org/wiki/File:20250105_Minato_Mirai_21_(Landmark_Tower,_Queen%27s_Square_Yokohama,_Cosmo_Clock_21)_080219.jpg"
+    }
   },
   {
     "id": 7,
@@ -59,8 +167,26 @@
     "question": "次のうち、海に面していない県はどれ？",
     "answer": "栃木県",
     "pref": 9,
-    "choices": ["茨城県", "千葉県", "静岡県"],
-    "explanation": "海に面していない内陸県は、栃木・群馬・埼玉・山梨・長野・岐阜・滋賀・奈良の8県です。"
+    "choices": [
+      "茨城県",
+      "千葉県",
+      "静岡県"
+    ],
+    "explanation": "海に面していない内陸県は、栃木・群馬・埼玉・山梨・長野・岐阜・滋賀・奈良の8県です。",
+    "detail": [
+      "海に面していない内陸県は、栃木・群馬・埼玉・山梨・長野・岐阜・滋賀・奈良の8県です。選択肢の茨城県・千葉県・静岡県はいずれも太平洋に面しています。",
+      "栃木県の日光には徳川家康を祀る日光東照宮があり、「日光の社寺」として1999年に世界遺産に登録されました。",
+      "写真は日光東照宮の陽明門で、国宝に指定されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Nikko_Toshogu_Yomeimon_Gate_2024.jpg/960px-Nikko_Toshogu_Yomeimon_Gate_2024.jpg",
+      "alt": "日光東照宮の陽明門",
+      "caption": "日光東照宮 陽明門（栃木県日光市）",
+      "author": "Jpatokal",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Nikko_Toshogu_Yomeimon_Gate_2024.jpg"
+    }
   },
   {
     "id": 8,
@@ -68,7 +194,341 @@
     "question": "日本三景の一つ「天橋立」がある市はどこ？",
     "answer": "宮津市",
     "pref": 26,
-    "choices": ["舞鶴市", "福知山市", "敦賀市"],
-    "explanation": "天橋立は京都府宮津市にあります。日本三景の残り2つは松島（宮城県）と宮島（広島県）です。"
+    "choices": [
+      "舞鶴市",
+      "福知山市",
+      "敦賀市"
+    ],
+    "explanation": "天橋立は京都府宮津市にあります。日本三景の残り2つは松島（宮城県）と宮島（広島県）です。",
+    "detail": [
+      "天橋立は、宮津湾と阿蘇海を隔てる長さ約3.6kmの砂州で、松並木が続いています。国の特別名勝に指定されています。",
+      "日本三景は天橋立・松島（宮城県）・宮島（広島県）の3か所です。",
+      "写真は北側の傘松公園からの眺めです。高台から股の間に景色をのぞく「股のぞき」で知られます。室町時代には雪舟が「天橋立図」を描いています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Amanohashidate_view_from_Kasamatsu_Park01s3s4410.jpg/960px-Amanohashidate_view_from_Kasamatsu_Park01s3s4410.jpg",
+      "alt": "傘松公園から見た天橋立",
+      "caption": "傘松公園から見た天橋立（京都府宮津市）",
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Amanohashidate_view_from_Kasamatsu_Park01s3s4410.jpg"
+    }
+  },
+  {
+    "id": 9,
+    "category": "地理",
+    "question": "日本最大の湖「琵琶湖」がある県はどこ？",
+    "answer": "滋賀県",
+    "pref": 25,
+    "choices": [
+      "岐阜県",
+      "福井県",
+      "三重県"
+    ],
+    "explanation": "琵琶湖は滋賀県にあります。",
+    "detail": [
+      "琵琶湖の面積は約669km²で、日本最大の湖です。滋賀県の面積の約6分の1を占めています。",
+      "琵琶湖から流れ出る川は瀬田川・宇治川と名前を変え、下流では淀川となって大阪湾に注ぎます。京阪神地域の重要な水源です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Otsu_Omi-jingu_View_to_Lake_Biwa_1.jpg/960px-Otsu_Omi-jingu_View_to_Lake_Biwa_1.jpg",
+      "alt": "近江神宮（大津市）から見た琵琶湖",
+      "caption": "近江神宮（大津市）から見た琵琶湖",
+      "author": "Zairon",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Otsu_Omi-jingu_View_to_Lake_Biwa_1.jpg"
+    }
+  },
+  {
+    "id": 10,
+    "category": "地理",
+    "question": "「日本最北端の地」の碑が立つ宗谷岬がある市はどこ？",
+    "answer": "稚内市",
+    "pref": 1,
+    "choices": [
+      "根室市",
+      "網走市",
+      "留萌市"
+    ],
+    "explanation": "宗谷岬は北海道稚内市にあります。",
+    "detail": [
+      "宗谷岬は北海道稚内市にある岬で、日本が実際に統治している範囲では最北端にあたります。",
+      "宗谷海峡をはさんだ対岸はロシアのサハリンで、天気のよい日には岬から島影が見えることがあります。",
+      "選択肢の根室市には、日本本土の最東端とされる納沙布岬があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/The_northernmost_point_of_Japan_monument_in_Soya_cape.jpg/960px-The_northernmost_point_of_Japan_monument_in_Soya_cape.jpg",
+      "alt": "宗谷岬の「日本最北端の地」の碑",
+      "caption": "宗谷岬の「日本最北端の地」の碑",
+      "author": "Suicasmo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:The_northernmost_point_of_Japan_monument_in_Soya_cape.jpg"
+    }
+  },
+  {
+    "id": 11,
+    "category": "文化",
+    "question": "「白鷺城」とも呼ばれる世界遺産の城がある市はどこ？",
+    "answer": "姫路市",
+    "pref": 28,
+    "choices": [
+      "明石市",
+      "加古川市",
+      "岡山市"
+    ],
+    "explanation": "姫路城は兵庫県姫路市にあります。",
+    "detail": [
+      "姫路城は、1993年に法隆寺地域の仏教建造物とともに日本で最初の世界文化遺産に登録されました。",
+      "白い漆喰で塗られた城の姿が、白鷺が羽を広げたように見えることから「白鷺城」と呼ばれます。大天守は国宝に指定されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Himeji_castle_in_may_2015.jpg/960px-Himeji_castle_in_may_2015.jpg",
+      "alt": "姫路城（2015年）",
+      "caption": "姫路城（2015年）",
+      "author": "Nikos Kitsakis",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg"
+    }
+  },
+  {
+    "id": 12,
+    "category": "地理",
+    "question": "日本一長い川「信濃川」が日本海に注ぐ河口がある市はどこ？",
+    "answer": "新潟市",
+    "pref": 15,
+    "choices": [
+      "長岡市",
+      "上越市",
+      "富山市"
+    ],
+    "explanation": "信濃川は新潟市で日本海に注ぎます。",
+    "detail": [
+      "信濃川の長さは367kmで、日本で最も長い川です。",
+      "上流の長野県内では「千曲川」と呼ばれ、新潟県に入ると「信濃川」と呼び名が変わります。",
+      "写真は新潟市の中心部で、信濃川に架かる萬代橋が見えます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Shinano_River_seen_from_Toki_Messe_20070430-02.JPG/960px-Shinano_River_seen_from_Toki_Messe_20070430-02.JPG",
+      "alt": "朱鷺メッセから見た信濃川と萬代橋（新潟市）",
+      "caption": "朱鷺メッセから見た信濃川と萬代橋（新潟市）",
+      "author": "DAI-nk",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Shinano_River_seen_from_Toki_Messe_20070430-02.JPG"
+    }
+  },
+  {
+    "id": 13,
+    "category": "産業",
+    "question": "さくらんぼ（おうとう）の収穫量が日本一の県はどこ？",
+    "answer": "山形県",
+    "pref": 6,
+    "choices": [
+      "山梨県",
+      "青森県",
+      "北海道"
+    ],
+    "explanation": "さくらんぼの収穫量は山形県が全国1位です。",
+    "detail": [
+      "農林水産省の統計（2024年産）では、山形県のさくらんぼの収穫量は約8,590tで、全国（約11,500t）の約4分の3を占めています。",
+      "代表的な品種には「佐藤錦」があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/YamagataCherries.jpg/960px-YamagataCherries.jpg",
+      "alt": "山形県産のさくらんぼ",
+      "caption": "山形県産のさくらんぼ",
+      "author": "Rei (en.wikipedia)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:YamagataCherries.jpg"
+    }
+  },
+  {
+    "id": 14,
+    "category": "地理",
+    "question": "日本最西端の島「与那国島」がある都道府県はどこ？",
+    "answer": "沖縄県",
+    "pref": 47,
+    "choices": [
+      "鹿児島県",
+      "長崎県",
+      "東京都"
+    ],
+    "explanation": "与那国島は沖縄県八重山郡与那国町に属します。",
+    "detail": [
+      "与那国島は日本の最西端にある島で、島全体が沖縄県与那国町です。",
+      "台湾までは約110kmと近く、条件がよい日には島から台湾の山々が見えることがあります。",
+      "写真は島の西端・西崎（いりざき）に立つ「日本国最西端之地」の碑です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/The-westernmost-monument-yomaguni.jpg/960px-The-westernmost-monument-yomaguni.jpg",
+      "alt": "与那国島の日本最西端の碑",
+      "caption": "与那国島の日本最西端の碑",
+      "author": "Tokyo-Good",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:The-westernmost-monument-yomaguni.jpg"
+    }
+  },
+  {
+    "id": 15,
+    "category": "地理",
+    "question": "日本の最東端・南鳥島と最南端・沖ノ鳥島は、どちらも同じ自治体に属している。その自治体はどこ？",
+    "answer": "小笠原村",
+    "pref": 13,
+    "choices": [
+      "八丈町",
+      "与那国町",
+      "竹富町"
+    ],
+    "explanation": "南鳥島も沖ノ鳥島も東京都小笠原村に属します。",
+    "detail": [
+      "東京都小笠原村は、父島・母島などの小笠原諸島に加え、最東端の南鳥島と最南端の沖ノ鳥島も含んでいます。",
+      "小笠原諸島は2011年に世界自然遺産に登録されました。本土と結ぶ定期便は船のみで、東京から父島まではおよそ24時間かかります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Port_of_Futami%2C_Chichijima%2C_Ogasawara.jpg/960px-Port_of_Futami%2C_Chichijima%2C_Ogasawara.jpg",
+      "alt": "父島の二見港に入るおがさわら丸",
+      "caption": "父島の二見港に入るおがさわら丸",
+      "author": "Si-take.",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Port_of_Futami,_Chichijima,_Ogasawara.jpg"
+    }
+  },
+  {
+    "id": 16,
+    "category": "地理",
+    "question": "「鳴門の渦潮」で知られる鳴門市がある県はどこ？",
+    "answer": "徳島県",
+    "pref": 36,
+    "choices": [
+      "香川県",
+      "愛媛県",
+      "高知県"
+    ],
+    "explanation": "鳴門市は徳島県にあります。",
+    "detail": [
+      "鳴門海峡は、徳島県鳴門市と兵庫県の淡路島の間にある海峡です。潮の満ち引きによって瀬戸内海側と太平洋側の海面に高低差が生じ、速い潮流から渦潮が生まれます。",
+      "海峡には大鳴門橋が架かり、淡路島と四国を結んでいます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Naruto_whirlpools_20170609-1.jpg/960px-Naruto_whirlpools_20170609-1.jpg",
+      "alt": "鳴門海峡の渦潮",
+      "caption": "鳴門海峡の渦潮",
+      "author": "Suicasmo",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Naruto_whirlpools_20170609-1.jpg"
+    }
+  },
+  {
+    "id": 17,
+    "category": "歴史",
+    "question": "1600年、徳川家康の東軍と石田三成の西軍が戦った「関ヶ原の戦い」の古戦場がある町はどこ？",
+    "answer": "関ケ原町",
+    "pref": 21,
+    "choices": [
+      "垂井町",
+      "彦根市",
+      "大垣市"
+    ],
+    "explanation": "関ヶ原の古戦場は岐阜県不破郡関ケ原町にあります。",
+    "detail": [
+      "関ヶ原の戦いは1600年に起き、勝った徳川家康が1603年に江戸幕府を開くきっかけになりました。",
+      "町内には両軍の武将が陣を置いた場所が史跡として残っています。写真は2020年に開館した岐阜関ケ原古戦場記念館です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Sekigahara_Battlefield_Memorial_Hall.jpg/960px-Sekigahara_Battlefield_Memorial_Hall.jpg",
+      "alt": "岐阜関ケ原古戦場記念館",
+      "caption": "岐阜関ケ原古戦場記念館",
+      "author": "Bariston",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Sekigahara_Battlefield_Memorial_Hall.jpg"
+    }
+  },
+  {
+    "id": 18,
+    "category": "文化",
+    "question": "天照大御神を祀る「伊勢神宮」の内宮がある市はどこ？",
+    "answer": "伊勢市",
+    "pref": 24,
+    "choices": [
+      "鳥羽市",
+      "津市",
+      "松阪市"
+    ],
+    "explanation": "伊勢神宮は三重県伊勢市にあります。",
+    "detail": [
+      "伊勢神宮の正式名称は「神宮」です。天照大御神を祀る内宮（皇大神宮）と、豊受大御神を祀る外宮（豊受大神宮）を中心に、125の宮社からなります。",
+      "20年に一度、社殿を新しく建て替えて神様を移す「式年遷宮」が行われ、直近では2013年に行われました。",
+      "写真は内宮の入口にある宇治橋です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Ise_Ise-jingu_Ujibashi_Bridge_2.jpg/960px-Ise_Ise-jingu_Ujibashi_Bridge_2.jpg",
+      "alt": "伊勢神宮内宮の宇治橋",
+      "caption": "伊勢神宮内宮の宇治橋",
+      "author": "Zairon",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ise_Ise-jingu_Ujibashi_Bridge_2.jpg"
+    }
+  },
+  {
+    "id": 19,
+    "category": "文化",
+    "question": "海上に立つ大鳥居で知られる「厳島神社」がある市はどこ？",
+    "answer": "廿日市市",
+    "pref": 34,
+    "choices": [
+      "広島市",
+      "呉市",
+      "尾道市"
+    ],
+    "explanation": "厳島神社は広島県廿日市市の宮島にあります。",
+    "detail": [
+      "厳島神社は1996年に世界文化遺産に登録されました。満潮時には社殿と大鳥居が海に浮かんでいるように見えます。",
+      "神社がある宮島（厳島）は、天橋立・松島とともに日本三景の一つです。もとは宮島町でしたが、2005年に廿日市市と合併しました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Itsukushima-jinja_torii_at_sunset%2C_Miyajima%2C_Japan%2C_20240816_1812_4144.jpg/960px-Itsukushima-jinja_torii_at_sunset%2C_Miyajima%2C_Japan%2C_20240816_1812_4144.jpg",
+      "alt": "夕暮れの厳島神社大鳥居",
+      "caption": "夕暮れの厳島神社大鳥居",
+      "author": "Jakub Hałun",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Itsukushima-jinja_torii_at_sunset,_Miyajima,_Japan,_20240816_1812_4144.jpg"
+    }
+  },
+  {
+    "id": 20,
+    "category": "地理",
+    "question": "最大水深が日本一の湖「田沢湖」がある県はどこ？",
+    "answer": "秋田県",
+    "pref": 5,
+    "choices": [
+      "青森県",
+      "岩手県",
+      "山形県"
+    ],
+    "explanation": "田沢湖は秋田県仙北市にあります。",
+    "detail": [
+      "田沢湖の最大水深は423.4mで、日本で最も深い湖です。東京タワー（333m）がすっぽり沈む深さです。",
+      "火山の活動でできたカルデラ湖と考えられています。湖畔には、伝説の「たつこ姫」の像があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Lake_Tazawa_in_winter.JPG/960px-Lake_Tazawa_in_winter.JPG",
+      "alt": "冬の田沢湖",
+      "caption": "冬の田沢湖",
+      "author": "Brian Dell",
+      "license": "CC0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.ja",
+      "page": "https://commons.wikimedia.org/wiki/File:Lake_Tazawa_in_winter.JPG"
+    }
   }
 ]
