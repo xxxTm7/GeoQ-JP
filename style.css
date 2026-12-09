@@ -175,7 +175,7 @@ body {
 .stats-toggle::after { content: " ▸"; text-decoration: none; display: inline-block; margin-left: 2px; }
 .stats-toggle[aria-expanded="true"]::after { content: " ▾"; }
 .stats-toggle:hover { color: var(--ink); }
-.log-head .tools { margin-left: auto; display: flex; gap: 12px; }  /* 幅が足りないときは2つまとめて次の行の右端へ */
+.log-head .tools { margin-left: 12px; display: flex; gap: 12px; }  /* 成績ボタンは得点の右隣。幅が足りないときは得点と一緒に次の行の右端へ */
 .log-head .stats { flex-basis: 100%; margin: 2px 0 0; padding: 4px 8px; border: 2px solid var(--line-dim); background: rgba(6, 14, 28, .5); color: var(--muted); }
 .log-head .stats[hidden] { display: none; }
 .log-head .stats .stats-line { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; }
@@ -271,3 +271,34 @@ rt { font-size: .5em; letter-spacing: .02em; opacity: .85; }
   *, *::before, *::after { animation: none !important; }
 }
 @media (hover: none) { .explain-foot .hint { display: none; } }
+
+/* ---- ランク（バッジは rank.js が 16×16 ドットの SVG で描く） ---- */
+.badge { display: block; flex: none; image-rendering: pixelated; }
+.log-head .score { display: inline-flex; align-items: center; }
+.log-head .rank { display: inline-flex; align-items: center; gap: 4px; margin-right: 12px; color: var(--ink); cursor: default; }
+.log-head .rank .rank-name { font-size: .85rem; }
+.rank-line .rank-bar { display: inline-block; width: 100px; height: 10px; margin-left: 12px; background: var(--line-dim); border: 2px solid var(--line-dim); }
+.rank-line #rank-fill { display: block; height: 100%; background: var(--gold); }
+#rank-note { flex-basis: 100%; margin: 0; font-size: 1rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+#rank-note[hidden] { display: none; }
+#rank-note.up { color: var(--gold); font-size: 1.15rem; }
+#rank-note strong { font-weight: normal; color: var(--ink); }
+/* ランクアップのお知らせ。拡大は steps() でカクッと（ドット絵らしく・軽く） */
+#rankup {
+  position: fixed; z-index: 7; top: 16%; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 14px 30px 12px;
+  background: var(--panel); border: 3px solid var(--gold); box-shadow: inset 0 0 0 3px var(--panel-2), 6px 6px 0 rgba(0, 0, 0, .45);
+  pointer-events: none; text-align: center;
+}
+#rankup[hidden] { display: none; }
+#rankup p { margin: 0; line-height: 1.3; }
+.rankup-title { font-size: 1.6rem; letter-spacing: .12em; color: var(--gold); text-shadow: 3px 3px 0 #5a3a08; }
+#rankup-name { font-size: 1.2rem; white-space: nowrap; }
+#rankup.pop { animation: rankup-pop .3s steps(3) both; }
+#rankup.pop .rankup-title { animation: blink .5s steps(1) 4; }
+@keyframes rankup-pop { from { transform: translateX(-50%) scale(.4); } to { transform: translateX(-50%) scale(1); } }
+@media (max-width: 860px) {
+  #rankup { top: 10%; }
+  #rank-note { font-size: .9rem; }
+}

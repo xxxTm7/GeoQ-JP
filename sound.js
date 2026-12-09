@@ -123,6 +123,14 @@ const Sound = (() => {
     },
     open() { const t = ac.currentTime; tone(seBus, 'triangle', 67, t, 0.06, 0.6); tone(seBus, 'triangle', 74, t + 0.06, 0.08, 0.6); },
     next() { tone(seBus, 'square', 79, ac.currentTime, 0.04, 0.4, 84); },
+    rankup() {                     // ランクアップのファンファーレ（正解音のあとに鳴る）
+      const t = ac.currentTime + 0.5;
+      [67, 72, 76].forEach((m, i) => tone(seBus, 'square', m, t + i * 0.09, 0.08, 0.55));
+      tone(seBus, 'square', 79, t + 0.27, 0.16, 0.55);
+      tone(seBus, 'square', 76, t + 0.45, 0.08, 0.55);
+      tone(seBus, 'square', 84, t + 0.54, 0.5, 0.6);
+      tone(seBus, 'triangle', 60, t + 0.54, 0.5, 0.8);
+    },
   };
   function se(name) {
     if (!state.se || !ac || !SE[name]) return;

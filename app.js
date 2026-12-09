@@ -42,6 +42,14 @@ const el = {
   caption: document.getElementById('caption'),
   credit: document.getElementById('credit'),
   clock: document.getElementById('clock'),
+  rank: document.getElementById('rank'),
+  rankName: document.getElementById('rank-name'),
+  rankNext: document.getElementById('rank-next'),
+  rankFill: document.getElementById('rank-fill'),
+  rankNote: document.getElementById('rank-note'),
+  rankup: document.getElementById('rankup'),
+  rankupBadge: document.getElementById('rankup-badge'),
+  rankupName: document.getElementById('rankup-name'),
 };
 
 let questions = [];
@@ -161,6 +169,43 @@ function renderScore() {
   // 正解率 = 正解数 ÷ 解答した問題数（まだ1問も答えていないときは「--」）
   el.rate.textContent = score.answered ? `${(score.correct / score.answered * 100).toFixed(1)}%` : '--';
   el.ratio.textContent = `${score.correct} / ${score.answered}`;
+  renderRank();
+}
+
+// ---- ランク（rank.js）。累計ポイントから毎回求めるので、ランク用の保存データは無い ----
+const fmtP = (n) => `${n.toLocaleString('ja-JP')}p`;
+function nextRankText(points) {
+  const pr = Rank.progress(points);
+  return pr ? `次の${pr.next.name}まで あと ${fmtP(pr.remain)}` : '最高ランクに到達';
+}
+let shownRankId = null;
+function renderRank() {
+  const r = Rank.of(score.points);
+  const pr = Rank.progress(score.points);
+  const text = nextRankText(score.points);
+  if (shownRankId !== r.id) {   // バッジはランクが変わったときだけ作り直す
+    shownRankId = r.id;
+    const name = document.createElement('span');
+    name.className = 'rank-name';
+    name.textContent = r.name;
+    el.rank.replaceChildren(Rank.badge(r, 32), name);
+    el.rank.className = `rank rank-${r.id}`;
+    el.rankName.textContent = r.name;
+  }
+  el.rank.title = `ランク：${r.name}（${text}）`;
+  el.rankNext.textContent = text;
+  el.rankFill.style.width = `${Math.floor((pr ? pr.ratio : 1) * 100)}%`;
+}
+let rankupTimer = null;
+function showRankUp(r) {
+  el.rankupBadge.replaceChildren(Rank.badge(r, 96));
+  el.rankupName.textContent = `${r.name} になりました`;
+  el.rankup.hidden = false;
+  el.rankup.classList.remove('pop');
+  void el.rankup.offsetWidth;    // アニメーションを最初から再生させる
+  el.rankup.classList.add('pop');
+  clearTimeout(rankupTimer);
+  rankupTimer = setTimeout(() => { el.rankup.hidden = true; }, 2600);
 }
 
 // 成績（正解率など）は初期状態では閉じておき、「成績」ボタンで開閉する
@@ -189,6 +234,7 @@ document.getElementById('reset-yes').addEventListener('click', () => {
   renderScore();
   renderLit();
   clearReticle();
+  el.rankup.hidden = true;
 });
 
 // ---- タイプライター表示 ----
@@ -284,9 +330,13 @@ function answer(q, selected) {
   }
   score.answered += 1;
   const gain = isCorrect ? DIFFICULTY[difficultyOf(q)].points : 0;
+  const rankBefore = Rank.indexOf(score.points);
   if (isCorrect) { score.correct += 1; score.points += gain; }
   saveScore(score);
   renderScore();
+  const rankAfter = Rank.indexOf(score.points);
+  renderRankNote(isCorrect, rankAfter > rankBefore ? Rank.RANKS[rankAfter] : null);
+  if (rankAfter > rankBefore) { Sound.se('rankup'); showRankUp(Rank.RANKS[rankAfter]); }
 
   const prefs = prefsOf(q);
   if (prefs.length) {
@@ -321,6 +371,16 @@ function answer(q, selected) {
   explainTimer = setTimeout(openExplain, EXPLAIN_DELAY_MS);
 }
 
+// 解説ウィンドウの見出しに、ランクアップしたことか、次のランクまでの残りを出す（正解したときだけ）
+function renderRankNote(isCorrect, upTo) {
+  el.rankNote.className = upTo ? 'up' : '';
+  if (upTo) {
+    const name = document.createElement('strong');
+    name.textContent = upTo.name;
+    el.rankNote.replaceChildren('RANK UP! ', Rank.badge(upTo, 32), name, ' になりました');
+  } else el.rankNote.textContent = nextRankText(score.points);
+  el.rankNote.hidden = !isCorrect;
+}
 function openExplain() {
   if (el.explain.hidden) Sound.se('open');
   el.explain.hidden = false;
