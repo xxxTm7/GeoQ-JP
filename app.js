@@ -242,6 +242,8 @@ function comboTier(n) {
   return 0;
 }
 const COMBO_SHOW_MS = [0, 1400, 1800, 2400];
+// 連続正解ボーナス（演出の段階と同じ回数でもらえる）：3連続 +50p、5連続 +100p、10連続以降は毎回 +150p
+const COMBO_BONUS = [0, 50, 100, 150];
 // 火花：お知らせの左右の縁から外へ飛ぶ小さな四角（文字に重ならないよう縁から出す）。
 // 10連続は8つ、5連続はそのうち上下端の4つ。左右交互に並べ、上下に散らす
 const SPARK_DY = [-34, -34, -12, -12, 12, 12, 34, 34];
@@ -255,7 +257,7 @@ SPARK_DY.forEach((dy, i) => {
 let comboTimer = null;
 function showCombo(n, tier) {
   el.comboN.textContent = n;
-  el.comboSub.textContent = tier === 3 ? `${n}問連続正解！` : `${n}問連続正解`;
+  el.comboSub.textContent = `${n}問連続正解${tier === 3 ? '！' : ''} ボーナス +${COMBO_BONUS[tier]}p`;
   el.combo.className = `combo tier${tier}`;
   el.combo.hidden = false;
   void el.combo.offsetWidth;     // アニメーションを最初から再生させる
@@ -307,6 +309,7 @@ document.getElementById('reset-yes').addEventListener('click', () => {
 // 全文を最初から配置し、未表示の部分は visibility:hidden で隠す。
 // こうすると問題文の高さ（行数）が最初から確定し、タイプ中に下の選択肢やカードがズレない。
 function typeText(target, text) {
+  if (typingDone) typingDone();   // 前のタイプが途中なら終わらせる（タイマーが二重に動かないように）
   return new Promise((resolve) => {
     const chars = Array.from(text); // サロゲートペア対策
     let i = 0;
@@ -397,9 +400,11 @@ function answer(q, selected) {
   score.answered += 1;
   const gain = isCorrect ? DIFFICULTY[difficultyOf(q)].points : 0;
   const rankBefore = Rank.indexOf(score.points);
-  if (isCorrect) { score.correct += 1; score.points += gain; }
   combo.streak = isCorrect ? combo.streak + 1 : 0;
   combo.best = Math.max(combo.best, combo.streak);
+  const tier = isCorrect ? comboTier(combo.streak) : 0;
+  const bonus = COMBO_BONUS[tier];
+  if (isCorrect) { score.correct += 1; score.points += gain + bonus; }
   saveScore(score);
   saveCombo(combo);
   renderScore();
@@ -407,7 +412,6 @@ function answer(q, selected) {
   const rankedUp = rankAfter > rankBefore;
   renderRankNote(isCorrect, rankedUp ? Rank.RANKS[rankAfter] : null);
   if (rankedUp) { Sound.se('rankup'); showRankUp(Rank.RANKS[rankAfter]); }
-  const tier = isCorrect ? comboTier(combo.streak) : 0;
   if (tier) {
     showCombo(combo.streak, tier);
     // ランクアップのファンファーレと同時に鳴らすと聞き取りにくいので、そのときはコンボの音は鳴らさない
@@ -434,7 +438,7 @@ function answer(q, selected) {
       const c = document.createElement('span');
       // チップの色は、到達した段階（3・5・10）に合わせる
       c.className = `combo-chip tier${combo.streak >= 10 ? 3 : combo.streak >= 5 ? 2 : combo.streak >= 3 ? 1 : 0}`;
-      c.textContent = `${combo.streak}連続`;
+      c.textContent = bonus ? `${combo.streak}連続ボーナス +${bonus}p` : `${combo.streak}連続`;
       el.result.append(c);
     }
   }
