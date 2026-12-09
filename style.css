@@ -171,6 +171,15 @@ body {
 .cmd:active { box-shadow: inset 3px 3px 0 #c8902a; }
 .cmd.ghost { margin: 0; padding: 2px 0; font-size: .8rem; color: var(--muted); background: none; box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
 .cmd.ghost:hover { color: var(--coral); }
+/* 成績（折りたたみ）：ボタンの横の三角で開閉状態を示し、開くと見出しの下に1行で出る */
+.stats-toggle::after { content: " ▸"; text-decoration: none; display: inline-block; margin-left: 2px; }
+.stats-toggle[aria-expanded="true"]::after { content: " ▾"; }
+.stats-toggle:hover { color: var(--ink); }
+.log-head .tools { margin-left: auto; display: flex; gap: 12px; }  /* 幅が足りないときは2つまとめて次の行の右端へ */
+.log-head .stats { flex-basis: 100%; margin: 2px 0 0; padding: 4px 8px; border: 2px solid var(--line-dim); background: rgba(6, 14, 28, .5); color: var(--muted); }
+.log-head .stats[hidden] { display: none; }
+.log-head .stats strong { font-weight: normal; color: var(--gold); margin-left: 4px; }
+.log-head .stats .sep { margin-left: 16px; }
 
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 

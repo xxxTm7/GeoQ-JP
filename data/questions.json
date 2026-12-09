@@ -4306,5 +4306,1346 @@
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "page": "https://commons.wikimedia.org/wiki/File:Lake_Yamanaka_and_Mount_Fuji.JPG"
     }
+  },
+  {
+    "id": 158,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "1970年に開催された日本万国博覧会（大阪万博）の会場跡地が「万博記念公園」として整備されている大阪府の市はどこ？",
+    "answer": "吹田市",
+    "pref": 27,
+    "choices": [
+      "豊中市",
+      "茨木市",
+      "高槻市"
+    ],
+    "explanation": "万博記念公園は大阪府吹田市にあります。",
+    "detail": [
+      "1970年の日本万国博覧会（大阪万博）の跡地を整備した公園で、正式名称は「日本万国博覧会記念公園」です。",
+      "園内には万博のシンボルだった岡本太郎の「太陽の塔」が今も立っています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Scenery_of_Shinji_pond_at_Expo%E2%80%9970_Commemorative_Park_in_Osaka.jpg/960px-Scenery_of_Shinji_pond_at_Expo%E2%80%9970_Commemorative_Park_in_Osaka.jpg",
+      "alt": "万博記念公園の心字池",
+      "caption": "万博記念公園の心字池",
+      "author": "Laitche",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Scenery_of_Shinji_pond_at_Expo%E2%80%9970_Commemorative_Park_in_Osaka.jpg"
+    }
+  },
+  {
+    "id": 159,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "「ラグビーの聖地」と呼ばれ、全国高校ラグビー大会の会場として知られる「花園ラグビー場」がある大阪府の市はどこ？",
+    "answer": "東大阪市",
+    "pref": 27,
+    "choices": [
+      "八尾市",
+      "大東市",
+      "堺市"
+    ],
+    "explanation": "花園ラグビー場（東大阪市花園ラグビー場）は大阪府東大阪市にあります。",
+    "detail": [
+      "1929年に、近畿日本鉄道の前身である大阪電気軌道によって日本初のラグビー専用グラウンドとして造られました。",
+      "全国高等学校ラグビーフットボール大会の会場として知られ、「ラグビーの聖地」と呼ばれています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Kintetsu_Hanazono_rugby_stadium_Entrance_2018.jpg/960px-Kintetsu_Hanazono_rugby_stadium_Entrance_2018.jpg",
+      "alt": "花園ラグビー場の入口（2018年）",
+      "caption": "花園ラグビー場の入口（2018年）",
+      "author": "田園",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kintetsu_Hanazono_rugby_stadium_Entrance_2018.jpg"
+    }
+  },
+  {
+    "id": 160,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "合掌造りの「相倉集落」と「菅沼集落」があり、岐阜県白川郷とともに世界遺産に登録されている五箇山は、富山県のどの市にある？",
+    "answer": "南砺市",
+    "pref": 16,
+    "choices": [
+      "高岡市",
+      "砺波市",
+      "氷見市"
+    ],
+    "explanation": "五箇山は富山県南砺市の南部（旧平村・上平村・利賀村）を指す地域です。",
+    "detail": [
+      "五箇山の相倉集落と菅沼集落は、1995年に岐阜県白川村の荻町集落とともに世界遺産「白川郷・五箇山の合掌造り集落」に登録されました。",
+      "どちらの集落も国の重要伝統的建造物群保存地区に選ばれています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E8%8F%85%E6%B2%BC%E5%90%88%E6%8E%8C%E9%9B%86%E8%90%BD.jpg/960px-%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E8%8F%85%E6%B2%BC%E5%90%88%E6%8E%8C%E9%9B%86%E8%90%BD.jpg",
+      "alt": "雪の菅沼合掌造り集落",
+      "caption": "雪の菅沼合掌造り集落",
+      "author": "Solarisjapan",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%96%E7%95%8C%E9%81%BA%E7%94%A3%E8%8F%85%E6%B2%BC%E5%90%88%E6%8E%8C%E9%9B%86%E8%90%BD.jpg"
+    }
+  },
+  {
+    "id": 161,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "奈良・鎌倉の大仏と並んで「日本三大仏」の一つを称する青銅製の大仏があり、伝統工芸の銅器づくりで知られる富山県の市はどこ？",
+    "answer": "高岡市",
+    "pref": 16,
+    "choices": [
+      "富山市",
+      "射水市",
+      "砺波市"
+    ],
+    "explanation": "高岡大仏は富山県高岡市にある青銅製の大仏です。",
+    "detail": [
+      "奈良の大仏、鎌倉の大仏と並ぶ「日本三大仏」を称しており、高岡市の象徴的な観光地になっています。",
+      "高岡市は江戸時代から続く銅器づくりの町で、高岡銅器は国の伝統的工芸品に指定されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Takaoka_Daibutsu_2011-07-15_01.jpg/960px-Takaoka_Daibutsu_2011-07-15_01.jpg",
+      "alt": "高岡大仏",
+      "caption": "高岡大仏",
+      "author": "柑橘類",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Takaoka_Daibutsu_2011-07-15_01.jpg"
+    }
+  },
+  {
+    "id": 162,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "『忍者ハットリくん』などで知られる漫画家・藤子不二雄Ⓐの出身地で、富山湾に面した漁港の町として知られる富山県の市はどこ？",
+    "answer": "氷見市",
+    "pref": 16,
+    "choices": [
+      "高岡市",
+      "黒部市",
+      "魚津市"
+    ],
+    "explanation": "藤子不二雄Ⓐ（安孫子素雄）は富山県氷見市の出身です。",
+    "detail": [
+      "氷見市は富山湾に面し、氷見漁港を中心に漁業が盛んな町です。",
+      "市の公式マスコット「ひみぼうずくん」は、藤子不二雄Ⓐがデザインしたキャラクターです。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Himi_port.jpg/960px-Himi_port.jpg",
+      "alt": "氷見漁港",
+      "caption": "氷見漁港",
+      "author": "Jura Tone",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Himi_port.jpg"
+    }
+  },
+  {
+    "id": 163,
+    "category": "産業",
+    "difficulty": "hard",
+    "question": "日本最大のジャージー牛の飼育地となっている蒜山高原がある岡山県の市はどこ？",
+    "answer": "真庭市",
+    "pref": 33,
+    "choices": [
+      "津山市",
+      "新見市",
+      "高梁市"
+    ],
+    "explanation": "蒜山高原は岡山県真庭市の北部に広がる高原です。",
+    "detail": [
+      "蒜山（ひるぜん）は岡山県と鳥取県にまたがる火山で、上蒜山・中蒜山・下蒜山の3つの峰があります。",
+      "南側の標高500〜600mに蒜山高原が広がり、日本最大のジャージー牛の飼育地になっています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Hiruzen_01.jpg/960px-Hiruzen_01.jpg",
+      "alt": "南西から見た上蒜山と中蒜山",
+      "caption": "南西から見た上蒜山と中蒜山",
+      "author": "Reggaeman",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hiruzen_01.jpg"
+    }
+  },
+  {
+    "id": 164,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "日本六古窯の一つで、釉薬を一切使わずに焼き締める焼き物の産地・伊部（いんべ）地区がある岡山県の市はどこ？",
+    "answer": "備前市",
+    "pref": 33,
+    "choices": [
+      "瀬戸内市",
+      "赤磐市",
+      "倉敷市"
+    ],
+    "explanation": "伊部焼とも呼ばれる焼き物は、岡山県備前市周辺で作られる備前焼です。",
+    "detail": [
+      "釉薬を使わず高温で堅く焼き締めるため、赤みの強い色合いや「窯変」と呼ばれる一つとして同じもののない模様が生まれます。",
+      "伊部地区には、窯のレンガ造りの四角い煙突が多く見られます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Imbe_Bizen_Okayama_pref_Japan11n.jpg/960px-Imbe_Bizen_Okayama_pref_Japan11n.jpg",
+      "alt": "伊部の町並み（岡山県備前市）",
+      "caption": "伊部の町並み（岡山県備前市）",
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Imbe_Bizen_Okayama_pref_Japan11n.jpg"
+    }
+  },
+  {
+    "id": 165,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "総務省の家計調査で、静岡県浜松市と「1世帯あたりの餃子の年間支出額」の日本一を競い合っている栃木県の県庁所在地はどこ？",
+    "answer": "宇都宮市",
+    "pref": 9,
+    "choices": [
+      "小山市",
+      "栃木市",
+      "足利市"
+    ],
+    "explanation": "栃木県宇都宮市は、浜松市と並ぶ「餃子の街」として知られています。",
+    "detail": [
+      "総務省が毎月公表する家計調査の、2人以上の世帯あたりの餃子の年間支出額で、宇都宮市と浜松市が毎年のように1位を争っています。",
+      "市内には多くの餃子専門店があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Gy%C5%8Dza_003.jpg/960px-Gy%C5%8Dza_003.jpg",
+      "alt": "宇都宮の焼き餃子",
+      "caption": "宇都宮の焼き餃子",
+      "author": "Ocdp",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Gy%C5%8Dza_003.jpg"
+    }
+  },
+  {
+    "id": 166,
+    "category": "産業",
+    "difficulty": "hard",
+    "question": "二宮町を編入したことで、イチゴの生産量が日本一の自治体となった栃木県の市はどこ？",
+    "answer": "真岡市",
+    "pref": 9,
+    "choices": [
+      "鹿沼市",
+      "小山市",
+      "佐野市"
+    ],
+    "explanation": "栃木県真岡市はイチゴの生産量が日本一の自治体とされています。",
+    "detail": [
+      "栃木県はイチゴの産地として知られ、中でも真岡市は二宮町との合併でイチゴの生産量日本一の自治体になりました。",
+      "地元の農協（JAはが野）はイチゴだけで90億円以上を販売しています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Moka_Igashira_Spa.jpg/960px-Moka_Igashira_Spa.jpg",
+      "alt": "真岡井頭温泉（栃木県真岡市）",
+      "caption": "真岡井頭温泉（栃木県真岡市）",
+      "author": "Miyuki Meinaka",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Moka_Igashira_Spa.jpg"
+    }
+  },
+  {
+    "id": 167,
+    "category": "地理",
+    "difficulty": "normal",
+    "question": "日本海の荒波に削られた柱状の岩壁が続く断崖「東尋坊」がある福井県の市はどこ？",
+    "answer": "坂井市",
+    "pref": 18,
+    "choices": [
+      "あわら市",
+      "福井市",
+      "越前市"
+    ],
+    "explanation": "東尋坊は福井県坂井市三国町にある海食崖です。",
+    "detail": [
+      "日本海の波に削られてできた断崖で、越前加賀海岸国定公園の特別保護地区に指定されています。",
+      "柱のような形の岩（柱状節理）が並ぶ景観で知られます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/081101_Tojinbo_Sakai_Fukui_pref_Japan02bs10.jpg/960px-081101_Tojinbo_Sakai_Fukui_pref_Japan02bs10.jpg",
+      "alt": "東尋坊",
+      "caption": "東尋坊",
+      "author": "663highland",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:081101_Tojinbo_Sakai_Fukui_pref_Japan02bs10.jpg"
+    }
+  },
+  {
+    "id": 168,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "若狭湾でとれたサバを京都へ運んだ「鯖街道」の起点とされる、福井県の市はどこ？",
+    "answer": "小浜市",
+    "pref": 18,
+    "choices": [
+      "敦賀市",
+      "高浜町",
+      "美浜町"
+    ],
+    "explanation": "福井県小浜市は鯖街道の起点とされる港町です。",
+    "detail": [
+      "江戸時代は小浜藩の城下町で、サバの水揚げ基地として栄え、ここから京都へ向かう道は「鯖街道」と呼ばれました。",
+      "若狭湾の内湾である小浜湾に面しています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Obama_Sotomo14st3200.jpg/960px-Obama_Sotomo14st3200.jpg",
+      "alt": "蘇洞門（福井県小浜市）",
+      "caption": "蘇洞門（福井県小浜市）",
+      "author": "663highland",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "page": "https://commons.wikimedia.org/wiki/File:Obama_Sotomo14st3200.jpg"
+    }
+  },
+  {
+    "id": 169,
+    "category": "歴史",
+    "difficulty": "hard",
+    "question": "1920年にポーランド孤児、1940年には杉原千畝の「命のビザ」を持ったユダヤ人難民が上陸し、「人道の港」と呼ばれる港がある福井県の市はどこ？",
+    "answer": "敦賀市",
+    "pref": 18,
+    "choices": [
+      "小浜市",
+      "坂井市",
+      "舞鶴市"
+    ],
+    "explanation": "「人道の港」と呼ばれるのは福井県敦賀市の敦賀港です。",
+    "detail": [
+      "1940年から1941年にかけて、リトアニアの領事代理だった杉原千畝が発給したビザを持つ約6000人のユダヤ人難民が、ウラジオストク経由で敦賀に上陸しました。",
+      "かつての桟橋の地点には「1920年ポーランド孤児 1940年ユダヤ難民 上陸地点」と記した銘板が埋め込まれています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Port_of_Tsuruga.jpg/960px-Port_of_Tsuruga.jpg",
+      "alt": "手筒山から見た敦賀港",
+      "caption": "手筒山から見た敦賀港",
+      "author": "Alpsdake",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Port_of_Tsuruga.jpg"
+    }
+  },
+  {
+    "id": 170,
+    "category": "地理",
+    "difficulty": "normal",
+    "question": "1988年に全線開通し、本州と四国を初めて陸路で結んだ瀬戸大橋。その四国側の起点がある香川県の市はどこ？",
+    "answer": "坂出市",
+    "pref": 37,
+    "choices": [
+      "丸亀市",
+      "高松市",
+      "観音寺市"
+    ],
+    "explanation": "瀬戸大橋は岡山県倉敷市と香川県坂出市を結んでいます。",
+    "detail": [
+      "瀬戸大橋は10の橋の総称で、上を道路、下を鉄道が通る道路・鉄道併用橋です。",
+      "1988年の開通で、四国と本州が初めて陸路で結ばれました。橋の大部分は香川県に属しています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/JP-Kagawa-Great-Seto-Bridge-Minami_Bisan-Seto-Bridge.jpg/960px-JP-Kagawa-Great-Seto-Bridge-Minami_Bisan-Seto-Bridge.jpg",
+      "alt": "瀬戸大橋（南備讃瀬戸大橋）",
+      "caption": "瀬戸大橋（南備讃瀬戸大橋）",
+      "author": "Kanchi1979",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:JP-Kagawa-Great-Seto-Bridge-Minami_Bisan-Seto-Bridge.jpg"
+    }
+  },
+  {
+    "id": 171,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "有明浜の砂浜に、江戸時代の銭「寛永通宝」をかたどった巨大な砂絵「銭形砂絵」がある香川県の市はどこ？",
+    "answer": "観音寺市",
+    "pref": 37,
+    "choices": [
+      "三豊市",
+      "丸亀市",
+      "善通寺市"
+    ],
+    "explanation": "銭形砂絵は香川県観音寺市の有明浜にあります。",
+    "detail": [
+      "周囲は345mあり、東西122m・南北90mの楕円形をしています。",
+      "江戸時代に造られたとされる砂絵で、琴弾公園の一部になっています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Zenigata_sunae.jpeg/960px-Zenigata_sunae.jpeg",
+      "alt": "銭形砂絵（香川県観音寺市）",
+      "caption": "銭形砂絵（香川県観音寺市）",
+      "author": "nnh",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Zenigata_sunae.jpeg",
+      "page": "https://commons.wikimedia.org/wiki/File:Zenigata_sunae.jpeg"
+    }
+  },
+  {
+    "id": 172,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "第二次世界大戦後、旧満州やシベリアなどからの引揚者を受け入れた港があり、「引揚記念館」がある京都府の市はどこ？",
+    "answer": "舞鶴市",
+    "pref": 26,
+    "choices": [
+      "宮津市",
+      "福知山市",
+      "京丹後市"
+    ],
+    "explanation": "舞鶴引揚記念館は京都府舞鶴市にあります。",
+    "detail": [
+      "舞鶴港は戦中は旧海軍の拠点で、戦後は大陸などからの引揚者を迎える港になりました。",
+      "記念館には引揚げやシベリア抑留に関する資料が展示されています。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Hikiage051012.jpg",
+      "alt": "舞鶴引揚記念館",
+      "caption": "舞鶴引揚記念館",
+      "author": "ぱむ",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hikiage051012.jpg"
+    }
+  },
+  {
+    "id": 173,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "1階が船の収納庫、2階が住居になった「舟屋」が湾沿いに立ち並ぶ、京都府北部の町はどこ？",
+    "answer": "伊根町",
+    "pref": 26,
+    "choices": [
+      "宮津市",
+      "京丹後市",
+      "与謝野町"
+    ],
+    "explanation": "伊根の舟屋は京都府伊根町の伊根湾沿いに並んでいます。",
+    "detail": [
+      "海面すれすれに建つ船倉兼住居で、この地域独特の伝統的建造物です。",
+      "伊根浦の舟屋群は国の重要伝統的建造物群保存地区に選ばれています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Funaya_in_Ine_Town%2C_Yosa_District%2C_Kyoto_Prefecture_003.jpg/960px-Funaya_in_Ine_Town%2C_Yosa_District%2C_Kyoto_Prefecture_003.jpg",
+      "alt": "伊根の舟屋",
+      "caption": "伊根の舟屋",
+      "author": "Naokijp",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Funaya_in_Ine_Town%2C_Yosa_District%2C_Kyoto_Prefecture_003.jpg"
+    }
+  },
+  {
+    "id": 174,
+    "category": "歴史",
+    "difficulty": "hard",
+    "question": "豊臣秀吉が朝鮮出兵（文禄の役）の拠点として築かせた名護屋城の跡がある佐賀県の市はどこ？",
+    "answer": "唐津市",
+    "pref": 41,
+    "choices": [
+      "伊万里市",
+      "武雄市",
+      "佐賀市"
+    ],
+    "explanation": "名護屋城跡は佐賀県唐津市（一部は玄海町）にあります。",
+    "detail": [
+      "豊臣秀吉が文禄の役を始める前に築かせた城で、跡地は国の特別史跡に指定されています。",
+      "周辺には全国から集まった大名たちの陣屋の跡が残っています。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/1/18/NagoyaC_hommaru.jpg",
+      "alt": "名護屋城跡の本丸",
+      "caption": "名護屋城跡の本丸",
+      "author": "Aboshi",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:NagoyaC_hommaru.jpg"
+    }
+  },
+  {
+    "id": 175,
+    "category": "自然",
+    "difficulty": "normal",
+    "question": "日本で最後まで野生のコウノトリが生息していた地として知られ、その保護・繁殖に取り組む兵庫県の市はどこ？",
+    "answer": "豊岡市",
+    "pref": 28,
+    "choices": [
+      "姫路市",
+      "丹波市",
+      "朝来市"
+    ],
+    "explanation": "兵庫県豊岡市は日本最後の野生コウノトリの生息地として知られます。",
+    "detail": [
+      "一度は日本の野生のコウノトリが絶滅しましたが、豊岡市では人工繁殖と野生復帰の事業が続けられています。",
+      "兵庫県で最も面積の大きい市で、城崎温泉もこの市にあります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Toyooka_City_Oriental_White_Stork.jpg/960px-Toyooka_City_Oriental_White_Stork.jpg",
+      "alt": "豊岡市のコウノトリ",
+      "caption": "豊岡市のコウノトリ",
+      "author": "Samchan91",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Toyooka_City_Oriental_White_Stork.jpg"
+    }
+  },
+  {
+    "id": 176,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "水揚量が全国1位の漁港があり、江戸時代から続く醤油づくりの町としても知られる千葉県の市はどこ？",
+    "answer": "銚子市",
+    "pref": 12,
+    "choices": [
+      "館山市",
+      "勝浦市",
+      "旭市"
+    ],
+    "explanation": "千葉県銚子市には、全国1位の水揚量を誇る銚子漁港があります。",
+    "detail": [
+      "銚子漁港には日本各地から漁船が集まり、水産物の一大流通基地になっています。",
+      "江戸時代から続く醤油の産地でもあり、大手醤油メーカーの工場があります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Choshi_Fishing_Port_01.jpg/960px-Choshi_Fishing_Port_01.jpg",
+      "alt": "銚子漁港",
+      "caption": "銚子漁港",
+      "author": "Higa4",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Choshi_Fishing_Port_01.jpg"
+    }
+  },
+  {
+    "id": 177,
+    "category": "文化",
+    "difficulty": "easy",
+    "question": "1983年に開業した東京ディズニーランドなどがある「東京ディズニーリゾート」は、どの市にある？",
+    "answer": "浦安市",
+    "pref": 12,
+    "choices": [
+      "市川市",
+      "船橋市",
+      "江戸川区"
+    ],
+    "explanation": "東京ディズニーリゾートは千葉県浦安市にあります。",
+    "detail": [
+      "名前に「東京」と付いていますが、所在地は千葉県浦安市です。",
+      "1983年に東京ディズニーランド、2001年に東京ディズニーシーが開業しました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Maihama_Station_20120219-1.jpg/960px-Maihama_Station_20120219-1.jpg",
+      "alt": "舞浜駅（千葉県浦安市）",
+      "caption": "舞浜駅（千葉県浦安市）",
+      "author": "掬茶",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Maihama_Station_20120219-1.jpg"
+    }
+  },
+  {
+    "id": 178,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "『学問のすゝめ』を書いた福沢諭吉が幼少期から青年期までを過ごした旧居が残る大分県の市はどこ？",
+    "answer": "中津市",
+    "pref": 44,
+    "choices": [
+      "日田市",
+      "宇佐市",
+      "別府市"
+    ],
+    "explanation": "福沢諭吉旧居は大分県中津市にあります。",
+    "detail": [
+      "福沢諭吉は大坂（現在の大阪市）の中津藩蔵屋敷で生まれ、1歳半のときに中津へ移り住みました。",
+      "旧居は国の史跡に指定され、記念館が併設されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Former_Residence_of_Fukuzawa_Yukichi.jpg/960px-Former_Residence_of_Fukuzawa_Yukichi.jpg",
+      "alt": "福沢諭吉旧居（大分県中津市）",
+      "caption": "福沢諭吉旧居（大分県中津市）",
+      "author": "STA3816",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Former_Residence_of_Fukuzawa_Yukichi.jpg"
+    }
+  },
+  {
+    "id": 179,
+    "category": "歴史",
+    "difficulty": "hard",
+    "question": "1613年、伊達政宗の家臣・支倉常長らの慶長遣欧使節が、サン・ファン・バウティスタ号で出帆した月ノ浦がある宮城県の市はどこ？",
+    "answer": "石巻市",
+    "pref": 4,
+    "choices": [
+      "気仙沼市",
+      "塩竈市",
+      "仙台市"
+    ],
+    "explanation": "月ノ浦は現在の宮城県石巻市にあります。",
+    "detail": [
+      "使節団は1613年に牡鹿半島の月ノ浦を出帆し、メキシコのアカプルコを経てスペインやローマを訪れました。",
+      "支倉常長はローマ教皇パウルス5世に謁見しています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Hasekura_in_Rome.JPG/960px-Hasekura_in_Rome.JPG",
+      "alt": "ローマでの支倉常長の肖像",
+      "caption": "ローマでの支倉常長の肖像",
+      "author": "Archita Ricci",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Hasekura_in_Rome.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File:Hasekura_in_Rome.JPG"
+    }
+  },
+  {
+    "id": 180,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "日向灘に面した断崖の洞窟の中に本殿が建つ「鵜戸神宮」がある宮崎県の市はどこ？",
+    "answer": "日南市",
+    "pref": 45,
+    "choices": [
+      "宮崎市",
+      "串間市",
+      "延岡市"
+    ],
+    "explanation": "鵜戸神宮は宮崎県日南市にある神社です。",
+    "detail": [
+      "日向灘に面した断崖の中腹にある岩窟（洞窟）の中に、朱塗りの本殿が建っています。",
+      "本殿近くの岩のくぼみに「運玉」を投げ入れる風習で知られます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Udo-jingu_Main-shrine.jpg/960px-Udo-jingu_Main-shrine.jpg",
+      "alt": "鵜戸神宮の本殿",
+      "caption": "鵜戸神宮の本殿",
+      "author": "MaedaAkihiko",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Udo-jingu_Main-shrine.jpg"
+    }
+  },
+  {
+    "id": 181,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "メジャーリーグで投手と打者の「二刀流」で活躍する大谷翔平選手の出身地はどこ？",
+    "answer": "奥州市",
+    "pref": 3,
+    "choices": [
+      "花巻市",
+      "盛岡市",
+      "北上市"
+    ],
+    "explanation": "大谷翔平選手は岩手県水沢市（現在の奥州市）の出身です。",
+    "detail": [
+      "水沢市は2006年に周辺の町村と合併して奥州市になりました。",
+      "大谷選手は花巻市の高校を卒業後、北海道日本ハムファイターズを経てメジャーリーグに移籍しました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Dodgers_at_Nationals_%2853677192000%29_%28cropped2%29.jpg/960px-Dodgers_at_Nationals_%2853677192000%29_%28cropped2%29.jpg",
+      "alt": "大谷翔平選手（2024年）",
+      "caption": "大谷翔平選手（2024年）",
+      "author": "All-Pro Reels",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Dodgers_at_Nationals_%2853677192000%29_%28cropped2%29.jpg"
+    }
+  },
+  {
+    "id": 182,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "戦前に海軍工廠があり、世界最大の戦艦「大和」が建造された広島県の市はどこ？",
+    "answer": "呉市",
+    "pref": 34,
+    "choices": [
+      "広島市",
+      "福山市",
+      "江田島市"
+    ],
+    "explanation": "戦艦大和は広島県呉市の呉海軍工廠で建造されました。",
+    "detail": [
+      "明治時代に呉鎮守府が置かれ、東洋一の軍港として知られました。現在は海上自衛隊の拠点があります。",
+      "市内の大和ミュージアムには、大和の10分の1の模型が展示されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/%E5%A4%A7%E5%92%8C%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0_-_panoramio_%2810%29.jpg/960px-%E5%A4%A7%E5%92%8C%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0_-_panoramio_%2810%29.jpg",
+      "alt": "大和ミュージアム（広島県呉市）",
+      "caption": "大和ミュージアム（広島県呉市）",
+      "author": "Yoshio Kohara",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E5%92%8C%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0_-_panoramio_%2810%29.jpg"
+    }
+  },
+  {
+    "id": 183,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "牛どうしを闘わせる「闘牛」で知られ、伊達家の城下町として栄えた愛媛県の市はどこ？",
+    "answer": "宇和島市",
+    "pref": 38,
+    "choices": [
+      "松山市",
+      "大洲市",
+      "八幡浜市"
+    ],
+    "explanation": "愛媛県宇和島市は闘牛で知られる旧城下町です。",
+    "detail": [
+      "江戸時代は伊達家の宇和島藩の城下町で、江戸時代以前からの天守が残る宇和島城があります。",
+      "リアス式海岸を生かした真珠やタイの養殖も盛んです。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Uwajima_Castle%2C_tenshu.jpg/960px-Uwajima_Castle%2C_tenshu.jpg",
+      "alt": "宇和島城の天守",
+      "caption": "宇和島城の天守",
+      "author": "Saigen Jiro",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Uwajima_Castle%2C_tenshu.jpg"
+    }
+  },
+  {
+    "id": 184,
+    "category": "地理",
+    "difficulty": "normal",
+    "question": "「セントレア」の愛称で呼ばれる中部国際空港がある愛知県の市はどこ？",
+    "answer": "常滑市",
+    "pref": 23,
+    "choices": [
+      "半田市",
+      "知多市",
+      "東海市"
+    ],
+    "explanation": "中部国際空港は愛知県常滑市にあります。",
+    "detail": [
+      "伊勢湾の人工島に造られた空港で、2005年に開港しました。",
+      "常滑市は日本六古窯の一つ「常滑焼」の産地としても知られます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Centrair_Terminal1-20220514-1.jpg/960px-Centrair_Terminal1-20220514-1.jpg",
+      "alt": "中部国際空港の第1ターミナル",
+      "caption": "中部国際空港の第1ターミナル",
+      "author": "Nryate",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Centrair_Terminal1-20220514-1.jpg"
+    }
+  },
+  {
+    "id": 185,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "能登半島の湾に面した海辺の温泉街で、能登観光の玄関口とされる「和倉温泉」がある石川県の市はどこ？",
+    "answer": "七尾市",
+    "pref": 17,
+    "choices": [
+      "輪島市",
+      "珠洲市",
+      "加賀市"
+    ],
+    "explanation": "和倉温泉は石川県七尾市にあります。",
+    "detail": [
+      "七尾湾に面した温泉街で、能登半島観光の玄関口になっています。",
+      "2024年の能登半島地震では大きな被害を受けました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Wakura_Onsen_Kagaya_200906-2.jpg/960px-Wakura_Onsen_Kagaya_200906-2.jpg",
+      "alt": "和倉温泉の旅館",
+      "caption": "和倉温泉の旅館",
+      "author": "Totti",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Wakura_Onsen_Kagaya_200906-2.jpg"
+    }
+  },
+  {
+    "id": 186,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "1853年にペリーが黒船で来航した浦賀と、上陸した久里浜がどちらもある神奈川県の市はどこ？",
+    "answer": "横須賀市",
+    "pref": 14,
+    "choices": [
+      "横浜市",
+      "鎌倉市",
+      "三浦市"
+    ],
+    "explanation": "浦賀も久里浜も、現在の神奈川県横須賀市にあります。",
+    "detail": [
+      "ペリーは1853年に浦賀沖に来航し、久里浜に上陸してアメリカ大統領の国書を渡しました。",
+      "久里浜のペリー公園には、ペリー上陸記念碑が立っています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Perry-Zyourikukinenhi1.JPG/960px-Perry-Zyourikukinenhi1.JPG",
+      "alt": "ペリー上陸記念碑（神奈川県横須賀市久里浜）",
+      "caption": "ペリー上陸記念碑（神奈川県横須賀市久里浜）",
+      "author": "のりまき",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Perry-Zyourikukinenhi1.JPG"
+    }
+  },
+  {
+    "id": 187,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "札幌・博多と並ぶ「日本三大ラーメン」の一つの発祥地で、「蔵のまち」としても知られる福島県の市はどこ？",
+    "answer": "喜多方市",
+    "pref": 7,
+    "choices": [
+      "会津若松市",
+      "郡山市",
+      "白河市"
+    ],
+    "explanation": "喜多方ラーメンは福島県喜多方市が発祥です。",
+    "detail": [
+      "札幌ラーメン・博多ラーメンとともに日本三大ラーメンの一つに数えられます。",
+      "市内には蔵が多く立ち並び、「蔵の街」として知られています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Kitakata_ramen_by_macyu_in_Yamagata.jpg/960px-Kitakata_ramen_by_macyu_in_Yamagata.jpg",
+      "alt": "喜多方ラーメン",
+      "caption": "喜多方ラーメン",
+      "author": "macyu",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kitakata_ramen_by_macyu_in_Yamagata.jpg"
+    }
+  },
+  {
+    "id": 188,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "炭鉱で湧いた温泉を利用して1966年に「常磐ハワイアンセンター」が開業した、福島県の市はどこ？",
+    "answer": "いわき市",
+    "pref": 7,
+    "choices": [
+      "郡山市",
+      "福島市",
+      "相馬市"
+    ],
+    "explanation": "スパリゾートハワイアンズ（旧・常磐ハワイアンセンター）は福島県いわき市にあります。",
+    "detail": [
+      "常磐炭鉱の地下から湧き出る温泉を生かしたレジャー施設として、1966年に開業しました。",
+      "炭鉱の閉山が進む中で地域を支える事業として始まり、その歩みは映画『フラガール』の題材にもなりました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Spa_Resort_Hawaiians_Water_Park._A.JPG/960px-Spa_Resort_Hawaiians_Water_Park._A.JPG",
+      "alt": "スパリゾートハワイアンズのプール",
+      "caption": "スパリゾートハワイアンズのプール",
+      "author": "Sakaori",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Spa_Resort_Hawaiians_Water_Park._A.JPG"
+    }
+  },
+  {
+    "id": 189,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "1609年、オランダ東インド会社が日本で最初の商館を置いた長崎県の市はどこ？",
+    "answer": "平戸市",
+    "pref": 42,
+    "choices": [
+      "長崎市",
+      "佐世保市",
+      "松浦市"
+    ],
+    "explanation": "最初のオランダ商館は長崎県平戸市に置かれました。",
+    "detail": [
+      "1609年にオランダとの正式な国交が開かれた際、オランダ東インド会社の日本支店として平戸に商館が設けられました。",
+      "1641年に商館は長崎の出島に移されました。現在、平戸には復元された商館の倉庫が建っています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Hirado_Dutch_Trading_Post_01.jpg/960px-Hirado_Dutch_Trading_Post_01.jpg",
+      "alt": "復元された平戸オランダ商館",
+      "caption": "復元された平戸オランダ商館",
+      "author": "Houjyou-Minori",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Hirado_Dutch_Trading_Post_01.jpg"
+    }
+  },
+  {
+    "id": 190,
+    "category": "文化",
+    "difficulty": "hard",
+    "question": "漫画『名探偵コナン』の作者・青山剛昌の出身地で、「コナンの里」として町おこしをしている鳥取県の町はどこ？",
+    "answer": "北栄町",
+    "pref": 31,
+    "choices": [
+      "湯梨浜町",
+      "琴浦町",
+      "大山町"
+    ],
+    "explanation": "青山剛昌は鳥取県北栄町の出身です。",
+    "detail": [
+      "町内には青山剛昌ふるさと館やコナンのオブジェがあり、「コナンの里」として知られています。",
+      "住民票にはコナンの透かしが入っています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Gosho_Aoyama_Manga_Factory.jpg/960px-Gosho_Aoyama_Manga_Factory.jpg",
+      "alt": "青山剛昌ふるさと館（鳥取県北栄町）",
+      "caption": "青山剛昌ふるさと館（鳥取県北栄町）",
+      "author": "Flow in edgewise",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Gosho_Aoyama_Manga_Factory.jpg"
+    }
+  },
+  {
+    "id": 191,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "動物園・水族館・遊園地を併設し、ジャイアントパンダの飼育で知られた「アドベンチャーワールド」がある和歌山県の町はどこ？",
+    "answer": "白浜町",
+    "pref": 30,
+    "choices": [
+      "串本町",
+      "那智勝浦町",
+      "みなべ町"
+    ],
+    "explanation": "アドベンチャーワールドは和歌山県白浜町にあります。",
+    "detail": [
+      "1978年に開業したテーマパークで、1994年から2025年6月までジャイアントパンダを飼育・展示していました。",
+      "白浜町は温泉地としても知られます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Adventure_World%2C_Shirahama%2C_Wakayama_-_Apr_24%2C_2015.jpg/960px-Adventure_World%2C_Shirahama%2C_Wakayama_-_Apr_24%2C_2015.jpg",
+      "alt": "アドベンチャーワールド",
+      "caption": "アドベンチャーワールド",
+      "author": "Hideto KOBAYASHI",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Adventure_World%2C_Shirahama%2C_Wakayama_-_Apr_24%2C_2015.jpg"
+    }
+  },
+  {
+    "id": 192,
+    "category": "歴史",
+    "difficulty": "hard",
+    "question": "「ワカタケル大王」の名が刻まれた国宝の金錯銘鉄剣が出土した稲荷山古墳を含む「埼玉古墳群」がある埼玉県の市はどこ？",
+    "answer": "行田市",
+    "pref": 11,
+    "choices": [
+      "熊谷市",
+      "さいたま市",
+      "川越市"
+    ],
+    "explanation": "埼玉古墳群は埼玉県行田市にあります。",
+    "detail": [
+      "9基の大型古墳からなる古墳群で、国の特別史跡に指定されています。",
+      "稲荷山古墳から出土した金錯銘鉄剣には、ワカタケル大王（雄略天皇とされる）の名を含む115文字が刻まれており、国宝に指定されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Inariyama_Kofun_and_Shogun-yama_Kofun_%28Gyoda%29-2.jpg/960px-Inariyama_Kofun_and_Shogun-yama_Kofun_%28Gyoda%29-2.jpg",
+      "alt": "稲荷山古墳と将軍山古墳（埼玉県行田市）",
+      "caption": "稲荷山古墳と将軍山古墳（埼玉県行田市）",
+      "author": "Saigen Jiro",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Inariyama_Kofun_and_Shogun-yama_Kofun_%28Gyoda%29-2.jpg"
+    }
+  },
+  {
+    "id": 193,
+    "category": "地理",
+    "difficulty": "normal",
+    "question": "2015年に開通し、通行料金のかからない橋として日本最長（全長3540m）の伊良部大橋がある沖縄県の市はどこ？",
+    "answer": "宮古島市",
+    "pref": 47,
+    "choices": [
+      "石垣市",
+      "那覇市",
+      "名護市"
+    ],
+    "explanation": "伊良部大橋は沖縄県宮古島市の宮古島と伊良部島を結ぶ橋です。",
+    "detail": [
+      "全長3540mで、通行料金を取らない橋としても、離島どうしを結ぶ橋としても日本最長です。",
+      "2015年1月に開通しました。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Miyako_irabu_bridge.jpg/960px-Miyako_irabu_bridge.jpg",
+      "alt": "伊良部大橋",
+      "caption": "伊良部大橋",
+      "author": "Paipateroma",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Miyako_irabu_bridge.jpg"
+    }
+  },
+  {
+    "id": 194,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "スプーンやフォークなどの金属洋食器の主要産地で、洋食器の生産で世界的なシェアを持つ新潟県の市はどこ？",
+    "answer": "燕市",
+    "pref": 15,
+    "choices": [
+      "三条市",
+      "長岡市",
+      "加茂市"
+    ],
+    "explanation": "新潟県燕市は金属洋食器の主要産地です。",
+    "detail": [
+      "高度な金属加工の技術を持つ工業都市で、洋食器の生産では世界的なシェアを誇ります。",
+      "隣の三条市とあわせて「燕三条」と呼ばれる金属加工の産地を形成しています。"
+    ]
+  },
+  {
+    "id": 195,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "狸の置物で知られる日本六古窯の一つ「信楽焼」の産地がある滋賀県の市はどこ？",
+    "answer": "甲賀市",
+    "pref": 25,
+    "choices": [
+      "長浜市",
+      "東近江市",
+      "彦根市"
+    ],
+    "explanation": "信楽焼は滋賀県甲賀市信楽を中心に作られる陶器です。",
+    "detail": [
+      "日本六古窯の一つに数えられ、狸の置物が特に有名です。",
+      "茶器や植木鉢、大きな水がめなど、さまざまな焼き物が作られています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Tanuki_Mura%2C_Shigaraki_T%C5%8Den_01.jpg/960px-Tanuki_Mura%2C_Shigaraki_T%C5%8Den_01.jpg",
+      "alt": "信楽焼の狸の置物（滋賀県甲賀市）",
+      "caption": "信楽焼の狸の置物（滋賀県甲賀市）",
+      "author": "Motokoka",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Tanuki_Mura%2C_Shigaraki_T%C5%8Den_01.jpg"
+    }
+  },
+  {
+    "id": 196,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "縁起物の「だるま」の産地で、その生産量は全国の約8割を占めるといわれる群馬県の市はどこ？",
+    "answer": "高崎市",
+    "pref": 10,
+    "choices": [
+      "前橋市",
+      "伊勢崎市",
+      "桐生市"
+    ],
+    "explanation": "高崎だるまは群馬県高崎市で作られています。",
+    "detail": [
+      "赤いだるまが有名で、全国生産の約8割を占めるといわれています。",
+      "選挙の当選祈願などで片目ずつ目を入れる縁起物として親しまれています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Takasaki_Daruma_doll_2023-04-23_%281%29.jpg/960px-Takasaki_Daruma_doll_2023-04-23_%281%29.jpg",
+      "alt": "高崎だるま",
+      "caption": "高崎だるま",
+      "author": "Asanagi",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Takasaki_Daruma_doll_2023-04-23_%281%29.jpg"
+    }
+  },
+  {
+    "id": 197,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "黄熱病の研究で知られ、千円札の肖像にもなった細菌学者・野口英世の生家がある福島県の町はどこ？",
+    "answer": "猪苗代町",
+    "pref": 7,
+    "choices": [
+      "磐梯町",
+      "北塩原村",
+      "下郷町"
+    ],
+    "explanation": "野口英世は福島県猪苗代町の出身です。",
+    "detail": [
+      "福島県耶麻郡三ッ和村（現在の猪苗代町）に生まれ、医師となってアメリカで細菌学の研究を行いました。",
+      "生家は野口英世記念館の中に保存されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Noguchi-Inawashiro.jpg/960px-Noguchi-Inawashiro.jpg",
+      "alt": "野口英世の生家（福島県猪苗代町）",
+      "caption": "野口英世の生家（福島県猪苗代町）",
+      "author": "Fukubou",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Noguchi-Inawashiro.jpg"
+    }
+  },
+  {
+    "id": 198,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "織田信長が琵琶湖東岸の安土山に築いた「安土城」の跡がある滋賀県の市はどこ？",
+    "answer": "近江八幡市",
+    "pref": 25,
+    "choices": [
+      "彦根市",
+      "長浜市",
+      "大津市"
+    ],
+    "explanation": "安土城跡は滋賀県近江八幡市安土町にあります。",
+    "detail": [
+      "織田信長が築いた城で、壮大な天守（天主）を持っていたとされます。",
+      "城跡は国の特別史跡に指定されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/%E5%AE%89%E5%9C%9F%E5%9F%8E_%E5%A4%A9%E5%AE%88%E9%96%A3%E5%9D%80.jpg/960px-%E5%AE%89%E5%9C%9F%E5%9F%8E_%E5%A4%A9%E5%AE%88%E9%96%A3%E5%9D%80.jpg",
+      "alt": "安土城の天守台跡",
+      "caption": "安土城の天守台跡",
+      "author": "Mont Blank rich",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:%E5%AE%89%E5%9C%9F%E5%9F%8E_%E5%A4%A9%E5%AE%88%E9%96%A3%E5%9D%80.jpg"
+    }
+  },
+  {
+    "id": 199,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "戦国武将・上杉謙信の居城として知られる「春日山城」の跡がある新潟県の市はどこ？",
+    "answer": "上越市",
+    "pref": 15,
+    "choices": [
+      "長岡市",
+      "新潟市",
+      "柏崎市"
+    ],
+    "explanation": "春日山城跡は新潟県上越市にあります。",
+    "detail": [
+      "主に長尾氏の居城で、上杉謙信の城として知られます。",
+      "日本五大山城の一つとされることもあり、城跡は国の史跡に指定されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Kasaugayama_Castle.jpg/960px-Kasaugayama_Castle.jpg",
+      "alt": "春日山城跡",
+      "caption": "春日山城跡",
+      "author": "柴錬アワー",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Kasaugayama_Castle.jpg"
+    }
+  },
+  {
+    "id": 200,
+    "category": "歴史",
+    "difficulty": "normal",
+    "question": "1583年に真田昌幸が築城を始め、徳川軍の攻撃を二度退けたことで知られる城がある長野県の市はどこ？",
+    "answer": "上田市",
+    "pref": 20,
+    "choices": [
+      "松本市",
+      "小諸市",
+      "佐久市"
+    ],
+    "explanation": "真田昌幸が築いた上田城は長野県上田市にあります。",
+    "detail": [
+      "上田城は1583年に築城が始まった平城で、1585年と1600年の二度にわたり徳川軍の攻撃を退けたことで知られます（上田合戦）。",
+      "現在残る城は、江戸時代初期に仙石忠政が再建したものです。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Ueda_Castle_Amagafuchi.jpg/960px-Ueda_Castle_Amagafuchi.jpg",
+      "alt": "上田城の尼ヶ淵",
+      "caption": "上田城の尼ヶ淵",
+      "author": "Qurren",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Ueda_Castle_Amagafuchi.jpg"
+    }
+  },
+  {
+    "id": 201,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "小説家・太宰治の生家で、記念館「斜陽館」として公開されている建物がある青森県の市はどこ？",
+    "answer": "五所川原市",
+    "pref": 2,
+    "choices": [
+      "弘前市",
+      "青森市",
+      "つがる市"
+    ],
+    "explanation": "太宰治の生家「斜陽館」は青森県五所川原市にあります。",
+    "detail": [
+      "太宰治の父が建てた大きな邸宅で、現在は五所川原市太宰治記念館「斜陽館」になっています。",
+      "近代和風住宅の代表例として、国の重要文化財に指定されています。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/140914_Shayokan_Goshogawara_Aomori_pref_Japan01s3.jpg/960px-140914_Shayokan_Goshogawara_Aomori_pref_Japan01s3.jpg",
+      "alt": "斜陽館（青森県五所川原市）",
+      "caption": "斜陽館（青森県五所川原市）",
+      "author": "663highland",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:140914_Shayokan_Goshogawara_Aomori_pref_Japan01s3.jpg"
+    }
+  },
+  {
+    "id": 202,
+    "category": "歴史",
+    "difficulty": "hard",
+    "question": "破傷風の血清療法を確立し、2024年発行の千円札の肖像にもなった細菌学者・北里柴三郎の出身地はどこ？",
+    "answer": "小国町",
+    "pref": 43,
+    "choices": [
+      "南小国町",
+      "阿蘇市",
+      "菊池市"
+    ],
+    "explanation": "北里柴三郎は熊本県小国町の出身です。",
+    "detail": [
+      "肥後国阿蘇郡小国郷北里村（現在の熊本県阿蘇郡小国町）に生まれました。",
+      "ドイツでコッホのもとで学び、破傷風菌の純粋培養と血清療法の確立で知られます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Shibasabur%C5%8D_Kitasato_1910.jpg/960px-Shibasabur%C5%8D_Kitasato_1910.jpg",
+      "alt": "北里柴三郎（1910年）",
+      "caption": "北里柴三郎（1910年）",
+      "author": "北里研究所",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Shibasabur%C5%8D_Kitasato_1910.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Shibasabur%C5%8D_Kitasato_1910.jpg"
+    }
+  },
+  {
+    "id": 203,
+    "category": "文化",
+    "difficulty": "normal",
+    "question": "金色の和紙の灯籠を頭に載せた女性たちが踊る「千人灯籠踊り」で知られる夏祭りがある熊本県の市はどこ？",
+    "answer": "山鹿市",
+    "pref": 43,
+    "choices": [
+      "菊池市",
+      "玉名市",
+      "人吉市"
+    ],
+    "explanation": "灯籠まつりは熊本県山鹿市の大宮神社の祭りです。",
+    "detail": [
+      "毎年8月15日から17日にかけて行われ、民謡「よへほ節」に合わせて灯籠をかぶった女性たちが踊ります。",
+      "灯籠は和紙と糊だけで作られる伝統工芸品です。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Yamaga-Lantern.JPG/960px-Yamaga-Lantern.JPG",
+      "alt": "和紙で作られた灯籠",
+      "caption": "和紙で作られた灯籠",
+      "author": "NY066",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Yamaga-Lantern.JPG"
+    }
+  },
+  {
+    "id": 204,
+    "category": "地理",
+    "difficulty": "normal",
+    "question": "市全域がユネスコ世界ジオパークに認定され、空海が修行したと記した岬がある高知県の市はどこ？",
+    "answer": "室戸市",
+    "pref": 39,
+    "choices": [
+      "土佐清水市",
+      "安芸市",
+      "須崎市"
+    ],
+    "explanation": "高知県室戸市は市全域が室戸ユネスコ世界ジオパークに認定されています。",
+    "detail": [
+      "空海（弘法大師）は著書『三教指帰』の中で、室戸岬で修行したと記しています。",
+      "台風の通り道になることが多く、「台風銀座」の一つとされます。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Murotomisaki20220510_4.jpg/960px-Murotomisaki20220510_4.jpg",
+      "alt": "室戸岬",
+      "caption": "室戸岬",
+      "author": "Dokudami",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:Murotomisaki20220510_4.jpg"
+    }
+  },
+  {
+    "id": 205,
+    "category": "地理",
+    "difficulty": "easy",
+    "question": "国会議事堂と皇居が、どちらもある東京都の区はどこ？",
+    "answer": "千代田区",
+    "pref": 13,
+    "choices": [
+      "港区",
+      "中央区",
+      "新宿区"
+    ],
+    "explanation": "国会議事堂も皇居も東京都千代田区にあります。",
+    "detail": [
+      "国会議事堂は千代田区永田町にあり、現在の建物は1936年に完成しました。",
+      "皇居は旧江戸城の跡にあり、その面積は千代田区の約1割に当たります。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/National_Diet_Building_02.jpg/960px-National_Diet_Building_02.jpg",
+      "alt": "国会議事堂",
+      "caption": "国会議事堂",
+      "author": "Kakidai",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:National_Diet_Building_02.jpg"
+    }
+  },
+  {
+    "id": 206,
+    "category": "産業",
+    "difficulty": "normal",
+    "question": "1958年にチキンラーメンを開発した安藤百福の業績を記念する「カップヌードルミュージアム」の最初の館がある大阪府の市はどこ？",
+    "answer": "池田市",
+    "pref": 27,
+    "choices": [
+      "吹田市",
+      "豊中市",
+      "箕面市"
+    ],
+    "explanation": "カップヌードルミュージアム 大阪池田は大阪府池田市にあります。",
+    "detail": [
+      "チキンラーメンは安藤百福が池田市の自宅の小屋で開発した、インスタントラーメンです。",
+      "ミュージアムは1999年に開館しました（正式名称は安藤百福発明記念館 大阪池田）。"
+    ],
+    "image": {
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/240810_Cupnoodles_Museum_Osaka_Ikeda_Ikeda_Osaka_pref_Japan01s3.jpg/960px-240810_Cupnoodles_Museum_Osaka_Ikeda_Ikeda_Osaka_pref_Japan01s3.jpg",
+      "alt": "カップヌードルミュージアム 大阪池田",
+      "caption": "カップヌードルミュージアム 大阪池田",
+      "author": "663highland",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "page": "https://commons.wikimedia.org/wiki/File:240810_Cupnoodles_Museum_Osaka_Ikeda_Ikeda_Osaka_pref_Japan01s3.jpg"
+    }
+  },
+  {
+    "id": 207,
+    "category": "歴史",
+    "difficulty": "hard",
+    "question": "江戸時代、儒学者の広瀬淡窓が開いた全寮制の私塾「咸宜園」があった大分県の市はどこ？",
+    "answer": "日田市",
+    "pref": 44,
+    "choices": [
+      "中津市",
+      "臼杵市",
+      "竹田市"
+    ],
+    "explanation": "咸宜園は現在の大分県日田市にありました。",
+    "detail": [
+      "1805年に広瀬淡窓が開いた全寮制の私塾で、身分や年齢を問わず多くの塾生が学びました。",
+      "日田は江戸時代、幕府の直轄地（天領）でした。"
+    ],
+    "image": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Kangien1.jpg",
+      "alt": "咸宜園の建物「秋風庵」",
+      "caption": "咸宜園の建物「秋風庵」",
+      "author": "Mukai",
+      "license": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/File:Kangien1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Kangien1.jpg"
+    }
   }
 ]

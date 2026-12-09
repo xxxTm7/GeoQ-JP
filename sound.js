@@ -1,12 +1,12 @@
 'use strict';
 // レトロ風（チップチューン）のBGMと効果音。Web Audio API で波形から直接作っているので、外部の音源ファイルは使っていない。
-// ブラウザの自動再生制限のため、音はボタンを押したあとにだけ鳴る（初期状態はOFF）。
+// 初期状態はBGM・SEともON。ただしブラウザの自動再生制限のため、実際に鳴り始めるのは最初のクリック・タップ・キー入力のあと。
 const Sound = (() => {
   const KEY = 'geoq-jp-sound';   // { bgm: bool, se: bool, bgmVol: 0-10, seVol: 0-10 }
   const VOL_MAX = 10, VOL_DEFAULT = 5;
   const BUS_MAX = { bgm: 0.2, se: 0.35 };   // 音量10のときのゲイン
   const clampVol = (v) => Number.isFinite(v) ? Math.max(0, Math.min(VOL_MAX, Math.round(v))) : VOL_DEFAULT;
-  let state = { bgm: false, se: false, bgmVol: VOL_DEFAULT, seVol: VOL_DEFAULT };
+  let state = { bgm: true, se: true, bgmVol: VOL_DEFAULT, seVol: VOL_DEFAULT };   // 保存された設定が無いときの初期値
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
     if (s) state = { bgm: !!s.bgm, se: !!s.se, bgmVol: clampVol(s.bgmVol), seVol: clampVol(s.seVol) };
@@ -17,7 +17,9 @@ const Sound = (() => {
 
   let ac = null, master, bgmBus, seBus, noiseBuf;
   function ensure() {
-    if (ac) { if (ac.state === 'suspended') ac.resume(); return true; }
+    // ブラウザに閉じられていたら作り直す（BGMの予定時刻も新しい時計に合わせ直す）
+    if (ac && ac.state === 'closed') { ac = null; if (seqTimer) { stopBgm(); needRestart = true; } }
+    if (ac) { wake(); return true; }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
     ac = new AC();
@@ -27,7 +29,14 @@ const Sound = (() => {
     noiseBuf = ac.createBuffer(1, ac.sampleRate * 0.5, ac.sampleRate);
     const ch = noiseBuf.getChannelData(0);
     for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    if (needRestart) { needRestart = false; startBgm(); }
     return true;
+  }
+  let needRestart = false;
+  // 止まっている（suspended / iOS の interrupted）AudioContext を動かす。
+  // 操作の無いところで呼ぶとブラウザに断られることがあるので、操作のたびにも呼ぶ（下の bind 参照）
+  function wake() {
+    if (ac && ac.state !== 'running' && ac.state !== 'closed' && !document.hidden) ac.resume().catch(() => {});
   }
   const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
 
@@ -70,6 +79,8 @@ const Sound = (() => {
   const ROOTS = [45, 41, 48, 43, 45, 41, 43, 40];   // 各小節のベース（A F C G A F G E）
   let seqTimer = null, nextT = 0, step = 0;
   function schedule() {
+    // 止まっていた間に時計が進んでいたら、遅れた分をまとめて鳴らさず今から続ける
+    if (nextT < ac.currentTime - 0.1) nextT = ac.currentTime + 0.05;
     while (nextT < ac.currentTime + 0.25) {
       const bar = Math.floor(step / 8) % 8, beat = step % 8;
       const m = LEAD[step % LEAD.length];
@@ -115,7 +126,7 @@ const Sound = (() => {
   };
   function se(name) {
     if (!state.se || !ac || !SE[name]) return;
-    if (ac.state === 'suspended') ac.resume();
+    wake();
     SE[name]();
   }
 
@@ -165,19 +176,24 @@ const Sound = (() => {
       if (state.se && ensure()) SE.select();
     });
     render();
-    // 前回ONだった場合も、自動再生制限があるので最初の操作（クリック・キー入力）まで待ってから鳴らす
-    if (state.bgm || state.se) {
-      const resume = () => {
-        removeEventListener('pointerdown', resume); removeEventListener('keydown', resume);
-        if (ensure() && state.bgm) startBgm();
-      };
-      addEventListener('pointerdown', resume); addEventListener('keydown', resume);
-    }
-    // タブを隠したらBGMを止め、戻ったら再開する
+    // 自動再生制限のため、最初の操作（クリック・タップ・キー入力）のときに音を準備して鳴らし始める。
+    // 最小化やタブ切替から戻ったあとも、ブラウザによっては操作があるまで音を再開させてくれないので、
+    // このリスナーは外さずに置いておき、操作のたびに止まっていないか確かめる（動いていれば何もしない）。
+    const onGesture = () => {
+      if (!state.bgm && !state.se) return;
+      if (!ensure()) return;
+      wake();
+      if (state.bgm && !seqTimer) startBgm();
+    };
+    for (const ev of ['pointerdown', 'touchend', 'click', 'keydown']) addEventListener(ev, onGesture, { capture: true, passive: true });
+    // タブを隠したら止め、戻ったら再開する（再開を断られた場合は次の操作で再開する）
     document.addEventListener('visibilitychange', () => {
       if (!ac) return;
-      if (document.hidden) ac.suspend(); else if (state.bgm || state.se) ac.resume();
+      if (document.hidden) ac.suspend().catch(() => {});
+      else if (state.bgm || state.se) wake();
     });
+    // 一部のブラウザは bfcache から戻ると visibilitychange が来ないので pageshow でも再開する
+    addEventListener('pageshow', () => { if (ac && (state.bgm || state.se)) wake(); });
   }
   return { bind, bindVolume, se };
 })();

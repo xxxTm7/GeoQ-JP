@@ -18,6 +18,10 @@ function prefsOf(q) { return [].concat(q.pref ?? []).filter((c) => Number.isInte
 
 const el = {
   correct: document.getElementById('correct'),
+  rate: document.getElementById('rate'),
+  ratio: document.getElementById('ratio'),
+  stats: document.getElementById('stats'),
+  statsToggle: document.getElementById('stats-toggle'),
   points: document.getElementById('points'),
   difficulty: document.getElementById('difficulty'),
   reset: document.getElementById('reset'),
@@ -154,7 +158,17 @@ function clearReticle() {
 function renderScore() {
   el.correct.textContent = score.correct;
   el.points.textContent = score.points.toLocaleString('ja-JP');
+  // 正解率 = 正解数 ÷ 解答した問題数（まだ1問も答えていないときは「--」）
+  el.rate.textContent = score.answered ? `${(score.correct / score.answered * 100).toFixed(1)}%` : '--';
+  el.ratio.textContent = `${score.correct} / ${score.answered}`;
 }
+
+// 成績（正解率など）は初期状態では閉じておき、「成績」ボタンで開閉する
+el.statsToggle.addEventListener('click', () => {
+  const open = el.stats.hidden;
+  el.stats.hidden = !open;
+  el.statsToggle.setAttribute('aria-expanded', open);
+});
 
 el.reset.addEventListener('click', () => {
   score = { correct: 0, answered: 0, points: 0 };
