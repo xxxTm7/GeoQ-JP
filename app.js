@@ -3,6 +3,7 @@
 const QUESTIONS_URL = 'data/questions.json';
 const STORAGE_KEY = 'geoq-jp-score';    // { correct, answered, points }
 const MAP_KEY = 'geoq-jp-lit';          // 点灯済み都道府県コードの配列
+const COMBO_KEY = 'geoq-jp-combo';      // { streak: 今の連続正解数, best: 最高記録 }（連続正解の導入時に追加した新しいキー）
 const TYPE_INTERVAL_MS = 60;            // 1文字あたりの表示間隔
 const EXPLAIN_DELAY_MS = 900;           // 解答から解説ウィンドウを開くまで
 // 難易度と、正解したときにもらえるポイント。問題データの difficulty に対応（省略時は normal）
@@ -50,6 +51,12 @@ const el = {
   rankup: document.getElementById('rankup'),
   rankupBadge: document.getElementById('rankup-badge'),
   rankupName: document.getElementById('rankup-name'),
+  combo: document.getElementById('combo'),
+  comboN: document.getElementById('combo-n'),
+  comboSub: document.getElementById('combo-sub'),
+  comboSparks: document.getElementById('combo-sparks'),
+  comboFlash: document.getElementById('combo-flash'),
+  best: document.getElementById('best'),
 };
 
 let questions = [];
@@ -83,8 +90,22 @@ function loadLit() {
 }
 function saveLit(set) { localStorage.setItem(MAP_KEY, JSON.stringify([...set].sort((a, b) => a - b))); }
 
+// 連続正解。キーが無い（導入前から遊んでいる人）・壊れているときは 0 から数える
+function loadCombo() {
+  try {
+    const c = JSON.parse(localStorage.getItem(COMBO_KEY));
+    if (c && Number.isInteger(c.streak) && c.streak >= 0) {
+      const best = Number.isInteger(c.best) && c.best >= 0 ? c.best : 0;
+      return { streak: c.streak, best: Math.max(best, c.streak) };
+    }
+  } catch (_) { /* 壊れたデータは無視 */ }
+  return { streak: 0, best: 0 };
+}
+function saveCombo(c) { localStorage.setItem(COMBO_KEY, JSON.stringify(c)); }
+
 let score = loadScore();
 let lit = loadLit();
+let combo = loadCombo();
 
 // ---- ユーティリティ ----
 function shuffle(arr) { // Fisher-Yates
@@ -169,6 +190,7 @@ function renderScore() {
   // 正解率 = 正解数 ÷ 解答した問題数（まだ1問も答えていないときは「--」）
   el.rate.textContent = score.answered ? `${(score.correct / score.answered * 100).toFixed(1)}%` : '--';
   el.ratio.textContent = `${score.correct} / ${score.answered}`;
+  el.best.textContent = combo.best;
   renderRank();
 }
 
@@ -208,6 +230,47 @@ function showRankUp(r) {
   rankupTimer = setTimeout(() => { el.rankup.hidden = true; }, 2600);
 }
 
+// ---- 連続正解（コンボ） ----
+// 3・5・10連続で、段階ごとに演出を豪華にする。11連続以降は毎回10連続と同じ（最上位の）演出。
+// 4・6〜9連続は、解説ウィンドウの「正解！」の横に「○連続」と出すだけ。
+// お知らせは画面下に出す（RANK UP! は画面上なので、同時に出ても重ならない）。
+// アニメーションは transform / opacity / visibility を steps() で切り替えるだけ（ぼかし・影の動きは使わない）
+function comboTier(n) {
+  if (n >= 10) return 3;
+  if (n === 5) return 2;
+  if (n === 3) return 1;
+  return 0;
+}
+const COMBO_SHOW_MS = [0, 1400, 1800, 2400];
+// 火花：お知らせの左右の縁から外へ飛ぶ小さな四角（文字に重ならないよう縁から出す）。
+// 10連続は8つ、5連続はそのうち上下端の4つ。左右交互に並べ、上下に散らす
+const SPARK_DY = [-34, -34, -12, -12, 12, 12, 34, 34];
+SPARK_DY.forEach((dy, i) => {
+  const sp = document.createElement('i');
+  sp.className = i % 2 ? 'l' : 'r';
+  sp.style.setProperty('--dx', `${(i % 2 ? -1 : 1) * (36 + (i % 4 < 2 ? 22 : 0))}px`);
+  sp.style.setProperty('--dy', `${dy}px`);
+  el.comboSparks.appendChild(sp);
+});
+let comboTimer = null;
+function showCombo(n, tier) {
+  el.comboN.textContent = n;
+  el.comboSub.textContent = tier === 3 ? `${n}問連続正解！` : `${n}問連続正解`;
+  el.combo.className = `combo tier${tier}`;
+  el.combo.hidden = false;
+  void el.combo.offsetWidth;     // アニメーションを最初から再生させる
+  el.combo.classList.add('pop');
+  el.comboFlash.hidden = tier < 3;   // 10連続以上は画面の縁を金色に点滅させる
+  if (tier >= 3) { el.comboFlash.classList.remove('pop'); void el.comboFlash.offsetWidth; el.comboFlash.classList.add('pop'); }
+  clearTimeout(comboTimer);
+  comboTimer = setTimeout(hideCombo, COMBO_SHOW_MS[tier]);
+}
+function hideCombo() {
+  clearTimeout(comboTimer);
+  el.combo.hidden = true;
+  el.comboFlash.hidden = true;
+}
+
 // 成績（正解率など）は初期状態では閉じておき、「成績」ボタンで開閉する
 el.statsToggle.addEventListener('click', () => {
   const open = el.stats.hidden;
@@ -229,12 +292,15 @@ document.getElementById('reset-yes').addEventListener('click', () => {
   showResetConfirm(false);
   score = { correct: 0, answered: 0, points: 0 };
   lit = new Set();
+  combo = { streak: 0, best: 0 };
   saveScore(score);
   saveLit(lit);
+  saveCombo(combo);
   renderScore();
   renderLit();
   clearReticle();
   el.rankup.hidden = true;
+  hideCombo();
 });
 
 // ---- タイプライター表示 ----
@@ -332,11 +398,21 @@ function answer(q, selected) {
   const gain = isCorrect ? DIFFICULTY[difficultyOf(q)].points : 0;
   const rankBefore = Rank.indexOf(score.points);
   if (isCorrect) { score.correct += 1; score.points += gain; }
+  combo.streak = isCorrect ? combo.streak + 1 : 0;
+  combo.best = Math.max(combo.best, combo.streak);
   saveScore(score);
+  saveCombo(combo);
   renderScore();
   const rankAfter = Rank.indexOf(score.points);
-  renderRankNote(isCorrect, rankAfter > rankBefore ? Rank.RANKS[rankAfter] : null);
-  if (rankAfter > rankBefore) { Sound.se('rankup'); showRankUp(Rank.RANKS[rankAfter]); }
+  const rankedUp = rankAfter > rankBefore;
+  renderRankNote(isCorrect, rankedUp ? Rank.RANKS[rankAfter] : null);
+  if (rankedUp) { Sound.se('rankup'); showRankUp(Rank.RANKS[rankAfter]); }
+  const tier = isCorrect ? comboTier(combo.streak) : 0;
+  if (tier) {
+    showCombo(combo.streak, tier);
+    // ランクアップのファンファーレと同時に鳴らすと聞き取りにくいので、そのときはコンボの音は鳴らさない
+    if (!rankedUp) Sound.se(`combo${tier}`);
+  } else hideCombo();
 
   const prefs = prefsOf(q);
   if (prefs.length) {
@@ -354,6 +430,13 @@ function answer(q, selected) {
     g.className = 'gain';
     g.textContent = `+${gain}p`;
     el.result.replaceChildren('正解！', g);
+    if (combo.streak >= 2) {
+      const c = document.createElement('span');
+      // チップの色は、到達した段階（3・5・10）に合わせる
+      c.className = `combo-chip tier${combo.streak >= 10 ? 3 : combo.streak >= 5 ? 2 : combo.streak >= 3 ? 1 : 0}`;
+      c.textContent = `${combo.streak}連続`;
+      el.result.append(c);
+    }
   }
   else el.result.replaceChildren('不正解。正解は「', placeName(q.answer), '」');
   el.result.className = isCorrect ? 'ok' : 'ng';
